@@ -1631,11 +1631,9 @@ function renderGoals(){
         const f=forecastOf(k,goal,days);
         if(f&&l.score<goal){
           const box=el("div",null,"info");
-          const pace=(f.week>=0?"+":"")+(+f.week.toFixed(2))+" / week";
-          box.appendChild(infoRow("Your pace",pace));
-          if(f.atDeadline!==undefined){const ok=f.atDeadline>=goal;const r=infoRow("Forecast by date",fs(k,f.atDeadline)+(ok?" \u2713 on track":" \u2014 "+fs(k,+(goal-f.atDeadline).toFixed(2))+" short"));r.querySelector("b").style.color=ok?"var(--ok,#16a34a)":"var(--bad)";box.appendChild(r)}
-          if(f.reachIso)box.appendChild(infoRow("Goal at this pace",f.far?"more than a year":"~"+fmtLong(f.reachIso)));
-          else if(f.slope<=0)box.appendChild(infoRow("Goal at this pace","not growing yet"));
+          if(f.atDeadline!==undefined){const ok=f.atDeadline>=goal,r=infoRow("Forecast",fs(k,f.atDeadline)+" / "+fs(k,goal));
+            r.querySelector("b").style.color=ok?"var(--ok,#16a34a)":"var(--bad)";box.appendChild(r)}
+          else if(f.reachIso)box.appendChild(infoRow("Goal at this pace",f.far?"more than a year":"~"+fmtLong(f.reachIso)));
           wrap.appendChild(box)}}
       else if(when)wrap.appendChild(el("p",when,"mu"));
     }else wrap.appendChild(el("p","No goal yet.","mu"));
@@ -3011,6 +3009,9 @@ Check the goal for this part:|Проверь цель этой части:|Ос�
 left|осталось|қалды
 reached|достигнуто|жетті
 Your pace|Темп|Қарқын
+Forecast|Прогноз|Болжам
+By the date|К дате|Күнге
+on track|в графике|жоспар бойынша
 Forecast by date|Прогноз на дату|Күнге болжам
 Goal at this pace|Цель при таком темпе|Осы қарқынмен мақсат
 Goal reached|Цель достигнута|Мақсатқа жеттің
@@ -3313,6 +3314,8 @@ const TR={};TRL.split("\n").forEach(l=>{const [e,r,k]=l.split("|");TR[e]=[r,k]})
 const MG={ru:["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],kk:["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"]};
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const TRX=[
+ [/^([+\u2212]?[\d.]+) \/ week$/,["$1 в неделю","аптасына $1"]],
+ [/^([\d.]+) short$/,["не хватает $1","$1 жетпейді"]],
  [/^(\d+) days left$/,["Осталось дней: $1","$1 күн қалды"]],
  [/^([\d.]+) left$/,["осталось $1","$1 қалды"]],
  [/^(\d+) days? left\.$/,["Осталось дней: $1.","$1 күн қалды."]],
