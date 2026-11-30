@@ -1409,6 +1409,9 @@ function render(){
 
 const SUPABASE_URL = "https://stzqldduufxspzqywbeh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4PLDUQJ_cwW5bWIxd1R47w_L3tNFtHX";
+// read the email link before Supabase removes it from the address bar
+const LINK=new URLSearchParams(location.hash.slice(1));
+const FROM_RESET=LINK.get("type")==="recovery",LINK_ERROR=LINK.get("error_code")||LINK.get("error");
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 async function load(){
@@ -3405,7 +3408,12 @@ const ob=new MutationObserver(list=>{list.forEach(m=>dirty.add(m.target));if(q)r
 ob.observe(document.body,opt);iconize();styleBtns();translateTree(document.body);setTab("profile")})();
 const PUB=new URLSearchParams(location.search).get("u");
 if(PUB){document.body.classList.add("pub");loadPublic(PUB)}
-else{document.body.classList.add("auth-mode");sb.auth.onAuthStateChange((_ev,s)=>{if(_ev==="PASSWORD_RECOVERY"){recovering=true;setTimeout(showRecover,0);return}setTimeout(()=>show(s),0)});sb.auth.getSession().then(({data})=>show(data.session))}
+else{document.body.classList.add("auth-mode");sb.auth.onAuthStateChange((_ev,s)=>{if(_ev==="PASSWORD_RECOVERY"){recovering=true;setTimeout(showRecover,0);return}setTimeout(()=>show(s),0)});if(FROM_RESET){recovering=true;showRecover()}
+sb.auth.getSession().then(({data})=>{
+  if(FROM_RESET&&!data.session){recovering=false;show(null);amsg("This reset link has expired or was already used. Enter your email and press Forgot password again.");return}
+  show(data.session);
+  if(LINK_ERROR&&!data.session){amsg("This email link has expired or was already used. Enter your email and press Forgot password again.");history.replaceState(null,"",location.pathname+location.search)}
+})}
 </script>
 <script>
 /* ===== Groups ===== */
