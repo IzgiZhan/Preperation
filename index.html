@@ -1243,7 +1243,7 @@ function renderTrend(){
 function chartPoints(){
   const sel=chartSub&&chartSub!=="full"?chartSub:null,ex=EX[chartEx];
   const pts=sel?entries.filter(e=>e.exam===chartEx&&e.subject===sel&&inRange(e.date)).sort((a,b)=>a.date.localeCompare(b.date)||(a.ts||0)-(b.ts||0)).map(e=>({date:e.date,score:e.score})):attemptsOf(chartEx).filter(a=>inRange(a.date));
-  return {pts,sel,ex,mx:sel?maxOf(chartEx,sel):ex.max,goal:!sel&&targets[chartEx]>0?targets[chartEx]:null};
+  return {pts,sel,ex,mx:sel?maxOf(chartEx,sel):ex.max,goal:sel?(()=>{const g=partTarget(chartEx,sel);return g>0?(chartEx==="IELTS"?g:Math.round(g)):null})():(targets[chartEx]>0?targets[chartEx]:null)};
 }
 function trendOf(pts,mx){
   const n=pts.length;if(n<2)return {k:"flat",label:"Constant",f0:0,f1:0};
@@ -1258,13 +1258,13 @@ function chart(){
   const {pts,ex,mx,goal}=chartPoints(),T0=trendOf(pts,mx),pill=$("trendPill"),X=chartEx;
   pill.hidden=pts.length<2;pill.className="trend-pill "+T0.k;pill.innerHTML=pts.length>1?IC(T0.k)+"<span>"+T0.label+"</span>":"";
   if(!pts.length){$("chart").innerHTML='<p class="mu">No records yet.</p>';return}
-  const W=Math.max(480,$("chart").clientWidth||480),H=Math.round(Math.min(300,Math.max(210,W*.26))),L=44,R=12,T=24,B=28,iw=W-L-R,ih=H-T-B,slot=iw/pts.length,bw=Math.min(14,slot*.36),y=v=>T+(1-v/mx)*ih,gid="gr"+X;
+  const W=Math.max(480,$("chart").clientWidth||480),H=Math.round(Math.min(300,Math.max(210,W*.26))),L=44,R=60,T=24,B=28,iw=W-L-R,ih=H-T-B,slot=iw/pts.length,bw=Math.min(14,slot*.36),y=v=>T+(1-v/mx)*ih,gid="gr"+X;
   const step=mx<=10?1:mx<=20?5:mx<=60?10:mx<=150?20:mx<=1000?200:400,every=Math.ceil(pts.length/12);
   let s=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${ex.c}"/><stop offset="1" style="stop-color:${ex.c};stop-opacity:.5"/></linearGradient></defs>`;
   for(let v=0;v<=mx+1e-9;v+=step){const yy=y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--bd)" stroke-dasharray="3 5"/><text x="${L-8}" y="${yy+3.5}" text-anchor="end" font-size="10.5" fill="var(--mu)">${fs(X,+v.toFixed(1))}</text>`}
   pts.forEach((p,i)=>{const x0=L+slot*i+(slot-bw)/2,h=Math.max(3,ih*p.score/mx),r=Math.min(9,bw/2,h),yt=T+ih-h,last=i===pts.length-1;
     s+=`<g class="bar"><title>${fmtD(p.date)}: ${fs(X,p.score)} / ${fs(X,mx)}</title><rect x="${x0}" y="${T}" width="${bw}" height="${ih}" rx="${bw/2}" fill="var(--bg)"/><path d="M${x0},${T+ih}V${yt+r}Q${x0},${yt} ${x0+r},${yt}H${x0+bw-r}Q${x0+bw},${yt} ${x0+bw},${yt+r}V${T+ih}Z" fill="url(#${gid})" opacity="${last?1:.7}"/></g>`});
-  if(goal&&goal<=mx)s+=`<line x1="${L}" x2="${W-R}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="6 5"/><text x="${W-R}" y="${y(goal)-5}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ok)">Goal ${fs(X,goal)}</text>`;
+  if(goal&&goal<=mx)s+=`<line x1="${L}" x2="${W-R}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="6 5"/><text x="${W-R+7}" y="${y(goal)+4}" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--ok)">Goal ${fs(X,goal)}</text>`;
   if(pts.length>1){
     const cx=i=>L+slot*i+slot/2,ty=i=>y(pts[i].score)-6,eps=mx*0.005,m=Math.min(16,slot*.3),hl=8;
     for(let i=0;i<pts.length-1;i++){
