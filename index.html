@@ -87,7 +87,7 @@ button.danger{background:var(--bad)}
 .x-score{font-size:68px;line-height:1.05;font-weight:800;letter-spacing:-.05em;margin:6px 0 2px}
 .x-sub{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mu);font-size:14px;font-weight:600}
 .delta{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:700}
-.delta .ico{width:15px;height:15px;stroke-width:2.3}.trend-card strong .ico{width:18px;height:18px;stroke-width:2.2;margin-right:4px;vertical-align:-3px}
+.delta .ico{width:19px;height:19px;stroke-width:2.3}.trend-card strong .ico{width:22px;height:22px;stroke-width:2.2;margin-left:4px;vertical-align:-4px}
 .delta.up{background:var(--okbg);color:var(--ok)}.delta.down{background:var(--badbg);color:var(--bad)}
 .ar{width:13px;height:13px;fill:currentColor}.ar.dn{transform:rotate(180deg)}
 .spark{width:100%;height:46px;margin-top:10px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -1239,7 +1239,7 @@ function renderTrend(){
   if(!pts.length){box.innerHTML="";return}
   const last=pts[pts.length-1],prev=pts.length>1?pts[pts.length-2]:null,diff=prev?+(last.score-prev.score).toFixed(2):null,best=Math.max(...pts.map(p=>p.score));
   const cls=diff===null||diff===0?"trend-flat":diff>0?"trend-up":"trend-down";
-  box.innerHTML=`<div class="trend-card"><span>Latest</span><strong>${fs(k,last.score)} / ${fs(k,mx)}</strong><small>${fmtD(last.date)}</small></div><div class="trend-card"><span>Change</span><strong class="${cls}">${diff===null?"\u2014":(diff?arrow(diff>0):"")+fd(k,diff)}</strong></div><div class="trend-card"><span>Best</span><strong>${fs(k,best)} / ${fs(k,mx)}</strong></div>`;
+  box.innerHTML=`<div class="trend-card"><span>Latest</span><strong>${fs(k,last.score)} / ${fs(k,mx)}</strong><small>${fmtD(last.date)}</small></div><div class="trend-card"><span>Change</span><strong class="${cls}">${diff===null?"\u2014":fd(k,diff)+(diff?arrow(diff>0):"")}</strong></div><div class="trend-card"><span>Best</span><strong>${fs(k,best)} / ${fs(k,mx)}</strong></div>`;
 }
 function chartPoints(){
   const sel=chartSub&&chartSub!=="full"?chartSub:null,ex=EX[chartEx];
@@ -1303,7 +1303,7 @@ function subMine(){return subRes.map(r=>{const s=subjects.find(x=>x.id===r.subje
 function renderProgressExtra(){
   if(!$("cmpBox"))return;
   const k=chartEx,a=attemptsOf(k).filter(x=>inRange(x.date));
-  const chg=d=>d?`<span class="delta ${d>0?"up":"down"}">${arrow(d>0)}${fd(k,d)}</span>`:'<span class="mu">\u2014</span>';
+  const chg=d=>d?`<span class="delta ${d>0?"up":"down"}">${fd(k,d)}${arrow(d>0)}</span>`:'<span class="mu">\u2014</span>';
   const C1="--cols:minmax(0,1.2fr) minmax(0,1fr) 90px 110px";
   let h=`<div class="tbl"><div class="tbl-h" style="${C1}"><span>Attempt</span><span>Date</span><span class="n">Score</span><span class="n">Change</span></div>`;
   if(!a.length)h+=`<div class="tbl-r" style="${C1}"><span class="mu">No attempts yet</span></div>`;
@@ -1391,7 +1391,7 @@ function renderSubjects(){
     const c=el("div",null,"block scard"),h=el("div",null,"s-head"),nm=el("div"),big=el("div",null,"s-big"),del=el("button",null,"x");
     nm.append(el("h2",sb0.name),el("span",rs.length+(rs.length===1?" result":" results")+", max "+max,"mu"));
     big.appendChild(document.createTextNode(l?l.score:"–"));
-    if(d){const dl=el("span",null,"delta "+(d>0?"up":"down"));dl.innerHTML=arrow(d>0)+(d>0?"+":"")+d;big.appendChild(dl)}
+    if(d){const dl=el("span",null,"delta "+(d>0?"up":"down"));dl.innerHTML=(d>0?"+":"")+d+arrow(d>0);big.appendChild(dl)}
     del.innerHTML=ICON_X;del.title="Delete subject";
     del.onclick=async()=>{if(confirm("Delete "+sb0.name+" and all its results?")){await sb.from("subjects").delete().eq("id",sb0.id);load()}};
     h.append(nm,big,del);c.appendChild(h);
@@ -1520,7 +1520,7 @@ function countdown(){
     const a=attemptsOf(k),l=a[a.length-1],p=a.length>1?a[a.length-2]:null,g=targets[k]>0?targets[k]:null;
     const d=l&&p?+(l.score-p.score).toFixed(2):0,best=a.length?Math.max(...a.map(x=>x.score)):null;
     const avgRaw=a.length?a.reduce((t,x)=>t+x.score,0)/a.length:null,avg=avgRaw==null?null:(k==="IELTS"?Math.round(avgRaw*2)/2:+avgRaw.toFixed(2));
-    const delta=d!==0?`<span class="delta ${d>0?"up":"down"}">${arrow(d>0)}${fd(k,d)}</span>`:"";
+    const delta=d!==0?`<span class="delta ${d>0?"up":"down"}">${fd(k,d)}${arrow(d>0)}</span>`:"";
     const chev='<svg class="x-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
     return `<div class="xcard has-parts" data-k="${k}" role="button" tabindex="0" style="--c:var(--${k.toLowerCase()})"><div class="x-head"><b>${EX[k].n}</b>${delta}${chev}</div><div class="x-score">${l?fs(k,l.score):"\u2013"}</div><div class="x-sub">${l?`<span>Best ${fs(k,best)}</span><span>Average ${fs(k,avg)}</span>`:"<span>No results yet</span>"}${g?`<span>Goal ${fs(k,g)}</span>`:""}</div>${spark(a.slice(-8).map(x=>x.score),!p||l.score>=p.score)}</div>`}).join("");
   box.querySelectorAll(".xcard").forEach(c=>{
