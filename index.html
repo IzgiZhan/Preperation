@@ -2814,7 +2814,7 @@ async function addFree(date,s,e,msg){
   if(error){msg.textContent=freeErr||error.message;return}
   await loadFree();renderPlanner();renderNotif();
 }
-const FREE_SLOTS=[["🌅 Morning",480,600],["🌤 Day",600,720],["🌆 Evening",1080,1200],["🌙 Evening",1200,1320],["🌌 Night",1320,1440]];
+const FREE_SLOTS=[["🌅 Morning",480,600],["☀️ Day",600,720],["🌆 Evening",1080,1200],["🌙 Evening",1200,1320],["🌌 Night",1320,1440]];
 async function toggleFree(date,s,e,msg){
   const hit=freeSlots.find(f=>f.date===date&&f.s===s&&f.e===e);
   if(hit){await sb.from("free_time").delete().eq("id",hit.id)}
