@@ -1277,9 +1277,8 @@ function chart(){
   pts.forEach((p,i)=>{const x0=L+slot*i+(slot-bw)/2,h=Math.max(3,ih*p.score/mx),last=i===pts.length-1;
     if(i%every===0||last)s+=`<text x="${x0+bw/2}" y="${H-9}" text-anchor="middle" font-size="10.5" fill="var(--mu)">${fmtD(p.date).slice(0,5)}</text>`;
     if(pts.length<=10||last){let by=T+ih-h+10,bx=x0+bw+4,an="start";
-      if(goal&&goal<=mx){const yg=y(goal);if(yg>=by-11&&yg<=by+3)by=yg+13}
+      if(goal&&goal<=mx){const yg=y(goal);if(yg>=by-11&&yg<=by+3)by=yg+16}
       by=Math.min(by,T+ih-3);
-      if(bx+24>W-R){bx=x0-4;an="end"}
       s+=`<text x="${bx}" y="${by}" text-anchor="${an}" font-size="11.5" font-weight="700" fill="var(--tx)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${fs(X,p.score)}</text>`}});
   $("chart").innerHTML=s+"</svg>";
 }
