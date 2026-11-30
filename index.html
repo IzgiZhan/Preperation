@@ -1481,7 +1481,7 @@ function attemptsOf(k){
   const g={};entries.filter(e=>e.exam===k).forEach(e=>{(g[e.date+"|"+(e.ts||0)]??={date:e.date,ts:e.ts||0,v:[]}).v.push(e.score)});
   return Object.values(g).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.ts-y.ts).map(a=>{const sum=a.v.reduce((p,c)=>p+c,0);return {date:a.date,ts:a.ts,score:k==="IELTS"?Math.round(sum/a.v.length*2)/2:sum}});
 }
-const arrow=up=>IC(up?"up":"down");
+const arrow=()=>"";
 function spark(v,up){
   if(v.length<2)return "";const w=140,h=46,mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
   const pts=v.map((x,i)=>(4+i*(w-8)/(v.length-1)).toFixed(1)+","+(h-6-(x-mn)/r*(h-12)).toFixed(1)).join(" ");
