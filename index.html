@@ -1172,6 +1172,7 @@ function fillEntElectives(){
  [["entElective1",0],["entElective2",1]].forEach(([id,index])=>{
   const sel=$(id),current=entSubs[index]||"";
   sel.innerHTML='<option value="">'+(entLang==="kk"?"Пәнді таңдаңыз":"Выберите предмет")+'</option>';
+  sel.options[0].hidden=sel.options[0].disabled=true;
   (index?partnersOf(entSubs[0]):ELECT).forEach(key=>{
    const option=document.createElement("option");option.value=key;option.textContent=subName(key);sel.appendChild(option);
   });
@@ -2895,6 +2896,7 @@ function renderEntSet(){
   const row=el("div",null,"row");
   [0,1].forEach(i=>{const w=el("div"),sel=document.createElement("select");sel.setAttribute("translate","no");
     sel.add(new Option({ru:"Выберите предмет",kk:"Пәнді таңдаңыз"}[siteLang]||"Choose subject",""));
+    sel.options[0].hidden=sel.options[0].disabled=true;
     (i?partnersOf(entSubs[0]):ELECT).forEach(k=>sel.add(new Option(SUBJ[k][siteLang],k)));
     sel.disabled=i===1&&!entSubs[0];
     sel.value=entSubs[i]||"";
