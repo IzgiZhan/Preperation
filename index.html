@@ -2302,11 +2302,16 @@ function topicEditor(id){
     if(res.length===1)nw.r=res[0][0];
     else{adder.appendChild(el("div","Result","mini-h"));adder.appendChild(optRow(res.map(r=>[r[0],r[1]]),nw.r,v=>{nw.r=v;drawAdd()}));if(!nw.r)return}
     adder.appendChild(el("div","Year","mini-h"));adder.appendChild(optRow([Y0-3,Y0-2,Y0-1,Y0].map(y=>[y,String(y)]),nw.y,v=>{nw.y=v}));
-    const ok=el("button","Add this result","main add");ok.type="button";ok.style.marginTop="12px";
-    ok.onclick=()=>{d.items.push({ev:nw.ev,st:nw.st||null,r:nw.r,y:nw.y});nw={};drawList();drawAdd()};adder.appendChild(ok)};
+  };
   drawList();drawAdd();w.append(list,adder);
   const bar=el("div",null,"save-bar"),save=el("button",cur0?"Save":"Add to portfolio","main"),msg=el("p","","mu");save.type="button";
   save.onclick=async()=>{
+    // one button: it adds what is chosen above and saves it
+    if(nw.ev){
+      const ev=evOf(t,nw.ev),needStage=Array.isArray(ev[2])&&ev[2].length;
+      if((needStage&&!nw.st)||!nw.r){msg.textContent="Finish choosing the result first.";return}
+      d.items.push({ev:nw.ev,st:nw.st||null,r:nw.r,y:nw.y});nw={};drawList();drawAdd();
+    }
     if(!d.items.length){msg.textContent="Add at least one result first.";return}
     save.disabled=true;
     const {error}=await sb.from("portfolio_items").upsert({user_id:uid,topic:id,level:autoLevel(t,d.items),items:d.items,updated_at:new Date().toISOString()},{onConflict:"user_id,topic"});
@@ -3364,7 +3369,7 @@ Disconnect|Отключить|Ажырату
 Check connection|Проверить подключение|Қосылымды тексеру
 Open bot|Открыть бота|Ботты ашу
 Best:|Рекорд:|Рекорд:`;
-const TR={};(TRL+"\nFirst choose both elective subjects.|Сначала выбери оба предмета по выбору.|Алдымен екі таңдау пәнін таңда.\nFirst choose at least one section.|Сначала выбери хотя бы одну секцию.|Алдымен кемінде бір бөлімді таңда.\nEnter a score for every chosen section.|Введи балл для каждой выбранной секции.|Таңдалған әр бөлімге балл енгіз.").split("\n").forEach(l=>{const [e,r,k]=l.split("|");TR[e]=[r,k]});
+const TR={};(TRL+"\nFirst choose both elective subjects.|Сначала выбери оба предмета по выбору.|Алдымен екі таңдау пәнін таңда.\nFinish choosing the result first.|Сначала выбери результат до конца.|Алдымен нәтижені толық таңда.\nFirst choose at least one section.|Сначала выбери хотя бы одну секцию.|Алдымен кемінде бір бөлімді таңда.\nEnter a score for every chosen section.|Введи балл для каждой выбранной секции.|Таңдалған әр бөлімге балл енгіз.").split("\n").forEach(l=>{const [e,r,k]=l.split("|");TR[e]=[r,k]});
 const MG={ru:["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],kk:["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"]};
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const TRX=[
