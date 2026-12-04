@@ -1012,7 +1012,7 @@ html body button.wide:hover,html body .auth-submit:hover{transform:translateY(-2
         <div class="block qr-block"><h2>QR</h2><div class="qr-frame" id="qrBox"><span class="profile-share-note">Preparing your QR code</span></div><button class="main" id="pcopy" type="button" disabled>Share Profile</button><p class="profile-share-note" id="profileStatus"></p></div>
       </div>
     </section>
-    <section class="app-panel" id="addPanel"><div class="page-intro"><h2>Add a new result</h2></div><div class="card own"><div class="chips" id="exChips"></div><div class="chips lang-box" data-ctx="add"></div><div class="today-line"><span class="mu">Date</span><div id="addDateBox"></div><b id="todayLbl" hidden></b></div><input type="hidden" id="kind" value="Practice"><div id="entElectiveWrap" hidden class="ent-electives"><b>Таңдау пәндері</b><div class="row"><div><label id="entElectiveLabel1">1-пән</label><select id="entElective1"></select></div><div><label id="entElectiveLabel2">2-пән</label><select id="entElective2"></select></div></div></div><div id="subjWrap" hidden style="margin-bottom:10px"><label>Subject / Пән / Предмет</label><select id="subj"></select></div><div id="examParts" hidden class="parts-box"><div class="parts-heading"><b id="partsTitle">Exam subjects</b></div><div id="partsList"></div><div id="calculatedScore" class="calculated-score" aria-live="polite"><span>Overall score</span><strong>—</strong><small>Select parts and enter their scores</small></div></div><div class="row" id="singleScoreRow"><div><label id="scLbl">Score</label><input type="number" id="score" inputmode="decimal"></div></div><button class="main" id="add">Save Result</button></div></section>
+    <section class="app-panel" id="addPanel"><div class="page-intro"><h2>Add a new result</h2></div><div class="card own"><div class="chips" id="exChips"></div><div class="chips lang-box" data-ctx="add"></div><div class="today-line"><span class="mu">Date</span><div id="addDateBox"></div><b id="todayLbl" hidden></b></div><input type="hidden" id="kind" value="Practice"><div id="entElectiveWrap" hidden class="ent-electives"><b>Таңдау пәндері</b><div class="row"><div><label id="entElectiveLabel1">1-пән</label><select id="entElective1"></select></div><div><label id="entElectiveLabel2">2-пән</label><select id="entElective2"></select></div></div></div><div id="subjWrap" hidden style="margin-bottom:10px"><label>Subject / Пән / Предмет</label><select id="subj"></select></div><div id="examParts" hidden class="parts-box"><div class="parts-heading"><b id="partsTitle">Exam subjects</b></div><div id="partsList"></div><div id="calculatedScore" class="calculated-score" aria-live="polite"><span>Overall score</span><strong>—</strong><small>Select parts and enter their scores</small></div></div><div class="row" id="singleScoreRow"><div><label id="scLbl">Score</label><input type="number" id="score" inputmode="decimal"></div></div><p class="mu" id="addHint" role="status"></p><button class="main" id="add" disabled>Save Result</button></div></section>
     <section class="app-panel" id="progressPanel"><div class="card prog">
 <div class="prog-top"><div class="chips" id="chartChips"></div><div id="rangeChips"></div></div>
 <div class="chips lang-box" data-ctx="chart"></div><select id="csub" hidden style="margin-bottom:12px"></select>
@@ -1080,10 +1080,23 @@ geo:{max:50,kk:"География",ru:"География",en:"Geography"},
 whist:{max:50,kk:"Дүниежүзі тарихы",ru:"Всемирная история",en:"World history"},
 eng:{max:50,kk:"Шет тілі (ағылшын)",ru:"Иностранный язык (английский)",en:"Foreign language (English)"},
 inf:{max:50,kk:"Информатика",ru:"Информатика",en:"Informatics"},
-kzl:{max:50,kk:"Қазақ тілі мен әдебиеті",ru:"Казахский язык и литература",en:"Kazakh language and literature"},
-rul:{max:50,kk:"Орыс тілі мен әдебиеті",ru:"Русский язык и литература",en:"Russian language and literature"},
+kzl:{max:50,kk:"Қазақ тілі",ru:"Казахский язык",en:"Kazakh language"},
+kzlit:{max:50,kk:"Қазақ әдебиеті",ru:"Казахская литература",en:"Kazakh literature"},
+rul:{max:50,kk:"Орыс тілі",ru:"Русский язык",en:"Russian language"},
+rulit:{max:50,kk:"Орыс әдебиеті",ru:"Русская литература",en:"Russian literature"},
 law:{max:50,kk:"Құқық негіздері",ru:"Основы права",en:"Basics of law"}};
 const ELECT=Object.keys(SUBJ).filter(k=>k!=="full"&&!SUBJ[k].m);
+// allowed UNT elective combinations
+const PAIRS=[["math","phys"],["math","inf"],["math","geo"],["bio","chem"],["bio","geo"],["chem","phys"],["whist","geo"],["whist","law"],["whist","eng"],["geo","eng"],["kzl","kzlit"],["rul","rulit"]];
+const partnersOf=a=>PAIRS.filter(p=>p.includes(a)).map(p=>p[0]===a?p[1]:p[0]);
+// keeps the pair valid; picks the second subject by itself when only one fits
+function fixPair(list){
+ const a=ELECT.includes((list||[])[0])?list[0]:"",ok=partnersOf(a);
+ let b=ok.includes((list||[])[1])?list[1]:"";
+ if(!b&&ok.length===1)b=ok[0];
+ return [a,b];
+}
+const pairReady=()=>partnersOf(entSubs[0]).includes(entSubs[1]);
 const TT={
 kk:{plan:"Жоспар",mock:"Сынақ тесттері",tips:"Кеңестер",words:"Үйренетін сөздер мен терминдер",every:n=>"Әр "+n+" күн сайын сынақ тест тапсыр.",next:"Келесі сынақ тест: ",today:"бүгін",ex:"Мысал: ",think:"Ойланып жатырмын...",err:"Көмекші қазір қолжетімсіз. Кейінірек қайталап көр."},
 ru:{plan:"План",mock:"Пробные тесты",tips:"Советы",words:"Слова и термины для изучения",every:n=>"Сдавай пробник каждые "+n+" дн.",next:"Следующий пробник: ",today:"сегодня",ex:"Пример: ",think:"Думаю...",err:"Помощник сейчас недоступен. Попробуй позже."},
@@ -1159,12 +1172,16 @@ function fillEntElectives(){
  [["entElective1",0],["entElective2",1]].forEach(([id,index])=>{
   const sel=$(id),current=entSubs[index]||"";
   sel.innerHTML='<option value="">'+(entLang==="kk"?"Пәнді таңдаңыз":"Выберите предмет")+'</option>';
-  ELECT.forEach(key=>{
-   if(key===entSubs[1-index])return;
+  (index?partnersOf(entSubs[0]):ELECT).forEach(key=>{
    const option=document.createElement("option");option.value=key;option.textContent=subName(key);sel.appendChild(option);
   });
   sel.value=current;
+  sel.disabled=index===1&&!entSubs[0];
  });
+}
+function setElective(i,v){
+ const next=[entSubs[0]||"",entSubs[1]||""];next[i]=v;
+ entSubs=fixPair(next);saveEntElectives();fillElect();renderExamParts();render();
 }
 async function saveEntElectives(){
  lsSet("ent_subjects",entSubs);
@@ -1214,6 +1231,15 @@ function updateCalculatedScore(){
      :`Sum of ${values.length} entered part${values.length===1?"":"s"} · maximum ${max}`;
  }else if(checked.length){hint=""}
  box.innerHTML=`<span>${label}</span><strong>${total}</strong>${hint?`<small>${hint}</small>`:""}`;
+ checkSave(checked.length,values.length);
+}
+// Save stays locked until everything needed is chosen
+function checkSave(chosen,valid){
+ const need=cur==="ENT"&&!pairReady()?"First choose both elective subjects."
+  :!chosen?"First choose at least one section."
+  :valid<chosen?"Enter a score for every chosen section.":"";
+ $("add").disabled=!!need;
+ const h=$("addHint");h.textContent=need?tr(need):"";h.hidden=!need;
 }
 
 function updScore(){renderExamParts();const m=maxOf(cur,null);$("scLbl").textContent="Score (max "+m+")";$("score").step=EX[cur].step;$("score").max=m;$("score").min=0}
@@ -1424,6 +1450,7 @@ async function load(){
 }
 async function add(){
  const dv=aDate.get(),date=dv&&dv<=today()?dv:today(),kind=$("kind").value;let records=[];
+ if(cur==="ENT"&&!pairReady()){alert(tr("First choose both elective subjects."));return}
  if(["IELTS","SAT","ENT"].includes(cur)){
   const checked=[...document.querySelectorAll(".part-toggle:checked")];
   if(!checked.length){alert("Select at least one subject or section.");return}
@@ -1835,7 +1862,7 @@ function updateShare(){const sl=$("pslug").value.trim().toLowerCase();if(sl)$("p
 async function loadProfile(){
   const {data:p}=await sb.from("profiles").select("*").eq("user_id",uid).maybeSingle();
   const {data:pi}=await sb.from("private_info").select("*").eq("user_id",uid).maybeSingle();
-  entSubs=p&&Array.isArray(p.ent_subjects)?p.ent_subjects:lsGet("ent_subjects",[]);
+  entSubs=fixPair(p&&Array.isArray(p.ent_subjects)?p.ent_subjects:lsGet("ent_subjects",[]));
   $("pname").value=p?.display_name||"";$("pslug").value=p?.slug||"";$("ppub").checked=p?!!p.is_public:true;
   $("pgrade").value=/^Grade/.test(pi?.grade||"")?"School student":/^(College|University)$/.test(pi?.grade||"")?"University student":(pi?.grade||"");birth.set(pi?.birthday||"");showAvatar(p?.avatar_url||"");setQuote(p&&p.quote!=null?p.quote:lsGet("quote",""));
   fillElect();renderExamParts();renderEntSet();fillAccount();setProfileEdit(!pi);
@@ -1915,7 +1942,7 @@ async function loadPublic(slug){
   $("ttl").textContent=p.display_name||"Student";if(p.avatar_url){const im=document.createElement("img");im.src=p.avatar_url;im.className="pub-av";im.alt="";$("ttl").prepend(im)}if(p.quote){const q=document.createElement("div");q.className="pub-quote";q.textContent="\u201c"+p.quote+"\u201d";$("ttl").after(q)}$("app").hidden=false;openPanel("progressPanel");load();
 }
 
-$("entElective1").onchange=()=>{entSubs[0]=$("entElective1").value;fillEntElectives();saveEntElectives();renderExamParts()};$("entElective2").onchange=()=>{entSubs[1]=$("entElective2").value;fillEntElectives();saveEntElectives();renderExamParts()};$("subj").onchange=updScore;$("csub").onchange=()=>{chartSub=$("csub").value;render()};
+$("entElective1").onchange=()=>setElective(0,$("entElective1").value);$("entElective2").onchange=()=>setElective(1,$("entElective2").value);$("subj").onchange=updScore;$("csub").onchange=()=>{chartSub=$("csub").value;render()};
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.panel)));
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{chart();freq()},150)});
 const aY=+today().slice(0,4),aDate=dateSel(today(),()=>{const g=aDate.get();if(g&&g>today())aDate.set(today())},aY-1,aY,undefined,today());$("addDateBox").appendChild(aDate.el);
@@ -2323,22 +2350,28 @@ function projectSeries(ys,ds,mx,horizon){
   let gain=gs*horizon;
   // growth slows near the ceiling: more time closes more of the gap, never all of it
   if(gain>0)gain=Math.min(gain,Math.max(0,mx-level)*.8*(1-Math.exp(-horizon/200)));
+  gain=Math.max(gain,-mx*.05);
   const proj=clampN(level+gain,0,mx);
   const sig=Math.sqrt(resid*resid*(1+1/m)+(seG*horizon)**2+(mx*.006)**2*(horizon/7));
   return {proj,sig:Math.max(sig,mx*.02),slope,n:m,level};
 }
-// Chance for one part: how far the forecast sits from that part's goal,
-// plus how often the recent results actually reached it.
-function partChance(proj,sig,tg,recent){
-  const base=Phi((proj-tg)/sig);
-  const hit=recent.length?recent.filter(v=>v>=tg-1e-9).length/recent.length:base;
-  return clampN(.65*base+.35*hit,.02,.97);
+// Chance for one part: compares the gap (goal - forecast) with how much a student
+// can realistically add before the exam. Gap inside that room = "Needs work",
+// no gap or a tiny one = "On track", gap bigger than the room = "Hard".
+function partChance(proj,mx,tg,latest,days){
+  const room=mx*(.07+.13*clampN(days,0,180)/180),gap=tg-proj;
+  let p;
+  if(gap<=1e-9)p=.78+.19*Math.min(1,-gap/room);
+  else{const r=gap/room;p=r<=1?.78-.38*r:.40-.25*(r-1)}
+  if(latest>=tg-1e-9)p=Math.max(p,.72);   // the goal was already reached last time
+  return clampN(p,.05,.97);
 }
 function chanceOf(k,att){
   const a=att||attemptsOf(k),g=goalOf(k),dl=deadlines[k]||null,M=EX[k].max;
   if(!a.length||!g)return null;
   const last=a[a.length-1],horizon=dl?Math.max(0,dayNum(dl)-dayNum(last.date)):0;
   const T=projectSeries(a.slice(-6).map(x=>x.score),a.slice(-6).map(x=>x.date),M,horizon);
+  const days=dl?horizon:60;   // no exam date yet: assume about two months
   // the goal is reached only when every part with a goal of its own is reached
   const pg=partGoals[k]||{},defs=partDefs(k),cd=last.date,cts=last.ts||0;
   const parts=[];const ps=[];
@@ -2348,15 +2381,15 @@ function chanceOf(k,att){
       .sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:(x.ts||0)-(y.ts||0)).slice(-6);
     if(!es.length){ps.push(.5);parts.push({id:p.id,name:p.name,tg,n:0,p:50});return}
     const s=projectSeries(es.map(e=>e.score),es.map(e=>e.date),maxOf(k,p.id),horizon);
-    const last4=es.slice(-4).map(e=>e.score),v=partChance(s.proj,s.sig,tg,last4);
+    const v=partChance(s.proj,maxOf(k,p.id),tg,es[es.length-1].score,days);
     ps.push(v);
     parts.push({id:p.id,name:p.name,tg,n:s.n,now:es[es.length-1].score,proj:s.proj,projR:roundTo(k,s.proj),
                 hit:last4.filter(x=>x>=tg-1e-9).length,of:last4.length,p:Math.round(v*100)});
   });
-  // the whole exam sits close to the weakest part, lifted a little by the strong ones
+  // the whole exam is between the average part and the weakest one
   let raw;
-  if(ps.length){const mn=Math.min(...ps),mean=avgA(ps);raw=mn+(mean-mn)*.35}
-  else raw=partChance(T.proj,T.sig,g,a.slice(-4).map(x=>x.score));
+  if(ps.length){const mn=Math.min(...ps),mean=avgA(ps);raw=mn+(mean-mn)*.65}
+  else raw=partChance(T.proj,M,g,last.score,days);
   return {p:Math.round(clampN(raw,.02,.97)*100),proj:T.proj,projR:roundTo(k,T.proj),week:T.slope*7,
           n:a.length,g,dl,parts,basis:ps.length?"parts":"total",untested:parts.filter(x=>!x.n).length};
 }
@@ -2413,7 +2446,7 @@ function buildSchedule(k,pw){
   out.push({d:tD,type:"exam",title:"Exam day",text:"Good luck! Come early and bring your ID.",ph:"Final"});
   return {list:out,mockEvery,focus:st.filter(s=>W[s.id]>=2).sort((a,b)=>W[b.id]-W[a.id]).slice(0,2).map(s=>s.name)};
 }
-const SUBF={math:["it","eng","econ","sci"],phys:["eng","it","sci"],chem:["med","sci"],bio:["med","sci"],geo:["sci","econ"],whist:["law","edu"],eng:["edu","econ","law"],inf:["it"],kzl:["edu","law"],rul:["edu","law"],law:["law"]};
+const SUBF={math:["it","eng","econ","sci"],phys:["eng","it","sci"],chem:["med","sci"],bio:["med","sci"],geo:["sci","econ"],whist:["law","edu"],eng:["edu","econ","law"],inf:["it"],kzl:["edu","law"],kzlit:["edu","law"],rul:["edu","law"],rulit:["edu","law"],law:["law"]};
 // career match = portfolio topics (65%) + exam subjects (35%)
 function careerScores(){
   const F={};Object.keys(FIELDS).forEach(f=>F[f]={port:[],exam:[],why:[]});
@@ -2652,10 +2685,10 @@ function chanceBlock(k){
     b.appendChild(lg);
     
 const ex=el("div",null,"why-box");
-    ex.append(el("b","Why this number?"),el("p","We take your latest results, forecast your level on exam day and compare it with your goal. The whole exam needs every part to reach its goal, so the weakest part pulls the total down."));
+    ex.append(el("b","Why this number?"),el("p","We forecast your level on exam day and compare the gap to your goal with the time you have left. It is an estimate, not a guarantee."));
     b.appendChild(ex);
 
-    b.appendChild(el("p","The total sits close to your weakest part."+(c.untested?" A part with no results counts as 50%.":""),"mu"));
+    b.appendChild(el("p","The weakest part affects the total the most."+(c.untested?" A part with no results counts as 50%.":""),"mu"));
   }
   const bar=el("div",null,"abar");bar.append(goBtn("What to fix",()=>{asstTab="test";renderAssistant()},"pri","wrench"),hb("My plan",()=>{asstTab="plan";renderAssistant()},"cal"),hb("Why this number?",()=>{asstTab="chat";renderAssistant();chatSend(k,(siteLang!=="en"&&tr1("Why is my chance so low?"))||"Why is my chance so low?")},"bulb"));
   b.appendChild(bar);return b;
@@ -2855,9 +2888,10 @@ function renderEntSet(){
   const row=el("div",null,"row");
   [0,1].forEach(i=>{const w=el("div"),sel=document.createElement("select");sel.setAttribute("translate","no");
     sel.add(new Option("—",""));
-    ELECT.forEach(k=>{if(k!==entSubs[1-i])sel.add(new Option(SUBJ[k][siteLang],k))});
+    (i?partnersOf(entSubs[0]):ELECT).forEach(k=>sel.add(new Option(SUBJ[k][siteLang],k)));
+    sel.disabled=i===1&&!entSubs[0];
     sel.value=entSubs[i]||"";
-    sel.onchange=()=>{const v=[entSubs[0]||"",entSubs[1]||""];v[i]=sel.value;entSubs=v;saveEntElectives();fillElect();renderExamParts();render();renderEntSet()};
+    sel.onchange=()=>{const v=[entSubs[0]||"",entSubs[1]||""];v[i]=sel.value;entSubs=fixPair(v);saveEntElectives();fillElect();renderExamParts();render();renderEntSet()};
     w.append(el("label","Subject "+(i+1)),sel);row.append(w)});
   box.append(row);
 }
@@ -3126,7 +3160,7 @@ Why this number?|Почему такое число?|Неге бұл сан?
 Now|Сейчас|Қазір
 Forecast|Прогноз|Болжам
 Few results so far. Add more tests for a better forecast.|Пока мало результатов. Добавь больше тестов для точного прогноза.|Әзірге нәтиже аз. Болжам дәлірек болу үшін көбірек тест қос.
-We take your latest results, forecast your level on exam day and compare it with your goal. The whole exam needs every part to reach its goal, so the weakest part pulls the total down.|Мы берём твои последние результаты, прогнозируем уровень на день экзамена и сравниваем с целью. Чтобы достичь цели, нужно набрать её в каждой части, поэтому самая слабая часть тянет общий шанс вниз.|Біз соңғы нәтижелеріңді алып, емтихан күніндегі деңгейді болжап, мақсатпен салыстырамыз. Мақсатқа жету үшін әр бөлімде мақсатқа жету керек, сондықтан ең әлсіз бөлім жалпы мүмкіндікті төмендетеді.
+We forecast your level on exam day and compare the gap to your goal with the time you have left. It is an estimate, not a guarantee.|Мы прогнозируем твой уровень на день экзамена и сравниваем разрыв до цели с оставшимся временем. Это оценка, а не гарантия.|Емтихан күніндегі деңгейіңді болжап, мақсатқа дейінгі айырманы қалған уақытпен салыстырамыз. Бұл кепілдік емес, шамамен баға.
 Thinking...|Думаю...|Ойланып жатырмын...
 How can I help you today?|Чем могу помочь сегодня?|Бүгін қалай көмектесе аламын?
 Online · replies in seconds|Онлайн · отвечает за секунды|Онлайн · секундтарда жауап береді
@@ -3317,7 +3351,7 @@ Disconnect|Отключить|Ажырату
 Check connection|Проверить подключение|Қосылымды тексеру
 Open bot|Открыть бота|Ботты ашу
 Best:|Рекорд:|Рекорд:`;
-const TR={};TRL.split("\n").forEach(l=>{const [e,r,k]=l.split("|");TR[e]=[r,k]});
+const TR={};(TRL+"\nFirst choose both elective subjects.|Сначала выбери оба предмета по выбору.|Алдымен екі таңдау пәнін таңда.\nFirst choose at least one section.|Сначала выбери хотя бы одну секцию.|Алдымен кемінде бір бөлімді таңда.\nEnter a score for every chosen section.|Введи балл для каждой выбранной секции.|Таңдалған әр бөлімге балл енгіз.").split("\n").forEach(l=>{const [e,r,k]=l.split("|");TR[e]=[r,k]});
 const MG={ru:["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],kk:["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"]};
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const TRX=[
@@ -3526,7 +3560,7 @@ function topBar(){
   top.append(back,act);return top;
 }
 
-const PN={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking",sat_reading:"Reading & Writing",sat_math:"Math",hist:"History of Kazakhstan",math_l:"Math literacy",read_l:"Reading literacy",math:"Mathematics",phys:"Physics",chem:"Chemistry",bio:"Biology",geo:"Geography",whist:"World history",eng:"English",inf:"Computer science",kzl:"Kazakh language",rul:"Russian language",law:"Fundamentals of law"};
+const PN={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking",sat_reading:"Reading & Writing",sat_math:"Math",hist:"History of Kazakhstan",math_l:"Math literacy",read_l:"Reading literacy",math:"Mathematics",phys:"Physics",chem:"Chemistry",bio:"Biology",geo:"Geography",whist:"World history",eng:"English",inf:"Computer science",kzl:"Kazakh language",kzlit:"Kazakh literature",rul:"Russian language",rulit:"Russian literature",law:"Fundamentals of law"};
 const PMX={listening:9,reading:9,writing:9,speaking:9,sat_reading:800,sat_math:800,hist:20,math_l:10,read_l:10};
 const pmax=id=>PMX[id]||50,pfmt=(ex,v)=>ex==="IELTS"?Number(v).toFixed(1):String(Math.round(v));
 function drawGroup(){
