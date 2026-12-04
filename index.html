@@ -2161,6 +2161,8 @@ const RES={
  camb:[["b1","B1 Preliminary",.3],["b2","B2 First",.5],["c1","C1 Advanced",.8],["c2","C2 Proficiency",1]],
  cefr:[["a2","A2",.3],["b1","B1",.5],["b2","B2",.75],["c1","C1+",1]],
  hsk:[["12","HSK 1–2",.3],["34","HSK 3–4",.6],["56","HSK 5–6",1]],
+ det:[["90","Below 100",.3],["100","100–119",.5],["120","120–134",.75],["135","135+",1]],
+ jlpt:[["n5","N5–N4",.3],["n3","N3",.55],["n2","N2",.8],["n1","N1",1]],
  debate:[["part","Participant",.3],["qf","Quarter-finalist",.5],["sf","Semi-finalist",.65],["final","Finalist",.75],["speaker","Best speaker",.85],["win","🏆 Winner",1]],
  mun:[["del","Delegate",.3],["hm","🎖 Honorable mention",.6],["out","Outstanding delegate",.8],["best","🏆 Best delegate",1]],
  hours:[["20","20+ hours",.3],["50","50+ hours",.5],["100","100+ hours",.75],["200","200+ hours",1]],
@@ -2176,23 +2178,35 @@ const RES={
  course:[["done","Completed",.5],["cert","Certificate",.7],["spec","Specialization (3+ courses)",1]],
  summer:[["part","Participant",.5],["selected","Selected by contest",.8],["grant","Full scholarship",1]],
  work:[["shadow","Job shadowing",.3],["short","Internship < 1 month",.5],["long","Internship 1+ month",.8],["job","Part-time job",1]]};
+/* olympiad lists per subject: only competitions that really have this subject
+   (e.g. the Zhautykov Olympiad is only math, physics and informatics) */
 const OLY_EV=[["resp","Subject olympiad",S_ALL,"oly"],["zhaut","Zhautykov Olympiad",S_INT,"medal"],["intl","International olympiad",S_INT,"medal"],["online","Online olympiad / Kangaroo",S_ALL,"oly"],["other","Other olympiad",S_ALL,"oly"]];
+const O_RESP=["resp","Subject olympiad",S_ALL,"oly"],O_ZH=["zhaut","Zhautykov Olympiad",S_INT,"medal"],O_INTL=["intl","Other international olympiad",S_INT,"medal"],
+  O_ONLINE=["online","Online olympiad / Kangaroo",S_ALL,"oly"],O_OTHER=["other","Other olympiad",S_ALL,"oly"],
+  O_TUY=["tuym","Tuymaada Olympiad",S_INT,"medal"],O_IJSO=["ijso","IJSO (junior science, up to 15)",S_INT,"medal"];
+const io=(id,n)=>[id,n,S_INT,"medal"];
+const olyList=(...mid)=>[O_RESP,...mid,O_INTL,O_ONLINE,O_OTHER];
 /* topic: id, group, name, short text, events [id, name, stages|null, results], career fields */
 const TOPICS=[
- ["oly_math","academic","Mathematics","Math olympiads.",OLY_EV,["it","eng","econ","sci"]],
- ["oly_phys","academic","Physics","Physics olympiads.",OLY_EV,["eng","sci","it"]],
- ["oly_chem","academic","Chemistry","Chemistry olympiads.",OLY_EV,["med","sci"]],
- ["oly_bio","academic","Biology","Biology olympiads.",OLY_EV,["med","sci"]],
- ["oly_inf","academic","Informatics","Programming olympiads.",[...OLY_EV,["cf","Codeforces rating",null,"cf"]],["it","eng"]],
- ["oly_hum","academic","History, geography, languages","Humanities olympiads.",OLY_EV,["law","edu","econ"]],
- ["res_project","science","Research project","Your own science project.",[["daryn","«Дарын» science projects",S_ALL,"oly"],["infomatrix","INFOMATRIX",S_UP,"medal"],["isef","ISEF / international fair",S_INT,"comp"],["other","Other project contest",S_ALL,"comp"]],["sci","med","eng"]],
+ ["oly_math","academic","Mathematics","Math olympiads.",olyList(O_ZH,io("imo","IMO"),io("apmo","APMO (Asian Pacific)"),O_TUY,io("silk","Silk Road math competition")),["it","eng","econ","sci"]],
+ ["oly_phys","academic","Physics","Physics olympiads.",olyList(O_ZH,io("ipho","IPhO"),io("apho","APhO (Asian Physics Olympiad)"),O_IJSO,O_TUY,["iypt","IYPT (young physicists' tournament)",S_UP,"comp"]),["eng","sci","it"]],
+ ["oly_chem","academic","Chemistry","Chemistry olympiads.",olyList(io("icho","IChO"),io("mendel","Mendeleev Olympiad"),O_IJSO,O_TUY),["med","sci"]],
+ ["oly_bio","academic","Biology","Biology olympiads.",olyList(io("ibo","IBO"),O_IJSO),["med","sci"]],
+ ["oly_inf","academic","Informatics","Programming olympiads.",[...olyList(O_ZH,io("ioi","IOI"),io("apio","APIO (Asia-Pacific)"),O_TUY),["cf","Codeforces rating",null,"cf"]],["it","eng"]],
+ ["oly_astro","academic","Astronomy","Astronomy olympiads.",olyList(io("ioaa","IOAA (astronomy & astrophysics)")),["sci","eng"]],
+ ["oly_geo","academic","Geography","Geography olympiads.",olyList(io("igeo","iGeo (geography)")),["sci","edu","econ"]],
+ ["oly_hum","academic","History & law","History and law olympiads.",olyList(),["law","edu","econ"]],
+ ["oly_kaz","academic","Kazakh language & literature","Kazakh language olympiads.",olyList(["abai","Abai readings / literature contest",S_ALL,"laureate"]),["edu","law","arts"]],
+ ["oly_rus","academic","Russian language & literature","Russian language olympiads.",olyList(),["edu","law","arts"]],
+ ["oly_ling","academic","Linguistics","Linguistics olympiads.",olyList(io("iol","IOL (linguistics)")),["edu","it","law"]],
+ ["res_project","science","Research project","Your own science project.",[["daryn","«Дарын» science projects",S_ALL,"oly"],["zerde","«Зерде» junior projects",S_ALL,"oly"],["infomatrix","INFOMATRIX",S_UP,"medal"],["isef","ISEF / international fair",S_INT,"comp"],["other","Other project contest",S_ALL,"comp"]],["sci","med","eng"]],
  ["res_fair","science","Science conferences","Talks at conferences.",[["conf","Conference",S_ALL,"comp"]],["sci","edu"]],
  ["it_robot","it","Robotics","Robotics competitions.",[["fll","FIRST LEGO League (FLL)",S_FIRST,"fll"],["ftc","FIRST Tech Challenge (FTC)",S_FIRST,"ftc"],["frc","FIRST Robotics Competition (FRC)",S_FIRST,"frc"],["wro","World Robot Olympiad (WRO)",S_UP,"comp"],["vex","VEX Robotics",S_FIRST,"vex"],["other","Other robotics contest",S_ALL,"comp"]],["eng","it"]],
  ["it_prog","it","Programming","Apps, websites, games.",[["project","Own app / website / game",null,"project"],["oss","Open-source project",null,"role"]],["it"]],
  ["it_ai","it","Data & AI","AI and data projects.",[["kaggle","Kaggle competition",null,"kaggle"],["ioai","AI olympiad",S_ALL,"medal"],["project","Own AI project",null,"project"]],["it","sci"]],
- ["it_hack","it","Hackathons","Hackathons and tech contests.",[["hack","Hackathon",S_UP,"comp"],["other","Other tech contest",S_ALL,"comp"]],["it","econ"]],
- ["lang_eng","lang","English","Certificates and contests.",[["ielts","IELTS",null,"ielts"],["toefl","TOEFL iBT",null,"toefl"],["camb","Cambridge exam",null,"camb"],["oly","English olympiad",S_ALL,"oly"]],["edu","law","econ"]],
- ["lang_other","lang","Other languages","Chinese, German, Turkish, Korean…",[["hsk","HSK (Chinese)",null,"hsk"],["goethe","Goethe / DELF / DELE",null,"cefr"],["topik","TOPIK (Korean)",null,"cefr"],["oly","Language olympiad",S_ALL,"oly"]],["edu","law"]],
+ ["it_hack","it","Hackathons","Hackathons and tech contests.",[["hack","Hackathon",S_UP,"comp"],["ctf","CTF / cybersecurity contest",S_UP,"comp"],["other","Other tech contest",S_ALL,"comp"]],["it","econ"]],
+ ["lang_eng","lang","English","Certificates and contests.",[["ielts","IELTS",null,"ielts"],["toefl","TOEFL iBT",null,"toefl"],["det","Duolingo English Test",null,"det"],["camb","Cambridge exam",null,"camb"],["oly","English olympiad",S_ALL,"oly"]],["edu","law","econ"]],
+ ["lang_other","lang","Other languages","Chinese, German, Turkish, Korean…",[["hsk","HSK (Chinese)",null,"hsk"],["goethe","Goethe / DELF / DELE",null,"cefr"],["topik","TOPIK (Korean)",null,"cefr"],["jlpt","JLPT (Japanese)",null,"jlpt"],["kaztest","Kaztest (Kazakh)",null,"cefr"],["oly","Language olympiad",S_ALL,"oly"]],["edu","law"]],
  ["lang_debate","lang","Debate & MUN","Debates and Model UN.",[["debate","Debate tournament",S_ALL,"debate"],["mun","Model UN",S_UP,"mun"]],["law","edu"]],
  ["soc_vol","social","Volunteering","Helping people and nature.",[["hours","Volunteer hours",null,"hours"],["org","Volunteer group",null,"role"]],["law","med","edu"]],
  ["soc_lead","social","Leadership","Leading people.",[["parl","School parliament",null,"parl"],["club","Club / community",null,"role"],["capt","Team captain",null,"role"]],["law","econ","edu"]],
@@ -2203,7 +2217,7 @@ const TOPICS=[
  ["art_write","arts","Creative writing","Essays, poems, journalism.",[["contest","Writing contest",S_ALL,"comp"],["pub","Published work",null,"publish"]],["edu","law","arts"]],
  ["sport_comp","sport","Sport","Any sport.",[["comp","Competition",S_ALL,"comp"],["rank","Sport rank",null,"rank"],["team","Team",null,"team"]],["sport","med"]],
  ["biz_start","biz","Entrepreneurship","Own business or startup.",[["own","Own business",null,"biz"],["contest","Startup contest",S_UP,"comp"]],["econ","it"]],
- ["biz_fin","biz","Economics & finance","Finance olympiads and courses.",[["oly","Economics olympiad",S_ALL,"oly"],["course","Finance course",null,"course"]],["econ"]],
+ ["biz_fin","biz","Economics & finance","Finance olympiads and courses.",[["oly","Economics olympiad",S_ALL,"oly"],["finlit","Financial literacy olympiad",S_ALL,"oly"],["course","Finance course",null,"course"]],["econ"]],
  ["ex_course","extra","Online courses","Coursera, Stepik, Khan Academy…",[["course","Online course",null,"course"]],["it","sci","econ"]],
  ["ex_summer","extra","Summer schools","Camps and exchange programs.",[["summer","Summer / winter school",S_UP,"summer"],["exchange","Exchange program",S_INT,"summer"]],["edu","sci"]],
  ["ex_work","extra","Internships & work","Work experience.",[["work","Internship / job",null,"work"]],["econ","eng"]]
@@ -2219,7 +2233,7 @@ function autoLevel(t,items){
 }
 const LEVELS=[["Beginner","Just started"],["Basic","Club or course"],["Good","Can do it alone"],["Strong","Better than most"],["Top","One of the best"]];
 const topicOf=id=>TOPICS.find(t=>t.id===id);
-const evOf=(t,id)=>(t.ev||[]).find(e=>e[0]===id);
+const evOf=(t,id)=>(t.ev||[]).find(e=>e[0]===id)||(t.cat==="academic"?OLY_EV.find(e=>e[0]===id):null);
 const resOf=ev=>ev?RES[ev[3]]||[]:[];
 function achInfo(t,a){const ev=evOf(t,a.ev);if(!ev)return null;const st=a.st&&STG[a.st]?STG[a.st]:null,r=resOf(ev).find(x=>x[0]===a.r);
   // with only one possible stage the name already says it ("International olympiad"), so don't repeat it
@@ -2301,7 +2315,7 @@ function topicEditor(id){
     const res=resOf(ev);
     if(res.length===1)nw.r=res[0][0];
     else{adder.appendChild(el("div","Result","mini-h"));adder.appendChild(optRow(res.map(r=>[r[0],r[1]]),nw.r,v=>{nw.r=v;drawAdd()}));if(!nw.r)return}
-    adder.appendChild(el("div","Year","mini-h"));adder.appendChild(optRow([Y0-3,Y0-2,Y0-1,Y0].map(y=>[y,String(y)]),nw.y,v=>{nw.y=v}));
+    adder.appendChild(el("div","Year","mini-h"));adder.appendChild(optRow([Y0-4,Y0-3,Y0-2,Y0-1,Y0].map(y=>[y,String(y)]),nw.y,v=>{nw.y=v}));
   };
   drawList();drawAdd();w.append(list,adder);
   const bar=el("div",null,"save-bar"),save=el("button",cur0?"Save":"Add to portfolio","main"),msg=el("p","","mu");save.type="button";
@@ -3306,7 +3320,31 @@ Physics|Физика|Физика
 Chemistry|Химия|Химия
 Biology|Биология|Биология
 Informatics|Информатика|Информатика
-History, geography, languages|История, география, языки|Тарих, география, тілдер
+History & law|История и право|Тарих және құқық
+Astronomy|Астрономия|Астрономия
+Geography|География|География
+Kazakh language & literature|Казахский язык и литература|Қазақ тілі мен әдебиеті
+Russian language & literature|Русский язык и литература|Орыс тілі мен әдебиеті
+Linguistics|Лингвистика|Лингвистика
+Other international olympiad|Другая международная олимпиада|Басқа халықаралық олимпиада
+Tuymaada Olympiad|Олимпиада «Туймаада»|«Туймаада» олимпиадасы
+Silk Road math competition|Олимпиада «Шёлковый путь»|«Жібек жолы» олимпиадасы
+IJSO (junior science, up to 15)|IJSO (естествознание, до 15 лет)|IJSO (жаратылыстану, 15 жасқа дейін)
+IYPT (young physicists' tournament)|IYPT (турнир юных физиков)|IYPT (жас физиктер турнирі)
+APMO (Asian Pacific)|APMO (Азиатско-Тихоокеанская)|APMO (Азия-Тынық мұхит)
+APhO (Asian Physics Olympiad)|APhO (Азиатская олимпиада по физике)|APhO (Азия физика олимпиадасы)
+APIO (Asia-Pacific)|APIO (Азиатско-Тихоокеанская)|APIO (Азия-Тынық мұхит)
+IOAA (astronomy & astrophysics)|IOAA (астрономия и астрофизика)|IOAA (астрономия және астрофизика)
+iGeo (geography)|iGeo (география)|iGeo (география)
+IOL (linguistics)|IOL (лингвистика)|IOL (лингвистика)
+Mendeleev Olympiad|Менделеевская олимпиада|Менделеев олимпиадасы
+Abai readings / literature contest|Абаевские чтения / литературный конкурс|Абай оқулары / әдеби байқау
+«Зерде» junior projects|«Зерде» (проекты младших классов)|«Зерде» (кіші сынып жобалары)
+CTF / cybersecurity contest|CTF / соревнование по кибербезопасности|CTF / киберқауіпсіздік жарысы
+Financial literacy olympiad|Олимпиада по финансовой грамотности|Қаржылық сауаттылық олимпиадасы
+JLPT (Japanese)|JLPT (японский)|JLPT (жапон тілі)
+Kaztest (Kazakh)|Казтест (казахский)|Қазтест (қазақ тілі)
+Below 100|Ниже 100|100-ден төмен
 Research project|Научный проект|Ғылыми жоба
 Science conferences|Научные конференции|Ғылыми конференциялар
 Robotics|Робототехника|Робототехника
