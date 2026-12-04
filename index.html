@@ -2894,7 +2894,7 @@ function renderEntSet(){
   const box=$("entSet");if(!box)return;box.replaceChildren(el("h3","UNT elective subjects","sub-h"));
   const row=el("div",null,"row");
   [0,1].forEach(i=>{const w=el("div"),sel=document.createElement("select");sel.setAttribute("translate","no");
-    sel.add(new Option("—",""));
+    sel.add(new Option({ru:"Выберите предмет",kk:"Пәнді таңдаңыз"}[siteLang]||"Choose subject",""));
     (i?partnersOf(entSubs[0]):ELECT).forEach(k=>sel.add(new Option(SUBJ[k][siteLang],k)));
     sel.disabled=i===1&&!entSubs[0];
     sel.value=entSubs[i]||"";
