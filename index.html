@@ -1179,9 +1179,16 @@ function fillEntElectives(){
   sel.disabled=index===1&&!entSubs[0];
  });
 }
+// the heavy redraw waits until the new dropdown is already on screen
+let pairTimer=0;
+function laterPairWork(){
+ clearTimeout(pairTimer);
+ requestAnimationFrame(()=>{clearTimeout(pairTimer);pairTimer=setTimeout(()=>{saveEntElectives();fillElect();render()},0)});
+}
 function setElective(i,v){
  const next=[entSubs[0]||"",entSubs[1]||""];next[i]=v;
- entSubs=fixPair(next);saveEntElectives();fillElect();renderExamParts();render();
+ entSubs=fixPair(next);renderExamParts();   // dropdowns update first
+ laterPairWork();
 }
 async function saveEntElectives(){
  lsSet("ent_subjects",entSubs);
@@ -2891,7 +2898,7 @@ function renderEntSet(){
     (i?partnersOf(entSubs[0]):ELECT).forEach(k=>sel.add(new Option(SUBJ[k][siteLang],k)));
     sel.disabled=i===1&&!entSubs[0];
     sel.value=entSubs[i]||"";
-    sel.onchange=()=>{const v=[entSubs[0]||"",entSubs[1]||""];v[i]=sel.value;entSubs=fixPair(v);saveEntElectives();fillElect();renderExamParts();render();renderEntSet()};
+    sel.onchange=()=>{const v=[entSubs[0]||"",entSubs[1]||""];v[i]=sel.value;entSubs=fixPair(v);renderEntSet();renderExamParts();laterPairWork()};
     w.append(el("label","Subject "+(i+1)),sel);row.append(w)});
   box.append(row);
 }
