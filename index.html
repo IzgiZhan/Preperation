@@ -1449,11 +1449,15 @@ const FROM_RESET=LINK.get("type")==="recovery",LINK_ERROR=LINK.get("error_code")
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 async function load(){
+  const targetsReq=Promise.resolve(sb.from("targets").select("*").eq("user_id",viewUid||uid));
   const {data:e,error}=await sb.from("entries").select("*").eq("user_id",viewUid||uid).order("entry_date",{ascending:false});
   if(error){alert(error.message);return}
   entries=e.map(r=>({id:r.id,exam:r.exam,subject:r.subject,date:r.entry_date,kind:r.kind,score:Number(r.score),rc:r.raw_correct,rt:r.raw_total,ts:Date.parse(r.created_at)}));
-  const {data:t}=await sb.from("targets").select("*").eq("user_id",viewUid||uid);
-  targets={};deadlines={};partGoals={};(t||[]).forEach(r=>{if(r.target!=null)targets[r.exam]=Number(r.target);if(r.deadline)deadlines[r.exam]=r.deadline;if(r.parts&&typeof r.parts==="object"){const o={};Object.keys(r.parts).forEach(id=>{const v=Number(r.parts[id]);if(v>0)o[id]=v});if(Object.keys(o).length)partGoals[r.exam]=o}});if(!viewUid){await loadSubjects();await loadPlanner();await loadPortfolio();await loadFree()}
+  const {data:t}=await targetsReq;
+  targets={};deadlines={};partGoals={};(t||[]).forEach(r=>{if(r.target!=null)targets[r.exam]=Number(r.target);if(r.deadline)deadlines[r.exam]=r.deadline;if(r.parts&&typeof r.parts==="object"){const o={};Object.keys(r.parts).forEach(id=>{const v=Number(r.parts[id]);if(v>0)o[id]=v});if(Object.keys(o).length)partGoals[r.exam]=o}});
+  render();   // show results and chance right away, the rest arrives next
+  if(viewUid)return;
+  await Promise.all([loadSubjects(),loadPlanner(),loadPortfolio(),loadFree()]);
   render();
 }
 async function add(){
@@ -2228,9 +2232,9 @@ function topicPct(it){const t=topicOf(it.topic);const pts=(Array.isArray(it.item
 let portfolio=[],pCat="academic",pSel=null,portErr="",aiRep={},aiBusy={},aiErr={},schedMsg={},schedAll=false;
 let asstEx="IELTS",asstLang=lsGet("asst_lang","en"),perWeek=lsGet("asst_week",4);
 async function loadPortfolio(){
-  const r=await sb.from("portfolio_items").select("*").eq("user_id",uid);
+  const [r,q]=await Promise.all([sb.from("portfolio_items").select("*").eq("user_id",uid),
+    sb.from("assistant_reports").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(30)]);
   if(r.error){portfolio=[];portErr="Run smart_assistant.sql in the Supabase SQL editor."}else{portErr="";portfolio=r.data||[]}
-  const q=await sb.from("assistant_reports").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(30);
   aiRep={};if(!q.error)(q.data||[]).forEach(x=>{if(!aiRep[x.exam])aiRep[x.exam]={key:x.attempt_key,data:x.data}});
 }
 function portStats(){
