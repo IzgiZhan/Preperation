@@ -342,6 +342,13 @@ h2.bad{color:var(--bad)}
 .chip.flag{gap:10px;padding:7px 16px}
 #addDateBox{flex:1;min-width:230px;max-width:360px}
 .chips .rng-label{flex-basis:100%;margin-bottom:-2px}
+/* UNT language sits to the right of the exam chips */
+.ex-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin:0 0 16px}.ex-row>.chips{margin:0;flex:0 1 auto;width:fit-content;max-width:100%}
+.ex-row>.lang-box{padding-left:28px;border-left:1px solid var(--bd)}.ex-row>.lang-box[hidden]{display:none}
+.lang-box>.mu{flex-basis:100%;margin-bottom:-2px;font-size:14px;font-weight:600}
+.ex-row>.chips{position:relative;padding-top:28px}.ex-row>.chips>.rng-label,.ex-row>.lang-box>.mu{position:absolute;top:0;left:0;white-space:nowrap;margin:0}.ex-row>.lang-box>.mu{left:28px}
+@media(max-width:560px){.ex-row>.lang-box>.mu{left:0}}
+@media(max-width:560px){.ex-row>.lang-box{padding-left:0;border-left:0}}
 .stp{position:relative;display:block;width:100%}
 .stp-in{width:100%;padding:12px 44px;text-align:center;font-weight:700;font-size:18px;cursor:default;caret-color:transparent}
 .stp-in::placeholder{font-weight:500;font-size:15px}
@@ -1012,10 +1019,10 @@ html body button.wide:hover,html body .auth-submit:hover{transform:translateY(-2
         <div class="block qr-block"><h2>QR</h2><div class="qr-frame" id="qrBox"><span class="profile-share-note">Preparing your QR code</span></div><button class="main" id="pcopy" type="button" disabled>Share Profile</button><p class="profile-share-note" id="profileStatus"></p></div>
       </div>
     </section>
-    <section class="app-panel" id="addPanel"><div class="page-intro"><h2>Add a new result</h2></div><div class="card own"><div class="chips" id="exChips"></div><div class="chips lang-box" data-ctx="add"></div><div class="today-line"><span class="mu">Date</span><div id="addDateBox"></div><b id="todayLbl" hidden></b></div><input type="hidden" id="kind" value="Practice"><div id="entElectiveWrap" hidden class="ent-electives"><b>Таңдау пәндері</b><div class="row"><div><label id="entElectiveLabel1">1-пән</label><select id="entElective1"></select></div><div><label id="entElectiveLabel2">2-пән</label><select id="entElective2"></select></div></div></div><div id="subjWrap" hidden style="margin-bottom:10px"><label>Subject / Пән / Предмет</label><select id="subj"></select></div><div id="examParts" hidden class="parts-box"><div class="parts-heading"><b id="partsTitle">Exam subjects</b></div><div id="partsList"></div><div id="calculatedScore" class="calculated-score" aria-live="polite"><span>Overall score</span><strong>—</strong><small>Select parts and enter their scores</small></div></div><div class="row" id="singleScoreRow"><div><label id="scLbl">Score</label><input type="number" id="score" inputmode="decimal"></div></div><p class="mu" id="addHint" role="status"></p><button class="main" id="add" disabled>Save Result</button></div></section>
+    <section class="app-panel" id="addPanel"><div class="page-intro"><h2>Add a new result</h2></div><div class="card own"><div class="ex-row"><div class="chips" id="exChips"></div><div class="chips lang-box" data-ctx="add"></div></div><div class="today-line"><span class="mu">Date</span><div id="addDateBox"></div><b id="todayLbl" hidden></b></div><input type="hidden" id="kind" value="Practice"><div id="entElectiveWrap" hidden class="ent-electives"><b>Таңдау пәндері</b><div class="row"><div><label id="entElectiveLabel1">1-пән</label><select id="entElective1"></select></div><div><label id="entElectiveLabel2">2-пән</label><select id="entElective2"></select></div></div></div><div id="subjWrap" hidden style="margin-bottom:10px"><label>Subject / Пән / Предмет</label><select id="subj"></select></div><div id="examParts" hidden class="parts-box"><div class="parts-heading"><b id="partsTitle">Exam subjects</b></div><div id="partsList"></div><div id="calculatedScore" class="calculated-score" aria-live="polite"><span>Overall score</span><strong>—</strong><small>Select parts and enter their scores</small></div></div><div class="row" id="singleScoreRow"><div><label id="scLbl">Score</label><input type="number" id="score" inputmode="decimal"></div></div><p class="mu" id="addHint" role="status"></p><button class="main" id="add" disabled>Save Result</button></div></section>
     <section class="app-panel" id="progressPanel"><div class="card prog">
-<div class="prog-top"><div class="chips" id="chartChips"></div><div id="rangeChips"></div></div>
-<div class="chips lang-box" data-ctx="chart"></div><select id="csub" hidden style="margin-bottom:12px"></select>
+<div class="prog-top"><div class="ex-row"><div class="chips" id="chartChips"></div><div class="chips lang-box" data-ctx="chart"></div></div><div id="rangeChips"></div></div>
+<select id="csub" hidden style="margin-bottom:12px"></select>
 <div class="trend-pill" id="trendPill" hidden></div>
 <div class="sc" id="chart"></div>
 <div class="trend-grid" id="trendCards"></div>
