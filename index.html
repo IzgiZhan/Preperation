@@ -995,6 +995,42 @@ html body #siteSet .set-row button.opt.opt.opt:hover{color:var(--rc)!important}
 html body #siteSet .set-row button.opt.opt.opt.on{background:var(--rc)!important;color:#fff!important;box-shadow:0 2px 8px -2px var(--rc)!important}
 html body #siteSet .set-row button.main.set-copy.set-copy{background:var(--rc)!important;box-shadow:0 4px 14px -4px var(--rc)!important}
 html body #siteSet .set-row button.main.set-copy.set-copy.done{background:var(--ok)!important}
+
+/* AI chat: fills the screen, optional full screen, labelled buttons */
+.aichat{display:flex;flex-direction:column}
+.aichat>.aichat-in{flex:1 1 auto;min-height:0}
+html body .aichat .chat-log{flex:1 1 auto;min-height:0;max-height:none}
+.aichat-acts{display:flex;align-items:center;gap:8px;flex:none}
+html body .aichat-head button.aichat-hb{display:inline-flex;align-items:center;gap:7px;width:auto;height:38px;margin:0;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:none;transform:none;transition:background .15s,border-color .15s}
+html body .aichat-head button.aichat-hb:hover{background:rgba(255,255,255,.26);border-color:#fff}
+html body .aichat-head button.aichat-hb .ico{width:17px;height:17px;flex:none}
+html body .aichat-head button.aichat-del{background:#fff;border-color:#fff;color:#dc2626}
+html body .aichat-head button.aichat-del:hover{background:#fee2e2;border-color:#fee2e2;color:#b91c1c}
+html body .aichat-head button.aichat-del:disabled{opacity:.55;cursor:default;background:#fff;color:#dc2626}
+.aichat.fs{position:fixed;top:0;right:0;bottom:0;left:0;z-index:900;height:auto!important;border-radius:0;padding:0;box-shadow:none;background:var(--card)}
+.aichat.fs>.aichat-in{border-radius:0}
+.aichat.fs .aichat-head{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.aichat.fs .chat-log,.aichat.fs .chat-row,.aichat.fs .qr,.aichat.fs .aichat-ctx{padding-left:max(16px,calc((100% - 860px)/2));padding-right:max(16px,calc((100% - 860px)/2))}
+html:has(.app-panel.active .aichat.fs){overflow:hidden}
+/* coloured header buttons */
+html body .aichat-head button.aichat-back{padding:0 14px 0 10px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
+html body .aichat-head button.aichat-back:hover{background:rgba(255,255,255,.3);border-color:#fff}
+html body .aichat-head button.aichat-del,html body .aichat-head button.aichat-del:disabled{background:linear-gradient(135deg,#f43f5e,#f97316);border:0;color:#fff;box-shadow:0 6px 16px -6px rgba(244,63,94,.9)}
+html body .aichat-head button.aichat-del:hover{background:linear-gradient(135deg,#e11d48,#ea580c);color:#fff;filter:none}
+html body .aichat-head button.aichat-del:disabled{opacity:.5;box-shadow:none}
+/* coloured quick replies */
+html body .aichat .qr button.qrb.qrb.qrb{border:0!important;border-radius:999px!important;font-weight:600;box-shadow:none!important}
+html body .aichat .qr button.qrb.qrb.qrb:nth-child(1){background:#ede9fe!important;color:#6d28d9!important}
+html body .aichat .qr button.qrb.qrb.qrb:nth-child(2){background:#dcfce7!important;color:#15803d!important}
+html body .aichat .qr button.qrb.qrb.qrb:nth-child(3){background:#ffedd5!important;color:#c2410c!important}
+:root[data-theme=dark] body .aichat .qr button.qrb.qrb.qrb:nth-child(1){background:#2e1f52!important;color:#c4b5fd!important}
+:root[data-theme=dark] body .aichat .qr button.qrb.qrb.qrb:nth-child(2){background:#0f2f1d!important;color:#86efac!important}
+:root[data-theme=dark] body .aichat .qr button.qrb.qrb.qrb:nth-child(3){background:#3a2210!important;color:#fdba74!important}
+html body .aichat .qr button.qrb.qrb.qrb:hover{filter:brightness(.95)}
+html body .aichat .qr button.qrb.qrb.qrb .ico{color:inherit!important}
+@media(max-width:600px){html body .aichat-head button.aichat-back{width:38px;padding:0;justify-content:center}html body .aichat-head button.aichat-back span{display:none}html body .aichat-head button.aichat-hb{padding:0 11px}.aichat-ti span{display:none}.aichat-head{gap:9px}}
+html body .block.chat-blk{padding:0;background:none;border:0;box-shadow:none}
+.aichat-ti b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1562,6 +1598,7 @@ const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICP[n]+'<
 Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'});
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
 Object.assign(ICP,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;stroke:none"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/>'});
+Object.assign(ICP,{back:'<path d="M15 18l-6-6 6-6"/>'});
 const fs=(ex,v)=>ex==="IELTS"&&v!=null&&v!==""&&!isNaN(v)?Number(v).toFixed(1):v;
 const fd=(ex,d)=>(d>0?"+":"")+(ex==="IELTS"?Number(d).toFixed(1):d);
 const BI=[[/^save/i,"save"],[/^edit/i,"edit"],[/^add/i,"plus"],[/^cancel/i,"cancel"],[/^details/i,"details"],[/^hide/i,"hide"],[/^change photo/i,"camera"],[/^change password/i,"key"],[/^share/i,"share"],[/^log in/i,"login"],[/^create account/i,"userplus"],[/^mark/i,"save"],[/^turn/i,"bell"],[/^(resend|connect telegram)/i,"send"],[/^disconnect/i,"cancel"],[/^(check|ask again|try again)/i,"refresh"],[/^copy/i,"copy"],[/^show (less|all)/i,"list"]];
@@ -2661,14 +2698,19 @@ function chatCtxStrip(k){
 }
 const QR=[["refresh","Explain simpler"],["cal","Make it a plan"],["bolt","Give an example"]];
 function chatBlock(k){
-  const b=el("div",null,"block");
+  const b=el("div",null,"block chat-blk");
   chatLoad();
   const wrap=el("div",null,"aichat"),inn=el("div",null,"aichat-in");wrap.appendChild(inn);
   const head=el("div",null,"aichat-head"),av=el("div",null,"aichat-av");av.innerHTML=IC("spark");
   const ti=el("div",null,"aichat-ti");ti.append(el("b","AI Coach"),el("span","Online · replies in seconds"));
-  const cl=el("button",null,"aichat-clr");cl.type="button";cl.title="Clear chat";cl.setAttribute("aria-label","Clear chat");cl.innerHTML=IC("trash");
-  cl.onclick=()=>{if(chatBusy)return;chatLog=[];chatSave();renderAssistant()};
-  head.append(av,ti,cl);inn.appendChild(head);
+  wrap.classList.add("fs");
+  const bk=el("button",null,"aichat-hb aichat-back");bk.type="button";bk.innerHTML=IC("back");bk.append(el("span","Back"));bk.title="Back";
+  bk.onclick=()=>{asstTab=asstPrev||"chance";renderAssistant();scrollTo(0,0)};
+  const acts=el("div",null,"aichat-acts");
+  const cl=el("button",null,"aichat-hb aichat-del");cl.type="button";cl.innerHTML=IC("trash");cl.append(el("span","Clear chat"));
+  cl.onclick=()=>{if(chatBusy||!chatLog.length)return;chatLog=[];chatErr="";chatSave();renderAssistant()};
+  cl.disabled=!chatLog.length;
+  acts.append(cl);head.append(bk,av,ti,acts);inn.appendChild(head);
   inn.appendChild(chatCtxStrip(k));
   const log=el("div",null,"chat-log");chatLogEl=log;
   if(!chatLog.length)log.appendChild(chatHero(k));
@@ -2689,9 +2731,19 @@ function chatBlock(k){
   ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};
   row.append(ta,send);inn.appendChild(row);
   b.appendChild(wrap);
-  setTimeout(()=>{log.scrollTop=log.scrollHeight;ta.focus()},30);
+  setTimeout(()=>{fitChat();log.scrollTop=log.scrollHeight;ta.focus()},30);
   return b;
 }
+let asstPrev="chance";
+// the chat always covers the whole working area of the screen (the menu stays visible)
+function fitChat(){
+  const w=document.querySelector(".aichat.fs");if(!w||!w.isConnected)return;
+  const sb=document.querySelector(".sidebar");let left=0,bottom=0;
+  if(sb&&sb.offsetWidth>0){const r=sb.getBoundingClientRect();
+    if(getComputedStyle(sb).position==="fixed"&&r.top>innerHeight/2)bottom=Math.max(0,innerHeight-r.top);else if(r.right<innerWidth/2)left=Math.max(0,r.right)}
+  w.style.left=left+"px";w.style.bottom=bottom+"px";w.style.height="";
+}
+addEventListener("resize",fitChat);
 async function chatSend(k,text){
   if(chatBusy)return;
   chatLoad();
@@ -2719,6 +2771,7 @@ const goBtn=(text,fn,cls,ic)=>{const b=el("button",null,"main "+(cls||"pri"));b.
 const hb=(text,fn,ic,cls)=>{const b=el("button",null,"hbtn"+(cls?" "+cls:""));b.type="button";b.innerHTML=IC(ic);b.append(el("span",text));b.onclick=fn;return b};
 const emptyMsg=(box,text,btn,fn)=>{box.appendChild(el("p",text,"mu"));if(btn)box.appendChild(goBtn(btn,fn,"pri",/goal/i.test(btn)?"target":/result/i.test(btn)?"plus":"compass"))};
 function renderAssistant(){
+  if(asstTab!=="chat")asstPrev=asstTab;
   const box=$("asstBody");if(!box||viewUid||!uid)return;
   if(box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
   box.replaceChildren();
@@ -3249,6 +3302,7 @@ Open the site on|Открывать сайт на|Сайтты ашқанда
 📅 Plans|📅 Планы|📅 Жоспарлар
 Share my profile|Поделиться профилем|Профильмен бөлісу
 Copy profile link|Скопировать ссылку|Сілтемені көшіру
+Back|Назад|Артқа
 Copied!|Скопировано!|Көшірілді!
 🎯 Chance|🎯 Шанс|🎯 Мүмкіндік
 📝 Last test|📝 Последний тест|📝 Соңғы тест
