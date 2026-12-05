@@ -985,6 +985,16 @@ html body #siteSet button.main.set-copy.set-copy.done{background:var(--ok)!impor
 #siteSet .set-copy .ico{width:18px;height:18px}
 #setTabs .seg-btn .ico{width:18px;height:18px;flex:none}
 @media(max-width:640px){html body #siteSet{padding:2px 16px}#siteSet .opt-seg{display:flex;width:100%}html body #siteSet button.opt.opt.opt{flex:1 1 0;padding:0 8px}html body #siteSet button.main.set-copy.set-copy{width:100%}#siteSet .opt-seg.four{display:grid;grid-template-columns:1fr 1fr}}
+
+/* settings: site tab colours */
+#siteSet .c-blue{--rc:#2563eb;--rb:#e8f0ff}#siteSet .c-violet{--rc:#7c3aed;--rb:#f1eaff}#siteSet .c-green{--rc:#059669;--rb:#e1f6ee}#siteSet .c-orange{--rc:#ea580c;--rb:#fff0e5}
+:root[data-theme=dark] #siteSet .c-blue{--rc:#3b82f6;--rb:#132544}:root[data-theme=dark] #siteSet .c-violet{--rc:#8b5cf6;--rb:#23193d}:root[data-theme=dark] #siteSet .c-green{--rc:#10b981;--rb:#0e2a20}:root[data-theme=dark] #siteSet .c-orange{--rc:#f97316;--rb:#33200f}
+#siteSet .set-row .set-ic{background:var(--rc);color:#fff;box-shadow:0 4px 12px -4px var(--rc)}
+#siteSet .set-row .opt-seg{background:var(--rb);border-color:transparent}
+html body #siteSet .set-row button.opt.opt.opt:hover{color:var(--rc)!important}
+html body #siteSet .set-row button.opt.opt.opt.on{background:var(--rc)!important;color:#fff!important;box-shadow:0 2px 8px -2px var(--rc)!important}
+html body #siteSet .set-row button.main.set-copy.set-copy{background:var(--rc)!important;box-shadow:0 4px 14px -4px var(--rc)!important}
+html body #siteSet .set-row button.main.set-copy.set-copy.done{background:var(--ok)!important}
 </style>
 </head>
 <body>
@@ -2979,7 +2989,7 @@ function renderEntSet(){
 }
 function renderSiteSet(){
   const box=$("siteSet");if(!box)return;box.replaceChildren();
-  const row=(ic,title,desc)=>{const r=el("div",null,"set-row"),h=el("div",null,"set-head"),t=el("div",null,"set-txt");
+  const row=(ic,title,desc,c)=>{const r=el("div",null,"set-row c-"+c),h=el("div",null,"set-head"),t=el("div",null,"set-txt");
     h.insertAdjacentHTML("afterbegin",'<span class="set-ic">'+IC(ic)+"</span>");t.append(el("div",title,"set-t"),el("div",desc,"set-d"));h.append(t);r.append(h);box.append(r);return r};
   const seg=(r,opts,val,fn,attr)=>{const s=el("div",null,"opt-seg");s.setAttribute("role","radiogroup");
     opts.forEach(([v,n,ic,badge])=>{const on=v===val,b=el("button",null,"opt"+(on?" on":""));b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",String(on));
@@ -2989,11 +2999,11 @@ function renderSiteSet(){
       const sp=el("span",n);if(badge)sp.setAttribute("translate","no");b.append(sp);
       b.onclick=()=>{fn(v);s.querySelectorAll(".opt").forEach(x=>{const y=x===b;x.classList.toggle("on",y);x.setAttribute("aria-checked",String(y))})};
       s.append(b)});r.append(s)};
-  seg(row("lang","Site language","Language of menus and buttons"),[["en","English",null,"EN"],["ru","Русский",null,"RU"],["kk","Қазақша",null,"KZ"]],siteLang,v=>setLang(v));
-  seg(row("contrast","Theme","Also changes with the button at the top right"),[["light","Light","sun"],["dark","Dark","moon"]],document.documentElement.dataset.theme,v=>setTheme(v),"data-theme-btn");
-  seg(row("login","Open the site on","Page shown after you log in"),[["overview","Overview","home"],["assistantPanel","AI Coach","bot"],["addPanel","Add Exam","pen"],["plannerPanel","Plans","cal"]],lsGet("start_page","overview"),v=>lsSet("start_page",v));
+  seg(row("lang","Site language","Language of menus and buttons","blue"),[["en","English",null,"EN"],["ru","Русский",null,"RU"],["kk","Қазақша",null,"KZ"]],siteLang,v=>setLang(v));
+  seg(row("contrast","Theme","Also changes with the button at the top right","violet"),[["light","Light","sun"],["dark","Dark","moon"]],document.documentElement.dataset.theme,v=>setTheme(v),"data-theme-btn");
+  seg(row("login","Open the site on","Page shown after you log in","green"),[["overview","Overview","home"],["assistantPanel","AI Coach","bot"],["addPanel","Add Exam","pen"],["plannerPanel","Plans","cal"]],lsGet("start_page","overview"),v=>lsSet("start_page",v));
   box.querySelectorAll(".opt-seg").forEach(x=>{if(x.children.length>3)x.classList.add("four")});
-  {const r=row("share","Share my profile","Copy the link to your public profile");
+  {const r=row("share","Share my profile","Copy the link to your public profile","orange");
   const cp=el("button",null,"main set-copy");cp.type="button";cp.insertAdjacentHTML("afterbegin",IC("copy"));const sp=el("span","Copy profile link");cp.append(sp);
   cp.onclick=async()=>{try{await navigator.clipboard.writeText($("plink").value);sp.textContent=tr("Copied!");cp.classList.add("done");setTimeout(()=>{sp.textContent=tr("Copy profile link");cp.classList.remove("done")},1800)}catch(e){}};
   r.append(cp);}
