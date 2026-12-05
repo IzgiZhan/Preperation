@@ -938,6 +938,30 @@ html body button.wide:hover,html body .auth-submit:hover{transform:translateY(-2
 /* ===== Less lag: no blur or endless decoration ===== */
 *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .aichat-head::before{animation:none;filter:none}.chat-hero-ic{animation:none}
+/* ===== Group: one official button style (overrides the playful shapes above) ===== */
+html body #grpBody button.gbtn{--k:var(--ac);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;height:40px;padding:0 18px;border-radius:10px!important;font-size:14px;font-weight:600;letter-spacing:0;box-shadow:none!important;transform:none!important;filter:none!important;transition:background-color .15s,border-color .15s,color .15s!important;background:var(--card)!important;border:1px solid var(--bd)!important;color:var(--tx)!important}
+html body #grpBody button.gbtn:not(:disabled):hover{background:var(--bg)!important;border-color:var(--mu)!important;transform:none!important;filter:none!important}
+html body #grpBody button.gbtn:not(:disabled):active{transform:none!important;filter:none!important;background:var(--bd)!important}
+html body #grpBody button.gbtn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+html body #grpBody button.gbtn.pri,html body #grpBody button.gbtn.ok,html body #grpBody button.gbtn.blue{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+html body #grpBody button.gbtn.pri:not(:disabled):hover,html body #grpBody button.gbtn.ok:not(:disabled):hover,html body #grpBody button.gbtn.blue:not(:disabled):hover{background:var(--ac)!important;border-color:var(--ac)!important;filter:brightness(.92)!important}
+html body #grpBody button.gbtn.danger{background:var(--card)!important;border-color:var(--bd)!important;color:var(--bad)!important}
+html body #grpBody button.gbtn.danger:not(:disabled):hover{background:var(--badbg)!important;border-color:var(--bad)!important}
+html body #grpBody button.gbtn.danger.solid{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+html body #grpBody button.gbtn.danger.solid:not(:disabled):hover{background:var(--bad)!important;filter:brightness(.92)!important}
+html body #grpBody button.gbtn:disabled{opacity:.5;cursor:not-allowed}
+html body #grpBody button.gbtn .ico{width:18px;height:18px;stroke-width:2}
+html body #grpBody button.gbtn.wide{display:flex;width:100%;max-width:320px;margin-left:auto;margin-right:auto}
+html body #grpBody .grp-form button.gbtn.wide{max-width:none}
+html body #grpBody button.gbtn.gbtn.gbtn.gbtn{border-radius:10px!important}
+/* ===== AI coach bottom bar: same official style as the Group buttons ===== */
+html body #asstBody .abar button.main.main.main,html body #asstBody .abar button.hbtn.hbtn.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;height:44px;padding:0 18px;border-radius:10px!important;font-size:14px;font-weight:600;box-shadow:none!important;transform:none!important;filter:none!important;transition:background-color .15s,border-color .15s!important;background:var(--card)!important;border:1px solid var(--bd)!important;color:var(--tx)!important}
+html body #asstBody .abar button.hbtn.hbtn.hbtn:not(:disabled):hover{background:var(--bg)!important;border-color:var(--mu)!important}
+html body #asstBody .abar button.main.main.main{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+html body #asstBody .abar button.main.main.main:not(:disabled):hover{filter:brightness(.92)!important}
+html body #asstBody .abar button.main.main.main:active,html body #asstBody .abar button.hbtn.hbtn.hbtn:active{transform:none!important}
+html body #asstBody .abar button .ico{width:18px;height:18px;stroke-width:2}
+html body #asstBody .abar button.hbtn.hbtn.hbtn .ico{color:var(--ac)}
 </style>
 </head>
 <body>
@@ -2693,7 +2717,8 @@ function chanceBlock(k){
     b.appendChild(el("div","Chance for each part","step"));
     const pb=el("div",null,"pcards"),PIC={listening:"headphones",reading:"book",writing:"pen",speaking:"mic",sat_reading:"book",sat_math:"calc"};
     const fa=v=>k==="IELTS"?(Math.round(v*10)/10).toFixed(1):String(Math.round(v));
-    c.parts.slice().sort((x,y)=>x.p-y.p).forEach(x=>{
+    // bigger parts first (UNT: 50-point subjects before 20 and 10); equal parts: higher chance first
+    c.parts.slice().sort((x,y)=>(maxOf(k,y.id)-maxOf(k,x.id))||(y.p-x.p)).forEach(x=>{
       const pc=x.n?(x.p>=70?"var(--ok)":x.p>=40?"#f59e0b":"var(--bad)"):"var(--mu)";
       const sc=entries.filter(e=>e.exam===k&&e.subject===x.id).sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:(p.ts||0)-(q.ts||0)).map(e=>e.score);
       const card=el("div",null,"pcard"+(x.n?"":" empty"));card.style.setProperty("--pc",pc);
