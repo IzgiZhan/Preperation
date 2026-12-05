@@ -962,6 +962,29 @@ html body #asstBody .abar button.main.main.main:not(:disabled):hover{filter:brig
 html body #asstBody .abar button.main.main.main:active,html body #asstBody .abar button.hbtn.hbtn.hbtn:active{transform:none!important}
 html body #asstBody .abar button .ico{width:18px;height:18px;stroke-width:2}
 html body #asstBody .abar button.hbtn.hbtn.hbtn .ico{color:var(--ac)}
+
+/* settings: site tab (official look) */
+html body #siteSet{padding:4px 24px}
+#siteSet .set-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;padding:18px 0;border-bottom:1px solid var(--bd)}
+#siteSet .set-row:last-child{border-bottom:0}
+#siteSet .set-head{display:flex;align-items:center;gap:14px;flex:1 1 240px;min-width:0}
+#siteSet .set-ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--ac2);color:var(--ac)}
+#siteSet .set-ic .ico{width:20px;height:20px}
+#siteSet .set-t{font-size:15px;font-weight:650;color:var(--tx);line-height:1.3}
+#siteSet .set-d{font-size:13px;color:var(--mu);margin-top:2px;line-height:1.35}
+#siteSet .opt-seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+html body #siteSet button.opt.opt.opt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;min-width:0;margin:0;padding:0 14px;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--mu)!important;font-family:inherit;font-size:14px;font-weight:600;box-shadow:none!important;transform:none!important;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+html body #siteSet button.opt.opt.opt:hover{color:var(--tx)!important}
+html body #siteSet button.opt.opt.opt.on{background:var(--card)!important;color:var(--ac)!important;box-shadow:0 1px 2px rgba(0,0,0,.1),0 0 0 1px var(--bd)!important}
+html body #siteSet button.opt.opt.opt:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#siteSet .opt .ico{width:17px;height:17px;flex:none}
+#siteSet .opt-badge{display:inline-grid;place-items:center;min-width:24px;height:18px;padding:0 4px;border:1.5px solid currentColor;border-radius:5px;font-size:10.5px;font-weight:700;letter-spacing:.3px;line-height:1}
+html body #siteSet button.main.set-copy.set-copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:44px;margin:0;padding:0 20px;border:0!important;border-radius:10px!important;background:var(--ac)!important;color:#fff!important;font-size:14.5px;font-weight:600;box-shadow:none!important;transform:none!important}
+html body #siteSet button.main.set-copy.set-copy:hover{filter:brightness(1.08)}
+html body #siteSet button.main.set-copy.set-copy.done{background:var(--ok)!important}
+#siteSet .set-copy .ico{width:18px;height:18px}
+#setTabs .seg-btn .ico{width:18px;height:18px;flex:none}
+@media(max-width:640px){html body #siteSet{padding:2px 16px}#siteSet .opt-seg{display:flex;width:100%}html body #siteSet button.opt.opt.opt{flex:1 1 0;padding:0 8px}html body #siteSet button.main.set-copy.set-copy{width:100%}#siteSet .opt-seg.four{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1043,9 +1066,9 @@ html body #asstBody .abar button.hbtn.hbtn.hbtn .ico{color:var(--ac)}
         <div class="block qr-block"><h2>QR</h2><div class="qr-frame" id="qrBox"><span class="profile-share-note">Preparing your QR code</span></div><button class="main" id="pcopy" type="button" disabled>Share Profile</button><p class="profile-share-note" id="profileStatus"></p></div>
       </div>
     </section>
-    <section class="app-panel" id="addPanel"><div class="page-intro"><h2>Add a new result</h2></div><div class="card own"><div class="ex-row"><div class="chips" id="exChips"></div><div class="chips lang-box" data-ctx="add"></div></div><div class="today-line"><span class="mu">Date</span><div id="addDateBox"></div><b id="todayLbl" hidden></b></div><input type="hidden" id="kind" value="Practice"><div id="entElectiveWrap" hidden class="ent-electives"><b>Таңдау пәндері</b><div class="row"><div><label id="entElectiveLabel1">1-пән</label><select id="entElective1"></select></div><div><label id="entElectiveLabel2">2-пән</label><select id="entElective2"></select></div></div></div><div id="subjWrap" hidden style="margin-bottom:10px"><label>Subject / Пән / Предмет</label><select id="subj"></select></div><div id="examParts" hidden class="parts-box"><div class="parts-heading"><b id="partsTitle">Exam subjects</b></div><div id="partsList"></div><div id="calculatedScore" class="calculated-score" aria-live="polite"><span>Overall score</span><strong>—</strong><small>Select parts and enter their scores</small></div></div><div class="row" id="singleScoreRow"><div><label id="scLbl">Score</label><input type="number" id="score" inputmode="decimal"></div></div><p class="mu" id="addHint" role="status"></p><button class="main" id="add" disabled>Save Result</button></div></section>
+    <section class="app-panel" id="addPanel"><div class="page-intro"><h2>Add a new result</h2></div><div class="card own"><div class="ex-row"><div class="chips" id="exChips"></div></div><div class="today-line"><span class="mu">Date</span><div id="addDateBox"></div><b id="todayLbl" hidden></b></div><input type="hidden" id="kind" value="Practice"><div id="entElectiveWrap" hidden class="ent-electives"><b>Таңдау пәндері</b><div class="row"><div><label id="entElectiveLabel1">1-пән</label><select id="entElective1"></select></div><div><label id="entElectiveLabel2">2-пән</label><select id="entElective2"></select></div></div></div><div id="subjWrap" hidden style="margin-bottom:10px"><label>Subject / Пән / Предмет</label><select id="subj"></select></div><div id="examParts" hidden class="parts-box"><div class="parts-heading"><b id="partsTitle">Exam subjects</b></div><div id="partsList"></div><div id="calculatedScore" class="calculated-score" aria-live="polite"><span>Overall score</span><strong>—</strong><small>Select parts and enter their scores</small></div></div><div class="row" id="singleScoreRow"><div><label id="scLbl">Score</label><input type="number" id="score" inputmode="decimal"></div></div><p class="mu" id="addHint" role="status"></p><button class="main" id="add" disabled>Save Result</button></div></section>
     <section class="app-panel" id="progressPanel"><div class="card prog">
-<div class="prog-top"><div class="ex-row"><div class="chips" id="chartChips"></div><div class="chips lang-box" data-ctx="chart"></div></div><div id="rangeChips"></div></div>
+<div class="prog-top"><div class="ex-row"><div class="chips" id="chartChips"></div></div><div id="rangeChips"></div></div>
 <select id="csub" hidden style="margin-bottom:12px"></select>
 <div class="trend-pill" id="trendPill" hidden></div>
 <div class="sc" id="chart"></div>
@@ -1132,7 +1155,7 @@ const TT={
 kk:{plan:"Жоспар",mock:"Сынақ тесттері",tips:"Кеңестер",words:"Үйренетін сөздер мен терминдер",every:n=>"Әр "+n+" күн сайын сынақ тест тапсыр.",next:"Келесі сынақ тест: ",today:"бүгін",ex:"Мысал: ",think:"Ойланып жатырмын...",err:"Көмекші қазір қолжетімсіз. Кейінірек қайталап көр."},
 ru:{plan:"План",mock:"Пробные тесты",tips:"Советы",words:"Слова и термины для изучения",every:n=>"Сдавай пробник каждые "+n+" дн.",next:"Следующий пробник: ",today:"сегодня",ex:"Пример: ",think:"Думаю...",err:"Помощник сейчас недоступен. Попробуй позже."},
 en:{plan:"Your plan",mock:"Mock tests",tips:"Tips",words:"Words to learn",every:n=>"Take a mock test every "+n+" days.",next:"Next mock test: ",today:"today",ex:"Example: ",think:"Thinking...",err:"The coach is not available now. Try again later."}};
-let heatSel="",rangeSel="all",hFil="all",subjects=[],subRes=[],coachEx="IELTS",uid=null,viewUid=null,entLang=lsGet("ent_lang","ru"),entSubs=[],chartSub="full";
+let heatSel="",rangeSel="all",hFil="all",subjects=[],subRes=[],coachEx="IELTS",uid=null,viewUid=null,entLang=lsGet("site_lang","en"),entSubs=[],chartSub="full";
 const L=()=>chartEx==="ENT"?TT[entLang]:TT.en;
 const maxOf=(ex,sub)=>ex==="ENT"&&sub&&SUBJ[sub]?SUBJ[sub].max:ex==="SAT"&&sub?800:EX[ex].max;
 const subName=id=>SUBJ[id]?SUBJ[id][entLang]:id;
@@ -1140,14 +1163,7 @@ const subjIds=()=>["full","hist","math_l","read_l",...entSubs.filter(k=>SUBJ[k])
 function fillSubs(sel,val){sel.innerHTML="";subjIds().forEach(id=>{const o=document.createElement("option");o.value=id;o.textContent=subName(id)+(id==="full"?"":" ("+SUBJ[id].max+")");sel.appendChild(o)});sel.value=subjIds().includes(val)?val:"full"}
 function fillElect(){[["sub1",0],["sub2",1]].forEach(([id,i])=>{const s=$(id);s.innerHTML='<option value="">—</option>';ELECT.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=SUBJ[k][entLang];s.appendChild(o)});s.value=entSubs[i]||""})}
 const LANGNAME={kk:"Қазақша",ru:"Русский"};
-function langUI(){
-  document.querySelectorAll(".lang-box").forEach(b=>{
-    const c=b.dataset.ctx,on=c==="add"?cur==="ENT":c==="chart"?chartEx==="ENT":c==="profile"?true:coachEx==="ENT";
-    b.hidden=!on;b.innerHTML="";if(!on)return;
-    b.appendChild(el("span","UNT language:","mu"));
-    [["kk","Қазақша"],["ru","Русский"]].forEach(([k,n])=>{const x=el("button",null,"chip"+(k===entLang?" on":""));x.innerHTML="<span>"+n+"</span>";x.onclick=()=>{entLang=k;lsSet("ent_lang",k);fillElect();renderExamParts();render()};b.appendChild(x)})
-  })
-}
+function langUI(){document.querySelectorAll(".lang-box").forEach(b=>{b.hidden=true;b.innerHTML=""})}
 let entries=[],targets={},deadlines={},partGoals={},cur="IELTS",chartEx="IELTS",col=null,tdoc=null;
 const $=id=>document.getElementById(id);
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
@@ -1197,12 +1213,12 @@ function examPartsFor(ex){return partDefs(ex)}
 function fillEntElectives(){
  const wrap=$("entElectiveWrap");if(!wrap)return;
  wrap.hidden=cur!=="ENT";
- const heading=wrap.querySelector("b");if(heading)heading.textContent=entLang==="kk"?"Таңдау пәндері":"Предметы по выбору";
- $("entElectiveLabel1").textContent=entLang==="kk"?"1-пән":"Предмет 1";$("entElectiveLabel2").textContent=entLang==="kk"?"2-пән":"Предмет 2";
+ const EL3=(kk,ru,en)=>entLang==="kk"?kk:entLang==="ru"?ru:en;const heading=wrap.querySelector("b");if(heading)heading.textContent=EL3("Таңдау пәндері","Предметы по выбору","Elective subjects");
+ $("entElectiveLabel1").textContent=EL3("1-пән","Предмет 1","Subject 1");$("entElectiveLabel2").textContent=EL3("2-пән","Предмет 2","Subject 2");
  if(cur!=="ENT")return;
  [["entElective1",0],["entElective2",1]].forEach(([id,index])=>{
   const sel=$(id),current=entSubs[index]||"";
-  sel.innerHTML='<option value="">'+(entLang==="kk"?"Пәнді таңдаңыз":"Выберите предмет")+'</option>';
+  sel.innerHTML='<option value="">'+EL3("Пәнді таңдаңыз","Выберите предмет","Choose subject")+'</option>';
   sel.options[0].hidden=sel.options[0].disabled=true;
   (index?partnersOf(entSubs[0]):ELECT).forEach(key=>{
    const option=document.createElement("option");option.value=key;option.textContent=subName(key);sel.appendChild(option);
@@ -1535,6 +1551,7 @@ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15
 const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICP[n]+'</svg>',EXICON={IELTS:"globe",SAT:"clip",ENT:"flag"};
 Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'});
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
+Object.assign(ICP,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;stroke:none"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/>'});
 const fs=(ex,v)=>ex==="IELTS"&&v!=null&&v!==""&&!isNaN(v)?Number(v).toFixed(1):v;
 const fd=(ex,d)=>(d>0?"+":"")+(ex==="IELTS"?Number(d).toFixed(1):d);
 const BI=[[/^save/i,"save"],[/^edit/i,"edit"],[/^add/i,"plus"],[/^cancel/i,"cancel"],[/^details/i,"details"],[/^hide/i,"hide"],[/^change photo/i,"camera"],[/^change password/i,"key"],[/^share/i,"share"],[/^log in/i,"login"],[/^create account/i,"userplus"],[/^mark/i,"save"],[/^turn/i,"bell"],[/^(resend|connect telegram)/i,"send"],[/^disconnect/i,"cancel"],[/^(check|ask again|try again)/i,"refresh"],[/^copy/i,"copy"],[/^show (less|all)/i,"list"]];
@@ -1785,7 +1802,7 @@ async function coach(force){
   if(!uid||!box)return;
   const mine=ex==="SUBJECTS"?subMine():entries.filter(e=>e.exam===ex).sort((a,b)=>a.date<b.date?-1:1).slice(-30).map(e=>({date:e.date,type:e.kind,score:e.score,max:maxOf(ex,e.subject||null),subject:e.subject?((SUBJ[e.subject]||{}).en||e.subject):"full test"}));
   if(!mine.length){box.replaceChildren(el("p",{kk:"Алдымен нәтиже қосыңыз, көмекші оны талдайды.",ru:"Добавь первый результат, и помощник его разберёт.",en:"Add your first result and the coach will analyze it."}[lk],"mu"));return}
-  const lang=isE?(entLang==="kk"?"Kazakh":"Russian"):"English",goal=targets[ex]??null,ed=deadlines[ex]||null;
+  const lang=isE?({kk:"Kazakh",ru:"Russian"}[entLang]||"English"):"English",goal=targets[ex]??null,ed=deadlines[ex]||null;
   const sig=JSON.stringify([today(),goal,ed,mine.map(m=>[m.date,m.score,m.subject,m.type])]),key=ex+lang,cache=lsGet("coach_cache",{});
   if(force!==true&&cache[key]&&cache[key].sig===sig){showCoach(cache[key].data,T,mine);return}
   btn.disabled=true;box.replaceChildren(el("p",T.think,"mu"));
@@ -1970,7 +1987,8 @@ async function fillAccount(){
 function setTheme(t){
   document.documentElement.dataset.theme=t;lsSet("theme",t);const tl=$("themeLbl");if(tl)tl.textContent=t==="dark"?"Light":"Dark";
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==="dark"?"#000000":"#ffffff";
-  document.querySelectorAll("[data-theme-btn]").forEach(b=>b.classList.toggle("on",b.dataset.themeBtn===t));
+  document.querySelectorAll("[data-theme-btn]").forEach(b=>{const on=b.dataset.themeBtn===t;b.classList.toggle("on",on);if(b.getAttribute("role")==="radio")b.setAttribute("aria-checked",String(on))});
+  const tb=$("themeToggle");if(tb){const lb=t==="dark"?"Switch to light theme":"Switch to dark theme";tb.title=lb;tb.setAttribute("aria-label",lb)}
 }
 async function copyLink(){
   const url=$("plink").value;if(!url)return;
@@ -2942,7 +2960,7 @@ function renderFree(){
 let setTab0="profile";
 function setTab(t){
   setTab0=t;const tabs=$("setTabs");if(!tabs)return;tabs.replaceChildren();
-  [["profile","👤 Profile"],["site","🌐 Site"],["notif","🔔 Notifications"],["tg","✈️ Telegram"],["password","🔒 Password"]].forEach(([k,n])=>{const b=el("button",n,"seg-btn"+(k===t?" on":""));b.type="button";b.onclick=()=>setTab(k);tabs.appendChild(b)});
+  [["profile","Profile","user"],["site","Site","globe"],["notif","Notifications","bell"],["tg","Telegram","send"],["password","Password","key"]].forEach(([k,n,ic])=>{const b=el("button",null,"seg-btn"+(k===t?" on":""));b.type="button";b.insertAdjacentHTML("afterbegin",IC(ic));b.append(el("span",n));b.onclick=()=>setTab(k);tabs.appendChild(b)});
   document.querySelectorAll("#profilePanel [data-tab]").forEach(c=>c.hidden=c.dataset.tab!==t);
   if(t==="profile")renderEntSet();if(t==="site")renderSiteSet();if(t==="tg")renderTgSet();
 }
@@ -2961,14 +2979,25 @@ function renderEntSet(){
 }
 function renderSiteSet(){
   const box=$("siteSet");if(!box)return;box.replaceChildren();
-  const grp=(title,opts,val,fn)=>{box.appendChild(el("div",title,"step"));const r=el("div",null,"big-opts");
-    opts.forEach(([v,n])=>{const b=el("button",n,"big-opt"+(v===val?" on":""));b.type="button";b.onclick=()=>{fn(v);renderSiteSet()};r.appendChild(b)});box.appendChild(r)};
-  grp("Site language",[["en","English"],["ru","Русский"],["kk","Қазақша"]],siteLang,v=>{setLang(v)});
-  grp("Theme",[["light","☀️ Light"],["dark","🌙 Dark"]],document.documentElement.dataset.theme,v=>setTheme(v));
-  grp("Open the site on",[["overview","🏠 Overview"],["assistantPanel","✨ AI Coach"],["addPanel","✏️ Add Exam"],["plannerPanel","📅 Plans"]],lsGet("start_page","overview"),v=>lsSet("start_page",v));
-  {const sh=el("div","Share my profile","step");box.appendChild(sh);
-  const r=el("div",null,"save-bar");const cp=el("button","Copy profile link","main go");cp.type="button";cp.onclick=async()=>{try{await navigator.clipboard.writeText($("plink").value);cp.lastChild.textContent=tr("Copied!")}catch(e){}};
-  r.appendChild(cp);box.appendChild(r);}
+  const row=(ic,title,desc)=>{const r=el("div",null,"set-row"),h=el("div",null,"set-head"),t=el("div",null,"set-txt");
+    h.insertAdjacentHTML("afterbegin",'<span class="set-ic">'+IC(ic)+"</span>");t.append(el("div",title,"set-t"),el("div",desc,"set-d"));h.append(t);r.append(h);box.append(r);return r};
+  const seg=(r,opts,val,fn,attr)=>{const s=el("div",null,"opt-seg");s.setAttribute("role","radiogroup");
+    opts.forEach(([v,n,ic,badge])=>{const on=v===val,b=el("button",null,"opt"+(on?" on":""));b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",String(on));
+      if(attr)b.setAttribute(attr,v);
+      if(ic)b.insertAdjacentHTML("beforeend",IC(ic));
+      if(badge){const g=el("span",badge,"opt-badge");g.setAttribute("translate","no");b.append(g)}
+      const sp=el("span",n);if(badge)sp.setAttribute("translate","no");b.append(sp);
+      b.onclick=()=>{fn(v);s.querySelectorAll(".opt").forEach(x=>{const y=x===b;x.classList.toggle("on",y);x.setAttribute("aria-checked",String(y))})};
+      s.append(b)});r.append(s)};
+  seg(row("lang","Site language","Language of menus and buttons"),[["en","English",null,"EN"],["ru","Русский",null,"RU"],["kk","Қазақша",null,"KZ"]],siteLang,v=>setLang(v));
+  seg(row("contrast","Theme","Also changes with the button at the top right"),[["light","Light","sun"],["dark","Dark","moon"]],document.documentElement.dataset.theme,v=>setTheme(v),"data-theme-btn");
+  seg(row("login","Open the site on","Page shown after you log in"),[["overview","Overview","home"],["assistantPanel","AI Coach","bot"],["addPanel","Add Exam","pen"],["plannerPanel","Plans","cal"]],lsGet("start_page","overview"),v=>lsSet("start_page",v));
+  box.querySelectorAll(".opt-seg").forEach(x=>{if(x.children.length>3)x.classList.add("four")});
+  {const r=row("share","Share my profile","Copy the link to your public profile");
+  const cp=el("button",null,"main set-copy");cp.type="button";cp.insertAdjacentHTML("afterbegin",IC("copy"));const sp=el("span","Copy profile link");cp.append(sp);
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText($("plink").value);sp.textContent=tr("Copied!");cp.classList.add("done");setTimeout(()=>{sp.textContent=tr("Copy profile link");cp.classList.remove("done")},1800)}catch(e){}};
+  r.append(cp);}
+  translateTree(box);
 }
 
 /* ===================== TELEGRAM ===================== */
@@ -3192,6 +3221,14 @@ Your quote|Твоя цитата|Дәйексөзің
 🔔 Notifications|🔔 Уведомления|🔔 Хабарламалар
 🔒 Password|🔒 Пароль|🔒 Құпиясөз
 Site language|Язык сайта|Сайт тілі
+Profile|Профиль|Профиль
+Site|Сайт|Сайт
+Light|Светлая|Ашық
+Dark|Тёмная|Қараңғы
+Language of menus and buttons|Язык меню и кнопок|Мәзір мен батырмалар тілі
+Also changes with the button at the top right|Меняется и кнопкой справа вверху|Жоғарғы оң жақтағы батырмамен де ауысады
+Page shown after you log in|Страница после входа|Кіргеннен кейін ашылатын бет
+Copy the link to your public profile|Скопируйте ссылку на открытый профиль|Ашық профиль сілтемесін көшіріңіз
 Theme|Тема|Тақырып
 ☀️ Light|☀️ Светлая|☀️ Ашық
 🌙 Dark|🌙 Тёмная|🌙 Қараңғы
@@ -3498,7 +3535,7 @@ function translateTree(root){
   let n;while((n=w.nextNode())){if(n.__en===undefined||(n.nodeValue!==n.__tr&&n.nodeValue!==n.__en))n.__en=n.nodeValue;const v=tr(n.__en);if(n.nodeValue!==v)n.nodeValue=v;n.__tr=v}
   root.querySelectorAll("[placeholder]").forEach(e=>{if(e.dataset.enPh===undefined)e.dataset.enPh=e.placeholder;e.placeholder=tr(e.dataset.enPh)});
 }
-function setLang(v){siteLang=v;lsSet("site_lang",v);document.documentElement.lang=v==="kk"?"kk":v;if(v!=="en"){asstLang=v;lsSet("asst_lang",v)}setQuote(quoteTxt);translateTree(document.body);}
+function setLang(v){siteLang=v;lsSet("site_lang",v);entLang=v;try{fillEntElectives();renderExamParts();render();renderEntSet()}catch(e){}document.documentElement.lang=v==="kk"?"kk":v;if(v!=="en"){asstLang=v;lsSet("asst_lang",v)}setQuote(quoteTxt);translateTree(document.body);}
 document.documentElement.lang=siteLang;
 
 /* a draggable scroll handle next to the section buttons */
