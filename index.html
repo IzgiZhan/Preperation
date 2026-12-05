@@ -1015,9 +1015,11 @@ html:has(.app-panel.active .aichat.fs){overflow:hidden}
 /* coloured header buttons */
 html body .aichat-head button.aichat-back{padding:0 14px 0 10px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
 html body .aichat-head button.aichat-back:hover{background:rgba(255,255,255,.3);border-color:#fff}
-html body .aichat-head button.aichat-del,html body .aichat-head button.aichat-del:disabled{background:linear-gradient(135deg,#f43f5e,#f97316);border:0;color:#fff;box-shadow:0 6px 16px -6px rgba(244,63,94,.9)}
-html body .aichat-head button.aichat-del:hover{background:linear-gradient(135deg,#e11d48,#ea580c);color:#fff;filter:none}
-html body .aichat-head button.aichat-del:disabled{opacity:.5;box-shadow:none}
+html body .aichat-head button.aichat-del,html body .aichat-head button.aichat-del:disabled{padding:0 14px 0 5px;gap:9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);color:#fff;box-shadow:none}
+html body .aichat-head button.aichat-del .ico{width:28px;height:28px;padding:6px;border-radius:8px;background:#f43f5e;color:#fff;stroke-width:2;box-shadow:0 3px 10px -3px rgba(244,63,94,.9)}
+html body .aichat-head button.aichat-del:hover{background:rgba(255,255,255,.95);border-color:#fff;color:#e11d48}
+html body .aichat-head button.aichat-del:disabled{opacity:.45}
+html body .aichat-head button.aichat-del:disabled:hover{background:rgba(255,255,255,.14);color:#fff}
 /* coloured quick replies */
 html body .aichat .qr button.qrb.qrb.qrb{border:0!important;border-radius:999px!important;font-weight:600;box-shadow:none!important}
 html body .aichat .qr button.qrb.qrb.qrb:nth-child(1){background:#ede9fe!important;color:#6d28d9!important}
@@ -1031,6 +1033,22 @@ html body .aichat .qr button.qrb.qrb.qrb .ico{color:inherit!important}
 @media(max-width:600px){html body .aichat-head button.aichat-back{width:38px;padding:0;justify-content:center}html body .aichat-head button.aichat-back span{display:none}html body .aichat-head button.aichat-hb{padding:0 11px}.aichat-ti span{display:none}.aichat-head{gap:9px}}
 html body .block.chat-blk{padding:0;background:none;border:0;box-shadow:none}
 .aichat-ti b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* chat scroll bar + newest button */
+html body .aichat .chat-scroll{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+html body .aichat .chat-scroll>.chat-log{flex:1 1 auto;min-height:0;max-height:none}
+.aichat .aichat-head,.aichat .aichat-ctx,.aichat .qr,.aichat .chat-row{flex:none}
+.cs-bar{position:absolute;top:8px;bottom:8px;right:5px;width:12px;z-index:4;border-radius:99px;background:rgba(124,58,237,.10);cursor:pointer;touch-action:none}
+.cs-bar[hidden]{display:none}
+.cs-bar i{display:block;width:12px;border-radius:99px;background:linear-gradient(180deg,#7c3aed,#db2777);opacity:.6;cursor:grab;touch-action:none;transition:opacity .15s}
+.cs-bar:hover i,.cs-bar.drag i{opacity:1}.cs-bar.drag i{cursor:grabbing}
+:root[data-theme=dark] .cs-bar{background:rgba(168,85,247,.16)}
+html body .aichat button.cs-down{position:absolute;right:28px;bottom:14px;z-index:4;width:42px;height:42px;padding:0;margin:0;border-radius:50%;border:0;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 8px 20px -8px rgba(124,58,237,.9);cursor:pointer;transform:none}
+html body .aichat button.cs-down[hidden]{display:none}
+html body .aichat button.cs-down .ico{width:20px;height:20px;stroke-width:2.2}
+html body .aichat button.cs-down:hover{filter:brightness(1.08)}
+@media(max-width:600px){.cs-bar{width:10px;right:3px}.cs-bar i{width:10px}html body .aichat button.cs-down{right:20px}}
+html body .aichat.fs .chat-scroll>.chat-log{padding-right:max(28px,calc((100% - 860px)/2))}
 </style>
 </head>
 <body>
@@ -1598,7 +1616,7 @@ const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICP[n]+'<
 Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'});
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
 Object.assign(ICP,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;stroke:none"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/>'});
-Object.assign(ICP,{back:'<path d="M15 18l-6-6 6-6"/>'});
+Object.assign(ICP,{back:'<path d="M15 18l-6-6 6-6"/>',chevd:'<path d="M6 9l6 6 6-6"/>'});
 const fs=(ex,v)=>ex==="IELTS"&&v!=null&&v!==""&&!isNaN(v)?Number(v).toFixed(1):v;
 const fd=(ex,d)=>(d>0?"+":"")+(ex==="IELTS"?Number(d).toFixed(1):d);
 const BI=[[/^save/i,"save"],[/^edit/i,"edit"],[/^add/i,"plus"],[/^cancel/i,"cancel"],[/^details/i,"details"],[/^hide/i,"hide"],[/^change photo/i,"camera"],[/^change password/i,"key"],[/^share/i,"share"],[/^log in/i,"login"],[/^create account/i,"userplus"],[/^mark/i,"save"],[/^turn/i,"bell"],[/^(resend|connect telegram)/i,"send"],[/^disconnect/i,"cancel"],[/^(check|ask again|try again)/i,"refresh"],[/^copy/i,"copy"],[/^show (less|all)/i,"list"]];
@@ -2701,6 +2719,7 @@ function chatBlock(k){
   const b=el("div",null,"block chat-blk");
   chatLoad();
   const wrap=el("div",null,"aichat"),inn=el("div",null,"aichat-in");wrap.appendChild(inn);
+  inn.addEventListener("scroll",()=>{if(inn.scrollTop)inn.scrollTop=0});
   const head=el("div",null,"aichat-head"),av=el("div",null,"aichat-av");av.innerHTML=IC("spark");
   const ti=el("div",null,"aichat-ti");ti.append(el("b","AI Coach"),el("span","Online · replies in seconds"));
   wrap.classList.add("fs");
@@ -2716,7 +2735,7 @@ function chatBlock(k){
   if(!chatLog.length)log.appendChild(chatHero(k));
   chatLog.forEach(m=>log.appendChild(chatRow(m)));
   if(chatBusy)log.appendChild(typingRow());
-  inn.appendChild(log);
+  inn.appendChild(chatScroller(log));
   if(chatErr){const w=el("div",null,"ai-err");w.append(el("b","Chat did not answer"),el("p",chatErr));w.style.margin="0 12px 8px";inn.appendChild(w)}
   const qr=el("div",null,"qr");chatQrEl=qr;qr.hidden=!chatLog.length||chatBusy;
   QR.forEach(([icn,t])=>{const c=el("button",null,"hbtn qrb");c.type="button";c.innerHTML=IC(icn);c.append(el("span",t));
@@ -2735,6 +2754,25 @@ function chatBlock(k){
   return b;
 }
 let asstPrev="chance";
+// visible scroll bar on the right of the messages (drag it, or click the track) + "jump to the newest" button
+function chatScroller(log){
+  const lw=el("div",null,"chat-scroll"),trk=el("div",null,"cs-bar"),th=el("i");trk.appendChild(th);
+  const dn=el("button",null,"cs-down");dn.type="button";dn.innerHTML=IC("chevd");dn.title="Newest messages";dn.setAttribute("aria-label","Newest messages");
+  lw.append(log,trk,dn);
+  const MIN=40;let drag=null;
+  const geo=()=>{const ch=log.clientHeight,sh=log.scrollHeight,th_=trk.clientHeight,h=Math.max(MIN,th_*ch/Math.max(sh,1));return{ch,sh,th_,h}};
+  const upd=()=>{const g=geo(),st=log.scrollTop,on=g.sh-g.ch>4;trk.hidden=!on;dn.hidden=!(g.sh-g.ch-st>160);if(!on)return;
+    th.style.height=g.h+"px";th.style.transform="translateY("+(st/(g.sh-g.ch)*(g.th_-g.h))+"px)"};
+  log.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
+  try{new ResizeObserver(upd).observe(log);new MutationObserver(()=>requestAnimationFrame(upd)).observe(log,{childList:true,subtree:true,characterData:true})}catch(e){}
+  th.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();drag={y:e.clientY,st:log.scrollTop};th.setPointerCapture(e.pointerId);log.style.scrollBehavior="auto";trk.classList.add("drag")});
+  th.addEventListener("pointermove",e=>{if(!drag)return;const g=geo();if(g.th_-g.h>0)log.scrollTop=drag.st+(e.clientY-drag.y)*(g.sh-g.ch)/(g.th_-g.h)});
+  ["pointerup","pointercancel"].forEach(n=>th.addEventListener(n,()=>{drag=null;log.style.scrollBehavior="";trk.classList.remove("drag")}));
+  trk.addEventListener("pointerdown",e=>{if(e.target!==trk)return;const r=th.getBoundingClientRect();log.scrollBy({top:(e.clientY<r.top?-1:1)*log.clientHeight*.85,behavior:"smooth"})});
+  dn.onclick=()=>log.scrollTo({top:log.scrollHeight,behavior:"smooth"});
+  setTimeout(upd,60);setTimeout(upd,400);
+  return lw;
+}
 // the chat always covers the whole working area of the screen (the menu stays visible)
 function fitChat(){
   const w=document.querySelector(".aichat.fs");if(!w||!w.isConnected)return;
@@ -3303,6 +3341,7 @@ Open the site on|Открывать сайт на|Сайтты ашқанда
 Share my profile|Поделиться профилем|Профильмен бөлісу
 Copy profile link|Скопировать ссылку|Сілтемені көшіру
 Back|Назад|Артқа
+Newest messages|Новые сообщения|Жаңа хабарламалар
 Copied!|Скопировано!|Көшірілді!
 🎯 Chance|🎯 Шанс|🎯 Мүмкіндік
 📝 Last test|📝 Последний тест|📝 Соңғы тест
