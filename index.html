@@ -3830,7 +3830,7 @@ const UNIS=[
  {id:"aitu",name:"Astana IT University (AITU)",city:"Astana",cc:"KZ",url:"https://astanait.edu.kz/en/how-to-apply",
   req:[{ex:"UNT",lab:"min",min:50},{ex:"IELTS",lab:"min",min:5,sub:{en:"indicative score on ielts.org",ru:"ориентировочно, по ielts.org",kk:"шамамен, ielts.org бойынша"}}],
   note:{en:"Admission by the AITU Excellence Test (AET) and minimum UNT scores.",ru:"Поступление по AITU Excellence Test (AET) и минимальным баллам ЕНТ.",kk:"Қабылдау AITU Excellence Test (AET) және ҰБТ ең төменгі балы бойынша."}},
- {id:"sdu",name:"SDU University",city:"Kaskelen",cc:"KZ",url:"https://sdu.edu.kz",
+ {id:"sdu",name:"SDU University (Suleyman Demirel University)",city:"Kaskelen",cc:"KZ",url:"https://sdu.edu.kz",
   req:[{ex:"UNT",lab:"min",min:50},{ex:"IELTS",lab:"min",min:5.5}],
   note:{en:"Most programmes are taught in English.",ru:"Большинство программ на английском языке.",kk:"Бағдарламалардың көбі ағылшын тілінде."}},
  {id:"kimep",name:"KIMEP University",city:"Almaty",cc:"KZ",url:"https://www.kimep.kz",
@@ -3880,8 +3880,8 @@ const UNI_ALIAS={
  nus:/\bNUS\b|national university of singapore|университет сингапура|сингапур ұлттық/i,
  hku:/\bHKU\b|university of hong kong|гонконгск|гонконг университет/i,
  metu:/\bMETU\b|odt[üu]|middle east technical|ближневосточн/i};
-const UNI_ALT={sdu:["SDU University","Suleyman Demirel University (Kazakhstan)","Süleyman Demirel University (Kazakhstan)"],aitu:["Astana IT University","Astana International Technological University"],kbtu:["Kazakh-British Technical University","KBTU Building"],enu:["L. N. Gumilev Eurasian National University","Eurasian National University"],kimep:["KIMEP University","KIMEP"]};
-const UNI_RU={nu:"Назарбаев Университет",kaznu:"Казахский национальный университет имени аль-Фараби",enu:"Евразийский национальный университет имени Л. Н. Гумилёва",kbtu:"Казахстанско-Британский технический университет",aitu:"Astana IT University",sdu:"SDU University",kimep:"КИМЭП"};
+const UNI_ALT={sdu:["Suleyman Demirel University","SDU University","Suleyman Demirel University (Kazakhstan)"],aitu:["Astana IT University","Astana International Technological University"],kbtu:["Kazakh-British Technical University","KBTU Building"],enu:["L. N. Gumilev Eurasian National University","Eurasian National University"],kimep:["KIMEP University","KIMEP"]};
+const UNI_RU={nu:"Назарбаев Университет",kaznu:"Казахский национальный университет имени аль-Фараби",enu:"Евразийский национальный университет имени Л. Н. Гумилёва",kbtu:"Казахстанско-Британский технический университет",aitu:"Astana IT University",sdu:"Университет имени Сулеймана Демиреля",kimep:"КИМЭП"};
 const UNI_WIKI={nu:"Nazarbayev University",kaznu:"Al-Farabi Kazakh National University",enu:"L. N. Gumilev Eurasian National University",kbtu:"Kazakh-British Technical University",
  aitu:"Astana IT University",sdu:"SDU University",kimep:"KIMEP University",mit:"Massachusetts Institute of Technology",stanford:"Stanford University",imperial:"Imperial College London",
  uoft:"University of Toronto",nus:"National University of Singapore",hku:"University of Hong Kong",metu:"Middle East Technical University"};
@@ -3925,7 +3925,7 @@ const UNI_BAD=/logo|seal|emblem|coat[ _]of[ _]arms|crest|wordmark|flag|map|icon|
 const uniFile=f=>({src:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f.replace(/ /g,"_"))+"?width=800",page:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"))});
 const UNI_GOODNAME=/building|campus|main|hall|dome|quad|tower|library|aerial|panorama|view|facade|entrance|university|institute|college|universit|здани|корпус|университет|ғимарат|кампус/i;
 async function uniPhotos(id){
-  const key="uniimg5_"+id,c=lsGet(key,null);if(c&&Array.isArray(c.v)&&c.v.length&&c.t>Date.now()-14*864e5)return c.v;
+  const key="uniimg6_"+id,c=lsGet(key,null);if(c&&Array.isArray(c.v)&&c.v.length&&c.t>Date.now()-14*864e5)return c.v;
   const j=async url=>{const r=await fetch(url);if(!r.ok)throw 0;return r.json()};
   const out=[],add=f=>{if(f&&!UNI_BAD.test(f)&&!out.some(x=>x.f===f))out.push(Object.assign({f},uniFile(f)))};
   const wapi=(lang,q)=>"https://"+lang+".wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&"+q;
