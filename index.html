@@ -1423,6 +1423,32 @@ html body .aichat.fs .chat-row .chat-send.wait{background:var(--ac,#0a6cff)!impo
 @keyframes sendwait{50%{opacity:.55}}
 html body .aichat .ut-r{grid-template-columns:78px 104px 1fr!important}
 @media(max-width:600px){html body .aichat .ut-r{grid-template-columns:66px 92px 1fr!important;column-gap:10px!important}}
+
+/* university card: only exams with coloured dots */
+html body .aichat .ut,html body .aichat .ut-note,html body .aichat .ut-desc,html body .aichat .ut-subs{display:none!important}
+html body .aichat .up{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body .aichat .up-br{flex-basis:100%;height:0}
+html body .aichat .up-p{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--cg-me,#f4f4f4);font-size:14px;color:var(--cg-tx,#0d0d0d)}
+html body .aichat .up-p i{width:10px;height:10px;border-radius:50%;flex:none}
+html body .aichat .up-p b{font-weight:700;letter-spacing:.02em}
+html body .aichat .up-sc strong{font-weight:700;font-variant-numeric:tabular-nums}
+html body .aichat .up-sc em{font-style:normal;margin-left:4px;color:var(--cg-mu,#6b6b6b);font-weight:500;font-variant-numeric:tabular-nums}
+html body .aichat .up-or{font-size:12.5px;color:var(--cg-mu,#6b6b6b);font-weight:500}
+html body .aichat .uc-bd{justify-content:center;gap:14px}
+html body .aichat .uc-img,html body .aichat .ma-img{cursor:zoom-in}
+/* photo viewer */
+.pv{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:56px 16px 64px;background:rgba(0,0,0,.86);animation:pvin .15s ease}
+@keyframes pvin{from{opacity:0}}
+.pv>img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);cursor:zoom-out}
+.pv button.pv-x{position:absolute;top:14px;right:14px;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;box-shadow:none;transform:none}
+.pv button.pv-x:hover{background:rgba(255,255,255,.26)}
+.pv button.pv-x .ico{width:22px;height:22px}
+.pv-bar{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:14px;color:#fff;font-size:14px}
+.pv-bar a{color:rgba(255,255,255,.75);font-size:12.5px}
+html body .aichat .up-sc{display:inline-flex;align-items:baseline;gap:10px}
+html body .aichat .up-sc em{margin-left:0}
+html body .aichat .up-need{display:inline-flex;align-items:baseline;gap:5px}
+html body .aichat .up-need small{font-size:12px;color:var(--cg-mu,#6b6b6b);font-weight:500}
 </style>
 </head>
 <body>
@@ -3141,7 +3167,7 @@ function chatRow(m,empty){
   rp.append(cpb,rpb);
   const col=el("div",null,"msg-col");
   if(m.att&&m.att.length){const w=el("div",null,"msg-att");m.att.forEach(a=>{
-    if(a.type==="img"&&a.thumb){const im=document.createElement("img");im.src=a.thumb;im.alt=a.name||"";im.className="ma-img";w.appendChild(im)}
+    if(a.type==="img"&&a.thumb){const im=document.createElement("img");im.src=a.thumb;im.alt=a.name||"";im.className="ma-img";im.onclick=()=>openPhoto(a.thumb,a.name);w.appendChild(im)}
     else{const f=el("div",null,"ma-file"),ic=el("span",null,"at-ic");ic.innerHTML=IC(a.type==="img"?"image":"file");const t=el("div",null,"at-tx"),nm=el("b",a.name);nm.setAttribute("translate","no");t.append(nm,el("span",a.ext||""));f.append(ic,t);w.appendChild(f)}});col.appendChild(w)}
   col.append(bub);
   if(m.role==="ai"&&!empty&&m.unis){const cs=uniCards(m.unis);if(cs)col.appendChild(cs)}
@@ -3834,25 +3860,37 @@ function uniCard(id){
   uniPhotos(id).then(list=>{if(!list.length||!ph.isConnected)return;let n=0;const img=document.createElement("img");img.alt=u.name;img.className="uc-img";img.decoding="async";
     img.onload=()=>{ph.classList.add("has");let cr=ph.querySelector(".uc-cr");if(!cr){cr=document.createElement("a");cr.className="uc-cr";cr.target="_blank";cr.rel="noopener";cr.textContent="Wikimedia Commons";ph.appendChild(cr)}cr.href=list[n].page};
     img.onerror=()=>{n++;if(n<list.length)img.src=list[n].src;else img.remove()};   // a broken picture → the next photo
+    img.onclick=()=>openPhoto(list[n].src.replace(/width=\d+/,"width=1600"),u.name,list[n].page);
     ph.insertBefore(img,ph.firstChild);img.src=list[0].src});
   const bd=el("div",null,"uc-bd");
-  // official entry requirements: exam · requirement · details
-  const tb=el("div",null,"ut"),hd=el("div",null,"ut-r ut-h");hd.append(el("span","Exam"),el("span","Requirement"),el("span","Details"));tb.appendChild(hd);
-  const exCol={IELTS:"var(--ielts)",SAT:"var(--sat)",UNT:"var(--ent)"};
-  u.req.forEach(r=>{
-    const row=el("div",null,"ut-r"+(r.alt?" alt":"")+(r.lab==="none"?" off":""));
-    const ex=el("span",null,"ut-ex");const dot=el("i");dot.style.background=exCol[r.ex]||"#94a3b8";const en=el("b",r.ex);en.setAttribute("translate","no");ex.append(dot,en);
-    const req=r.lab==="min"?uniFmt(r.ex,r.min):r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):r.lab==="opt"?tr("Optional"):r.lab==="none"?tr("Not required"):L3(r.val);
-    const rq=el("span",req,"ut-req"+(r.lab==="opt"||r.lab==="none"?" muted":""));
-    const kind=r.lab==="min"?tr("Minimum score"):r.lab==="mid"?tr("Middle 50% of admitted students"):"";
-    const det=el("span",[kind,r.sub?L3(r.sub):""].filter(Boolean).join(" · "),"ut-det");
-    row.append(ex,rq,det);tb.appendChild(row)});
-  bd.appendChild(tb);
-  const alts=u.req.filter(r=>r.alt).map(r=>r.ex);
-  if(alts.length)bd.appendChild(el("div",L3({en:"One of these is enough: ",ru:"Достаточно одного из: ",kk:"Біреуі жеткілікті: "})+alts.join(" / "),"ut-note"));
-  bd.appendChild(el("div",L3(u.note),"ut-desc"));
+  // just the exams: coloured dot, name, required score / maximum ("or" between alternatives)
+  const MAXS={IELTS:9,SAT:1600,UNT:140,ACT:36,NUET:240};
+  const exCol={IELTS:"var(--ielts)",SAT:"var(--sat)",UNT:"var(--ent)",ACT:"#64748b",NUET:"#db2777",AP:"#4f46e5","A-level":"#475569"};
+  const pills=el("div",null,"up");let prevAlt=false;
+  u.req.filter(r=>r.lab!=="none"&&r.lab!=="opt").forEach(r=>{
+    if(r.alt&&prevAlt)pills.appendChild(el("span",L3({en:"or",ru:"или",kk:"немесе"}),"up-or"));
+    else if(pills.children.length)pills.appendChild(el("span",null,"up-br"));
+    prevAlt=!!r.alt;
+    const p=el("span",null,"up-p"),dot=el("i");dot.style.background=exCol[r.ex]||"#94a3b8";
+    const nm=el("b",r.ex);nm.setAttribute("translate","no");
+    const v=r.lab==="min"?uniFmt(r.ex,r.min):r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):L3(r.val);
+    const sc=el("span",null,"up-sc");   // first the maximum, then what is needed: "out of 9.0 · need 6.0"
+    if((r.lab==="min"||r.lab==="mid")&&MAXS[r.ex])sc.append(el("em",L3({en:"out of ",ru:"из ",kk:""})+uniFmt(r.ex,MAXS[r.ex])+(siteLang==="kk"?" ішінен":"")));
+    const nd=el("span",null,"up-need");if(r.lab==="min"||r.lab==="mid")nd.append(el("small",L3({en:"need",ru:"нужно",kk:"керек"})));nd.append(el("strong",v));sc.append(nd);
+    p.append(dot,nm,sc);pills.appendChild(p)});
+  bd.appendChild(pills);
   const a=document.createElement("a");a.className="uc-go";a.href=u.url;a.target="_blank";a.rel="noopener";a.append(el("span","Official site"));a.insertAdjacentHTML("beforeend",IC("link"));
   bd.appendChild(a);c.appendChild(bd);return c;
+}
+// full-size photo viewer (click, Esc or × to close)
+function openPhoto(src,cap,link){
+  const o=el("div",null,"pv"),img=document.createElement("img");img.src=src;img.alt=cap||"";
+  const x=el("button",null,"pv-x");x.type="button";x.setAttribute("aria-label","Close");x.innerHTML=IC("x");
+  const bar=el("div",null,"pv-bar");if(cap){const c=el("b",cap);c.setAttribute("translate","no");bar.appendChild(c)}
+  if(link){const a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener";a.textContent="Wikimedia Commons";bar.appendChild(a)}
+  const close=()=>{o.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};
+  o.onclick=e=>{if(e.target===o||e.target===img||e.target.closest(".pv-x"))close()};addEventListener("keydown",esc);
+  o.append(img,x,bar);document.body.appendChild(o);
 }
 function uniCards(ids){const w=el("div",null,"uc-row");ids.slice(0,3).forEach(id=>{const c=uniCard(id);if(c)w.appendChild(c)});return w.children.length?w:null}
 
