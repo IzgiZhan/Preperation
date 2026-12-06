@@ -1289,6 +1289,29 @@ html body .aichat.fs .chat-row{margin-bottom:12px!important}
 @media(max-width:820px){html body .aichat.fs{border-radius:14px!important}html body .aichat.fs>.aichat-in{border-radius:13px!important}}
 html body .aichat.fs{height:var(--chat-h,600px)!important}
 html body .aichat.fs .aichat-side{height:auto!important;align-self:stretch}
+
+/* ChatGPT-like system font in the chat */
+html body .aichat.fs,html body .aichat.fs button,html body .aichat.fs textarea,html body .aichat.fs input{font-family:ui-sans-serif,-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif!important}
+html body .aichat.fs .msg .bub{font-size:16px;line-height:1.65;letter-spacing:0}
+html body .aichat.fs .chat-hello{font-weight:600;letter-spacing:-.5px}
+/* same exam colours as everywhere on the site: IELTS purple, SAT blue, UNT orange */
+html body .aichat.fs button.aichat-exb.x-ielts{color:var(--ielts)!important}html body .aichat.fs button.aichat-exb.x-sat{color:var(--sat)!important}html body .aichat.fs button.aichat-exb.x-ent{color:var(--ent)!important}
+html body .aichat.fs button.aichat-exb.on{color:#fff!important}
+html body .aichat.fs button.aichat-exb.on.x-ielts{background:var(--ielts)!important;border-color:var(--ielts)!important}
+html body .aichat.fs button.aichat-exb.on.x-sat{background:var(--sat)!important;border-color:var(--sat)!important}
+html body .aichat.fs button.aichat-exb.on.x-ent{background:var(--ent)!important;border-color:var(--ent)!important}
+html body .aichat .uc-ch.x-ielts b{color:var(--ielts)}html body .aichat .uc-ch.x-sat b{color:var(--sat)}html body .aichat .uc-ch.x-unt b{color:var(--ent)}
+html body .aichat .uc-ch.x-act b{color:#64748b}html body .aichat .uc-ch.x-nuet b{color:#db2777}html body .aichat .uc-ch.x-ap b{color:#4f46e5}
+/* hello screen: centred but never cut off at the top; smaller start buttons */
+html body .aichat.fs .chat-empty{justify-content:flex-start;min-height:0;margin:auto 0;padding:24px 0;gap:18px}
+html body .aichat.fs .sug-grid{max-width:560px;gap:6px}
+html body .aichat.fs button.sug{min-height:40px;padding:7px 12px;gap:8px;border-radius:12px;font-size:13.5px}
+html body .aichat.fs .sug-ic{width:22px;height:22px;flex:none;display:grid;place-items:center;box-shadow:none!important}
+html body .aichat.fs .sug-ic .ico{width:16px;height:16px}
+html body .aichat.fs .chat-hello{font-size:28px}
+@media(max-width:600px){html body .aichat.fs .chat-hello{font-size:24px}html body .aichat.fs button.sug{min-height:38px}}
+html body .aichat.fs button.sug.sug{min-height:40px!important;padding:8px 12px!important;align-items:center!important;transform:none!important}
+html body .aichat.fs button.sug.sug:hover{border-color:var(--cg-bd)!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -3066,7 +3089,7 @@ function chatBlock(k){
   row.append(ta,send);main.appendChild(row);
   b.appendChild(wrap);
   if(chatReply)setReply(chatReply);
-  setTimeout(()=>{fitChat();log.scrollTop=log.scrollHeight;if(!matchMedia("(max-width:820px)").matches)ta.focus({preventScroll:true})},30);
+  setTimeout(()=>{fitChat();log.scrollTop=chatLog.length?log.scrollHeight:0;if(!matchMedia("(max-width:820px)").matches)ta.focus({preventScroll:true})},30);
   return b;
 }
 let asstPrev="chance";
