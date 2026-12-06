@@ -1587,6 +1587,12 @@ html body .aichat.fs .bub.typing i{background:linear-gradient(135deg,#7c3aed,#25
 html body .aichat.fs .chat-hero-ic.chat-hero-av{width:76px;height:76px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#7c3aed,#2563eb 55%,#06b6d4);box-shadow:0 14px 30px -12px rgba(79,70,229,.65);overflow:hidden}
 html body .aichat.fs .chat-hero-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--cg-bg);box-sizing:border-box}
 html body .aichat.fs .chat-hero-av.letter{color:#fff;font-size:30px;font-weight:800;padding:0}
+
+/* coach tabs: always fill the whole row, one equal cell per tab */
+html body #asstBody .seg.tabs{display:grid!important;width:100%;max-width:100%;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;box-sizing:border-box}
+/* hello screen: no big empty gap above the avatar */
+html body .aichat.fs .chat-log .chat-empty{margin:0 0 auto!important;padding:14px 0 20px!important;justify-content:flex-start!important}
+html body .aichat.fs .chat-hero{padding-top:6px!important}
 </style>
 </head>
 <body>
