@@ -1449,6 +1449,16 @@ html body .aichat .up-sc{display:inline-flex;align-items:baseline;gap:10px}
 html body .aichat .up-sc em{margin-left:0}
 html body .aichat .up-need{display:inline-flex;align-items:baseline;gap:5px}
 html body .aichat .up-need small{font-size:12px;color:var(--cg-mu,#6b6b6b);font-weight:500}
+
+/* university exams: plain official list  ● IELTS ...... 9.0/6.0 */
+html body .aichat .up{display:none!important}
+html body .aichat .ul{display:flex;flex-direction:column;border-top:1px solid var(--cg-bd,#e5e5e5)}
+html body .aichat .ul-r{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--cg-bd,#e5e5e5)}
+html body .aichat .ul-r i{width:9px;height:9px;border-radius:50%;flex:none}
+html body .aichat .ul-ex{flex:1;font-size:14px;font-weight:600;color:var(--cg-tx,#0d0d0d);letter-spacing:.01em}
+html body .aichat .ul-sc{font-size:14.5px;font-weight:700;color:var(--cg-tx,#0d0d0d);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+html body .aichat .ul-or{align-self:flex-start;margin:-1px 0;padding:2px 0 2px 19px;font-size:11.5px;color:var(--cg-mu,#6b6b6b);border-bottom:1px solid var(--cg-bd,#e5e5e5);width:100%}
+html body .aichat .uc-bd{gap:12px}
 </style>
 </head>
 <body>
@@ -3860,31 +3870,30 @@ function uniCard(id){
   uniPhotos(id).then(list=>{if(!list.length||!ph.isConnected)return;let n=0;const img=document.createElement("img");img.alt=u.name;img.className="uc-img";img.decoding="async";
     img.onload=()=>{ph.classList.add("has");let cr=ph.querySelector(".uc-cr");if(!cr){cr=document.createElement("a");cr.className="uc-cr";cr.target="_blank";cr.rel="noopener";cr.textContent="Wikimedia Commons";ph.appendChild(cr)}cr.href=list[n].page};
     img.onerror=()=>{n++;if(n<list.length)img.src=list[n].src;else img.remove()};   // a broken picture → the next photo
-    img.onclick=()=>openPhoto(list[n].src.replace(/width=\d+/,"width=1600"),u.name,list[n].page);
+    img.onclick=()=>openPhoto(img.currentSrc||img.src,u.name,list[n].page,list[n].src.replace(/width=\d+/,"width=1280"));
     ph.insertBefore(img,ph.firstChild);img.src=list[0].src});
   const bd=el("div",null,"uc-bd");
   // just the exams: coloured dot, name, required score / maximum ("or" between alternatives)
   const MAXS={IELTS:9,SAT:1600,UNT:140,ACT:36,NUET:240};
   const exCol={IELTS:"var(--ielts)",SAT:"var(--sat)",UNT:"var(--ent)",ACT:"#64748b",NUET:"#db2777",AP:"#4f46e5","A-level":"#475569"};
-  const pills=el("div",null,"up");let prevAlt=false;
+  // official list: ● EXAM ............ max/required
+  const pills=el("div",null,"ul");let prevAlt=false;
   u.req.filter(r=>r.lab!=="none"&&r.lab!=="opt").forEach(r=>{
-    if(r.alt&&prevAlt)pills.appendChild(el("span",L3({en:"or",ru:"или",kk:"немесе"}),"up-or"));
-    else if(pills.children.length)pills.appendChild(el("span",null,"up-br"));
+    if(r.alt&&prevAlt)pills.appendChild(el("div",L3({en:"or",ru:"или",kk:"немесе"}),"ul-or"));
     prevAlt=!!r.alt;
-    const p=el("span",null,"up-p"),dot=el("i");dot.style.background=exCol[r.ex]||"#94a3b8";
-    const nm=el("b",r.ex);nm.setAttribute("translate","no");
+    const row=el("div",null,"ul-r"),dot=el("i");dot.style.background=exCol[r.ex]||"#94a3b8";
+    const nm=el("span",r.ex,"ul-ex");nm.setAttribute("translate","no");
     const v=r.lab==="min"?uniFmt(r.ex,r.min):r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):L3(r.val);
-    const sc=el("span",null,"up-sc");   // first the maximum, then what is needed: "out of 9.0 · need 6.0"
-    if((r.lab==="min"||r.lab==="mid")&&MAXS[r.ex])sc.append(el("em",L3({en:"out of ",ru:"из ",kk:""})+uniFmt(r.ex,MAXS[r.ex])+(siteLang==="kk"?" ішінен":"")));
-    const nd=el("span",null,"up-need");if(r.lab==="min"||r.lab==="mid")nd.append(el("small",L3({en:"need",ru:"нужно",kk:"керек"})));nd.append(el("strong",v));sc.append(nd);
-    p.append(dot,nm,sc);pills.appendChild(p)});
+    const sc=el("span",((r.lab==="min"||r.lab==="mid")&&MAXS[r.ex]?uniFmt(r.ex,MAXS[r.ex])+"/":"")+v,"ul-sc");
+    row.append(dot,nm,sc);pills.appendChild(row)});
   bd.appendChild(pills);
   const a=document.createElement("a");a.className="uc-go";a.href=u.url;a.target="_blank";a.rel="noopener";a.append(el("span","Official site"));a.insertAdjacentHTML("beforeend",IC("link"));
   bd.appendChild(a);c.appendChild(bd);return c;
 }
 // full-size photo viewer (click, Esc or × to close)
-function openPhoto(src,cap,link){
+function openPhoto(src,cap,link,big){
   const o=el("div",null,"pv"),img=document.createElement("img");img.src=src;img.alt=cap||"";
+  if(big&&big!==src){const hi=new Image();hi.onload=()=>{if(o.isConnected)img.src=big};hi.src=big}
   const x=el("button",null,"pv-x");x.type="button";x.setAttribute("aria-label","Close");x.innerHTML=IC("x");
   const bar=el("div",null,"pv-bar");if(cap){const c=el("b",cap);c.setAttribute("translate","no");bar.appendChild(c)}
   if(link){const a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener";a.textContent="Wikimedia Commons";bar.appendChild(a)}
