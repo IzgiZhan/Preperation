@@ -1459,6 +1459,42 @@ html body .aichat .ul-ex{flex:1;font-size:14px;font-weight:600;color:var(--cg-tx
 html body .aichat .ul-sc{font-size:14.5px;font-weight:700;color:var(--cg-tx,#0d0d0d);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 html body .aichat .ul-or{align-self:flex-start;margin:-1px 0;padding:2px 0 2px 19px;font-size:11.5px;color:var(--cg-mu,#6b6b6b);border-bottom:1px solid var(--cg-bd,#e5e5e5);width:100%}
 html body .aichat .uc-bd{gap:12px}
+
+/* ===== professional look of the AI chat ===== */
+/* header: only the exam switch and actions */
+html body .aichat.fs .aichat-ti .aichat-ctx{display:none!important}
+html body .aichat.fs .side-open{order:0}html body .aichat.fs .aichat-ex{order:1}html body .aichat.fs .aichat-ti{order:2}html body .aichat.fs .aichat-acts{order:3}
+/* exam switch: segmented control, colour only as a dot */
+html body .aichat.fs .aichat-ex{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--cg-me);border:1px solid var(--cg-bd)}
+html body .aichat.fs button.aichat-exb,html body .aichat.fs button.aichat-exb.on{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:0!important;border-radius:8px;background:transparent!important;color:var(--cg-mu)!important;font-size:13px;font-weight:600;box-shadow:none}
+html body .aichat.fs button.aichat-exb::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.9}
+html body .aichat.fs button.aichat-exb.x-ielts::before{background:var(--ielts)}html body .aichat.fs button.aichat-exb.x-sat::before{background:var(--sat)}html body .aichat.fs button.aichat-exb.x-ent::before{background:var(--ent)}
+html body .aichat.fs button.aichat-exb:hover{color:var(--cg-tx)!important;filter:none}
+html body .aichat.fs button.aichat-exb.on{background:var(--cg-bg)!important;color:var(--cg-tx)!important;box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--cg-bd)!important}
+/* quiet, neutral buttons */
+html body .aichat.fs .qr button.qrb.qrb.qrb .ico,html body .aichat.fs .qr button.qrb.qrb.qrb:nth-child(n) .ico,html body .aichat.fs .sug-ic{color:var(--cg-mu)!important}
+html body .aichat.fs .qr button.qrb.qrb.qrb{font-weight:500!important;font-size:13.5px;height:34px;border-radius:999px!important}
+html body .aichat.fs button.sug.sug{font-weight:500!important}
+html body .aichat.fs .aichat-head button.aichat-hb{font-weight:500}
+/* answers: clean document-like typography */
+html body .aichat.fs .msg .bub{font-weight:400;font-size:15.5px;line-height:1.7;color:var(--cg-tx)}
+html body .aichat.fs .msg.ai .bub .md-p{margin:0 0 10px}
+html body .aichat.fs .msg.ai .bub .md-p:last-child{margin-bottom:0}
+html body .aichat.fs .msg.ai .bub .md-h{margin:2px 0 8px;font-size:16px;font-weight:650;letter-spacing:-.01em}
+html body .aichat.fs .msg.ai .bub .md-list{margin:4px 0 10px;padding-left:22px}
+html body .aichat.fs .msg.ai .bub .md-list li{margin:4px 0;padding-left:2px}
+html body .aichat.fs .msg.ai .bub .md-list li::marker{color:var(--cg-mu)}
+html body .aichat.fs .msg .bub b,html body .aichat.fs .msg .bub strong{font-weight:650}
+html body .aichat.fs .msg .bub code{font-size:.9em;padding:1px 5px;border-radius:5px;background:var(--cg-me)}
+html body .aichat.fs .msg.me .bub{font-weight:400}
+html body .aichat.fs .chat-row .chat-in{font-weight:400}
+html body .aichat.fs .chat-hello{font-weight:600;letter-spacing:-.02em}
+html body .aichat.fs .chat-hero p{font-weight:400}
+/* university list without "or" rows */
+html body .aichat .ul-or{display:none!important}
+html body .aichat.fs .aichat-ex button.aichat-exb.aichat-exb{background:transparent!important;color:var(--cg-mu)!important;border:0!important}
+html body .aichat.fs .aichat-ex button.aichat-exb.aichat-exb:hover{color:var(--cg-tx)!important}
+html body .aichat.fs .aichat-ex button.aichat-exb.aichat-exb.on{background:var(--cg-bg)!important;color:var(--cg-tx)!important;box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--cg-bd)!important}
 </style>
 </head>
 <body>
@@ -3155,7 +3191,7 @@ function setReply(m){
 }
 function jumpTo(id){const r=chatLogEl&&id&&chatLogEl.querySelector('.msg[data-mid="'+id+'"]');if(!r)return;
   r.scrollIntoView({block:"center",behavior:"smooth"});r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash")}
-const CHAT_HINT="\n\n[Reply fast: max 4 short sentences or 5 bullets, no intro. Use 2-3 fitting emojis. Reply in the language of my message above.]";
+const CHAT_HINT="\n\n[Answer like an experienced, professional admissions and exam counsellor: clear, calm and precise. No emojis, no exclamation marks, no filler or intro. Max 5 short sentences, or a short heading line followed by up to 5 bullet points. Put key numbers and names in **bold**. Reply in the language of my message above.]";
 const SUGS=[["bulb","How do I fix my weakest part?"],["target","Why is my chance so low?"],["cal","Make me a plan for this week"],["bolt","What should I study today?"],["cap","What universities fit my portfolio?"],["chart","Explain my chance in simple words"]];
 function copyBtn(text){const c=el("button",null,"bub-copy");c.type="button";c.title="Copy";c.innerHTML=IC("copy");
   c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.classList.add("ok");setTimeout(()=>c.classList.remove("ok"),1200)}catch(e){}};return c}
@@ -3879,7 +3915,6 @@ function uniCard(id){
   // official list: ● EXAM ............ max/required
   const pills=el("div",null,"ul");let prevAlt=false;
   u.req.filter(r=>r.lab!=="none"&&r.lab!=="opt").forEach(r=>{
-    if(r.alt&&prevAlt)pills.appendChild(el("div",L3({en:"or",ru:"или",kk:"немесе"}),"ul-or"));
     prevAlt=!!r.alt;
     const row=el("div",null,"ul-r"),dot=el("i");dot.style.background=exCol[r.ex]||"#94a3b8";
     const nm=el("span",r.ex,"ul-ex");nm.setAttribute("translate","no");
