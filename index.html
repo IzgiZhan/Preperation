@@ -1312,6 +1312,17 @@ html body .aichat.fs .chat-hello{font-size:28px}
 @media(max-width:600px){html body .aichat.fs .chat-hello{font-size:24px}html body .aichat.fs button.sug{min-height:38px}}
 html body .aichat.fs button.sug.sug{min-height:40px!important;padding:8px 12px!important;align-items:center!important;transform:none!important}
 html body .aichat.fs button.sug.sug:hover{border-color:var(--cg-bd)!important;box-shadow:none!important}
+
+/* a bit bolder, more confident text in the chat */
+html body .aichat.fs{-webkit-font-smoothing:antialiased}
+html body .aichat.fs .msg .bub{font-weight:500;color:var(--cg-tx)}
+html body .aichat.fs .msg .bub b,html body .aichat.fs .msg .bub strong{font-weight:700}
+html body .aichat.fs .chat-hello{font-weight:700}
+html body .aichat.fs .chat-hero p{font-weight:500}
+html body .aichat.fs button.sug.sug,html body .aichat.fs .qr button.qrb.qrb.qrb,html body .aichat.fs button.side-new,html body .aichat.fs .aichat-head button.aichat-hb{font-weight:600}
+html body .aichat.fs .aichat-side button.hp-open{font-weight:500}
+html body .aichat.fs .chat-row .chat-in{font-weight:500}
+html body .aichat.fs button.aichat-exb{font-weight:700}
 </style>
 </head>
 <body>
@@ -2309,6 +2320,7 @@ async function uploadAvatar(file){
 }
 async function fillAccount(){
   {const nm=$("pname").value.trim()||"Student";$("topName").textContent=nm;$("topAvLetter").textContent=nm[0].toUpperCase()}
+  try{if($("chatPanel").classList.contains("active")&&!chatBusy&&!(document.activeElement&&document.activeElement.classList.contains("chat-in")))renderChat()}catch(e){}
   const {data}=await sb.auth.getUser(),u=data&&data.user;if(!u)return;
   $("acEmail").textContent=u.email||"";
   $("acJoined").textContent=u.created_at?new Date(u.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
@@ -2901,7 +2913,7 @@ function chatContext(k){
     weak_parts:c&&c.parts.length?c.parts.slice().sort((a,b)=>a.p-b.p).slice(0,2).map(x=>x.name):[]};
   // the student's profile and everything else the site knows, so the coach never has to ask for it
   try{
-    const nm=$("pname")&&$("pname").value.trim(),gr=$("pgrade")&&$("pgrade").value;
+    let nm=$("pname")&&$("pname").value.trim();if(nm&&/@/.test(nm))nm="";const gr=$("pgrade")&&$("pgrade").value;
     o.profile={name:nm||null,status:gr||null,quote:quoteTxt||null};
     o.parts=c?c.parts.map(p=>({part:p.name,goal:p.tg,chance_percent:p.p,last_score:p.now==null?null:p.now,results:p.n})):[];
     o.all_exams=Object.keys(EX).map(x=>{const g=goalOf(x),cc=g?chanceOf(x):null,ll=attemptsOf(x).slice(-1)[0];
@@ -3002,7 +3014,7 @@ function typeIn(row,text,log,done){
 }
 function chatHero(k){
   const w=el("div",null,"chat-empty"),hero=el("div",null,"chat-hero"),ic=el("div",null,"chat-hero-ic");ic.innerHTML=IC("spark");
-  const nm=((chatContext(k).profile||{}).name)||($("pslug")&&$("pslug").value.trim())||"";
+  let nm=(($("pname")&&$("pname").value)||"").trim();if(/@/.test(nm))nm="";
   const hi=el("b",null,"chat-hello");hi.append(document.createTextNode(L3({en:"Hello",ru:"Привет",kk:"Сәлем"})+(nm?", ":"!")));
   if(nm){const n=el("span",nm+"!","chat-hello-nm");n.setAttribute("translate","no");hi.appendChild(n)}
   hero.append(ic,hi,el("p","Ask me anything about your exams, study plan, subjects or university choice.","mu"));
