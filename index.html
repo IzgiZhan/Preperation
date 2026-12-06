@@ -1593,6 +1593,14 @@ html body #asstBody .seg.tabs{display:grid!important;width:100%;max-width:100%;g
 /* hello screen: no big empty gap above the avatar */
 html body .aichat.fs .chat-log .chat-empty{margin:0 0 auto!important;padding:14px 0 20px!important;justify-content:flex-start!important}
 html body .aichat.fs .chat-hero{padding-top:6px!important}
+
+/* chat header: no separate bar - the two buttons float in the corners of the chat */
+html body .aichat.fs .aichat-main>.aichat-head{position:absolute!important;top:0;left:0;right:0;z-index:6;min-height:0!important;padding:10px 14px!important;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none}
+html body .aichat.fs .aichat-main>.aichat-head>*{pointer-events:auto}
+html body .aichat.fs .aichat-main .chat-log{padding-top:58px!important}
+@media(min-width:821px){html body .aichat.fs .aichat-in.side-on .aichat-main .chat-log{padding-top:22px!important}}
+html body .aichat.fs .aichat-main .chat-log:has(.chat-empty){padding-top:10px!important}
+html body .aichat.fs .chat-log .chat-empty{padding-top:0!important}
 </style>
 </head>
 <body>
