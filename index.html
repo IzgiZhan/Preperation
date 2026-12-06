@@ -1383,6 +1383,35 @@ html body .aichat.fs button.am-it{height:38px;padding:0 12px 0 10px;gap:10px;fon
 html body .aichat.fs button.am-it:hover{background:rgba(0,0,0,.05)}
 :root[data-theme=dark] body .aichat.fs button.am-it:hover{background:rgba(255,255,255,.08)}
 html body .aichat.fs button.am-it .ico{width:18px;height:18px}
+
+/* university card: professional requirements table */
+html body .aichat .uc-bd{gap:10px;padding:14px 16px 16px}
+html body .aichat .uc-mine,html body .aichat .uc-rq{display:none}
+html body .aichat .ut{display:flex;flex-direction:column;border:1px solid var(--cg-bd,#e5e5e5);border-radius:10px;overflow:hidden}
+html body .aichat .ut-r{display:grid;grid-template-columns:minmax(78px,1.1fr) 1fr .8fr minmax(62px,.9fr);align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--cg-bd,#e5e5e5);font-size:13.5px;color:var(--cg-tx,#0d0d0d)}
+html body .aichat .ut-r:first-child{border-top:0}
+html body .aichat .ut-h{padding:6px 12px;background:var(--cg-me,#f4f4f4);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cg-mu,#6b6b6b)}
+html body .aichat .ut-ex{display:flex;align-items:center;gap:8px;min-width:0}
+html body .aichat .ut-ex i{flex:none;width:8px;height:8px;border-radius:50%}
+html body .aichat .ut-ex b{font-size:13px;font-weight:700;letter-spacing:.02em}
+html body .aichat .ut-req{font-weight:700;font-variant-numeric:tabular-nums}
+html body .aichat .ut-req.muted{font-weight:500;color:var(--cg-mu,#6b6b6b)}
+html body .aichat .ut-you{color:var(--cg-mu,#6b6b6b);font-variant-numeric:tabular-nums}
+html body .aichat .ut-st{justify-self:end;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+html body .aichat .ut-st.ok{color:#15803d}html body .aichat .ut-st.no{color:#b91c1c}
+:root[data-theme=dark] body .aichat .ut-st.ok{color:#4ade80}:root[data-theme=dark] body .aichat .ut-st.no{color:#f87171}
+html body .aichat .ut-r.alt .ut-ex b::after{content:"*";margin-left:2px;color:var(--cg-mu,#6b6b6b);font-weight:500}
+html body .aichat .ut-note{font-size:12px;color:var(--cg-mu,#6b6b6b)}
+html body .aichat .ut-note::before{content:"* "}
+html body .aichat .ut-subs{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--cg-mu,#6b6b6b)}
+html body .aichat .ut-subs .ico{width:15px;height:15px;flex:none}
+html body .aichat a.uc-go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--cg-bd,#e5e5e5);color:var(--cg-tx,#0d0d0d);font-size:13px;font-weight:600;text-decoration:none;background:transparent}
+html body .aichat a.uc-go:hover{background:var(--cg-me,#f4f4f4);text-decoration:none}
+:root[data-theme=dark] body .aichat a.uc-go{color:var(--cg-tx)}
+html body .aichat .uc{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -16px rgba(0,0,0,.35)}
+html body .aichat .uc-ph{min-height:180px}
+@media(min-width:601px){html body .aichat .uc{min-height:180px}html body .aichat .uc-ph{flex:0 0 38%}}
+html body .aichat .ut-req{white-space:nowrap}html body .aichat .ut-r{grid-template-columns:minmax(74px,1fr) auto minmax(44px,.7fr) minmax(58px,.8fr);column-gap:14px}
 </style>
 </head>
 <body>
@@ -3789,16 +3818,23 @@ function uniCard(id){
     img.onerror=()=>{n++;if(n<list.length)img.src=list[n].src;else img.remove()};   // a broken picture → the next photo
     ph.insertBefore(img,ph.firstChild);img.src=list[0].src});
   const bd=el("div",null,"uc-bd");
-  if(u.cc==="KZ"&&(me.UNT!=null||me.subs.length)){const mm=el("div",null,"uc-mine");mm.innerHTML=IC("user");
-    const t=[];if(me.UNT!=null)t.push("UNT "+me.UNT);if(me.subs.length)t.push(me.subs.map(x=>L3(x)).join(" + "));mm.append(el("span",t.join(" · ")));bd.appendChild(mm)}
-  const rq=el("div",null,"uc-rq");
+  // requirements as a clean table: exam · required · your best · status
+  const tb=el("div",null,"ut"),hd=el("div",null,"ut-r ut-h");hd.append(el("span","Exam"),el("span","Required"),el("span","Yours"),el("span",""));tb.appendChild(hd);
+  const exCol={IELTS:"var(--ielts)",SAT:"var(--sat)",UNT:"var(--ent)"};
   u.req.forEach(r=>{if(r.lab==="none")return;
-    const t=r.lab==="min"?uniFmt(r.ex,r.min)+"+":r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):r.lab==="opt"?null:L3(r.val);
-    const ch=el("span",null,"uc-ch x-"+r.ex.toLowerCase().replace(/[^a-z]/g,""));const b=el("b",r.ex);b.setAttribute("translate","no");ch.appendChild(b);
-    ch.appendChild(t==null?el("span","Optional"):el("span",t));
-    const mine=me[r.ex];if(mine!=null&&(r.lab==="min"||r.lab==="mid")){const ok=mine>=r.min,i=el("i",null,ok?"ok":"no");i.innerHTML=IC(ok?"check":"x");i.title=uniFmt(r.ex,mine);ch.appendChild(i);ch.classList.add(ok?"is-ok":"is-no")}
-    rq.appendChild(ch)});
-  bd.appendChild(rq);
+    const row=el("div",null,"ut-r"+(r.alt?" alt":""));
+    const ex=el("span",null,"ut-ex");const dot=el("i");dot.style.background=exCol[r.ex]||"#94a3b8";const en=el("b",r.ex);en.setAttribute("translate","no");ex.append(dot,en);
+    const req=r.lab==="min"?uniFmt(r.ex,r.min)+"+":r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):r.lab==="opt"?tr("Optional"):L3(r.val);
+    const rq=el("span",req,"ut-req"+(r.lab==="opt"?" muted":""));if(r.lab==="mid")rq.title=tr("Typical range");
+    const mine=me[r.ex],you=el("span",mine==null?"—":uniFmt(r.ex,mine),"ut-you");
+    const st=el("span",null,"ut-st");
+    if(mine!=null&&(r.lab==="min"||r.lab==="mid")){const ok=mine>=r.min;st.className="ut-st "+(ok?"ok":"no");
+      st.textContent=ok?tr(r.lab==="mid"?"In range":"Meets"):"−"+uniFmt(r.ex,Math.round((r.min-mine)*10)/10)}
+    row.append(ex,rq,you,st);tb.appendChild(row)});
+  bd.appendChild(tb);
+  const alts=u.req.filter(r=>r.alt).map(r=>r.ex);
+  if(alts.length)bd.appendChild(el("div",L3({en:"Any one of: ",ru:"Достаточно одного: ",kk:"Біреуі жеткілікті: "})+alts.join(" / "),"ut-note"));
+  if(u.cc==="KZ"&&me.subs.length){const sb=el("div",null,"ut-subs");sb.innerHTML=IC("cap");sb.append(el("span",L3({en:"Your UNT subjects: ",ru:"Твои предметы ЕНТ: ",kk:"ҰБТ пәндерің: "})+me.subs.map(x=>L3(x)).join(" + ")));bd.appendChild(sb)}
   const a=document.createElement("a");a.className="uc-go";a.href=u.url;a.target="_blank";a.rel="noopener";a.append(el("span","Official site"));a.insertAdjacentHTML("beforeend",IC("link"));
   bd.appendChild(a);c.appendChild(bd);return c;
 }
@@ -4006,6 +4042,11 @@ Open the site on|Открывать сайт на|Сайтты ашқанда
 Share my profile|Поделиться профилем|Профильмен бөлісу
 Copy profile link|Скопировать ссылку|Сілтемені көшіру
 Back|Назад|Артқа
+Exam|Экзамен|Емтихан
+Required|Нужно|Қажет
+Yours|Твой|Сенің
+Meets|Хватает|Жетеді
+In range|В диапазоне|Аралықта
 Add photos and files|Добавить фото и файлы|Фото мен файл қосу
 Add photos & files|Добавить фото и файлы|Фото мен файл қосу
 Photos|Фото|Фото
