@@ -1540,6 +1540,53 @@ html body .aichat.fs .bub.typing i:nth-child(2){animation-delay:.15s}html body .
 html body .aichat.fs .bub.typing em{display:none}
 @keyframes cgdot{0%,80%,100%{transform:scale(.6);opacity:.35}40%{transform:scale(1);opacity:.9}}
 html body .aichat.fs .aichat-side .hp-it input.hp-rn{flex:1;margin:4px 6px}
+
+/* ===== a bit more colour in the AI chat ===== */
+html body .aichat.fs .aichat-main{background:radial-gradient(900px 420px at 50% -12%,rgba(124,58,237,.09),transparent 62%),radial-gradient(700px 380px at 105% 105%,rgba(10,108,255,.08),transparent 60%),radial-gradient(600px 320px at -5% 90%,rgba(236,72,153,.06),transparent 60%),var(--cg-bg)}
+:root[data-theme=dark] body .aichat.fs .aichat-main{background:radial-gradient(900px 420px at 50% -12%,rgba(139,92,246,.20),transparent 62%),radial-gradient(700px 380px at 105% 105%,rgba(59,130,246,.16),transparent 60%),radial-gradient(600px 320px at -5% 90%,rgba(236,72,153,.12),transparent 60%),var(--cg-bg)}
+html body .aichat.fs .chat-log,html body .aichat.fs .qr,html body .aichat.fs .aichat-head{background:transparent!important}
+html body .aichat.fs .aichat-head{border-bottom-color:transparent;box-shadow:inset 0 -1px 0 var(--cg-bd)}
+/* hello: colourful orb above the greeting */
+html body .aichat.fs .chat-hero-ic{display:grid!important;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb 55%,#06b6d4);box-shadow:0 14px 30px -12px rgba(79,70,229,.7)}
+html body .aichat.fs .chat-hero-ic .ico,html body .aichat.fs .chat-hero-ic svg{width:28px;height:28px}
+/* coloured suggestion icons */
+html body .aichat.fs .sug-ic{width:28px!important;height:28px!important;border-radius:8px!important;color:#fff!important}
+html body .aichat.fs button.sug:nth-child(6n+1) .sug-ic{background:#7c3aed!important}
+html body .aichat.fs button.sug:nth-child(6n+2) .sug-ic{background:#2563eb!important}
+html body .aichat.fs button.sug:nth-child(6n+3) .sug-ic{background:#16a34a!important}
+html body .aichat.fs button.sug:nth-child(6n+4) .sug-ic{background:#ea580c!important}
+html body .aichat.fs button.sug:nth-child(6n+5) .sug-ic{background:#db2777!important}
+html body .aichat.fs button.sug:nth-child(6n+6) .sug-ic{background:#0891b2!important}
+html body .aichat.fs button.sug.sug{background:color-mix(in srgb,var(--cg-bg) 82%,transparent)!important;backdrop-filter:blur(4px)}
+html body .aichat.fs button.sug.sug:hover{border-color:#c4b5fd!important}
+/* quick replies: coloured icons again */
+html body .aichat.fs .qr button.qrb.qrb.qrb:nth-child(1) .ico{color:#7c3aed!important}
+html body .aichat.fs .qr button.qrb.qrb.qrb:nth-child(2) .ico{color:#16a34a!important}
+html body .aichat.fs .qr button.qrb.qrb.qrb:nth-child(3) .ico{color:#ea580c!important}
+/* AI answers get a small colourful avatar */
+html body .aichat.fs .msg.ai{gap:12px}
+html body .aichat.fs .msg.ai .msg-av{display:grid!important;place-items:center;flex:none;width:30px;height:30px;margin-top:2px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 6px 14px -6px rgba(79,70,229,.7)}
+html body .aichat.fs .msg.ai .msg-av svg{width:16px;height:16px}
+html body .aichat.fs .msg.ai .msg-col{width:auto;flex:1;min-width:0}
+/* your messages: soft blue-violet bubble */
+html body .aichat.fs .msg.me .bub{background:linear-gradient(135deg,#eef2ff,#f5f3ff)!important;box-shadow:0 0 0 1px #e0e7ff inset!important}
+:root[data-theme=dark] body .aichat.fs .msg.me .bub{background:linear-gradient(135deg,#2a2f55,#33275a)!important;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset!important}
+/* sidebar accents */
+html body .aichat.fs .aichat-side .hp-it.on{background:rgba(124,58,237,.10)!important}
+html body .aichat.fs .aichat-side .hp-it.on .hp-tt{color:#6d28d9;font-weight:600}
+:root[data-theme=dark] body .aichat.fs .aichat-side .hp-it.on{background:rgba(139,92,246,.22)!important}
+:root[data-theme=dark] body .aichat.fs .aichat-side .hp-it.on .hp-tt{color:#ddd6fe}
+html body .aichat.fs button.side-new .ico,html body .aichat.fs .aichat-head button.aichat-new .ico{color:#7c3aed!important}
+:root[data-theme=dark] body .aichat.fs button.side-new .ico,:root[data-theme=dark] body .aichat.fs .aichat-head button.aichat-new .ico{color:#a78bfa!important}
+/* composer focus glow */
+html body .aichat.fs .chat-row:focus-within{box-shadow:0 0 0 2px rgba(99,102,241,.35),0 8px 24px -8px rgba(79,70,229,.35)!important}
+/* thinking dots in colour */
+html body .aichat.fs .bub.typing i{background:linear-gradient(135deg,#7c3aed,#2563eb)!important;opacity:.8}
+
+/* your avatar above "Hello" */
+html body .aichat.fs .chat-hero-ic.chat-hero-av{width:76px;height:76px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#7c3aed,#2563eb 55%,#06b6d4);box-shadow:0 14px 30px -12px rgba(79,70,229,.65);overflow:hidden}
+html body .aichat.fs .chat-hero-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--cg-bg);box-sizing:border-box}
+html body .aichat.fs .chat-hero-av.letter{color:#fff;font-size:30px;font-weight:800;padding:0}
 </style>
 </head>
 <body>
@@ -2518,7 +2565,7 @@ function setProfileEdit(on){
   if(!on){$("vName").textContent=$("pname").value.trim()||"Student";$("vGrade").textContent=$("pgrade").value||"Not set";$("vBirth").textContent=fmtLong(birth.get());$("vPub").textContent=$("ppub").checked?"On":"Off";}
   $("psaveBtn").textContent=on?"Save profile":"Edit profile";$("psaveBtn").classList.toggle("save",on);$("psaveBtn").classList.toggle("go",!on);
 }
-function showAvatar(url){const ta=$("topAv");if(ta){ta.src=url||"";ta.hidden=!url}const tl=$("topAvLetter");if(tl)tl.hidden=!!url;const im=$("avatarImg");if(url){im.src=url;im.hidden=false;$("avatarLetter").hidden=true}else{im.hidden=true;$("avatarLetter").hidden=false}}
+function showAvatar(url){document.querySelectorAll(".chat-hero-av").forEach(a=>{if(url){a.replaceChildren();const im=document.createElement("img");im.src=url;im.alt="";a.appendChild(im);a.classList.remove("letter")}});const ta=$("topAv");if(ta){ta.src=url||"";ta.hidden=!url}const tl=$("topAvLetter");if(tl)tl.hidden=!!url;const im=$("avatarImg");if(url){im.src=url;im.hidden=false;$("avatarLetter").hidden=true}else{im.hidden=true;$("avatarLetter").hidden=false}}
 function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>rej(new Error("This image format is not supported. Use a JPG or PNG photo"));i.src=u})}
 async function uploadAvatar(file){
   if(!file)return;const m=$("pmsg");
@@ -3283,7 +3330,10 @@ function typeIn(row,text,log,done){
   };tick();
 }
 function chatHero(k){
-  const w=el("div",null,"chat-empty"),hero=el("div",null,"chat-hero"),ic=el("div",null,"chat-hero-ic");ic.innerHTML=IC("spark");
+  const w=el("div",null,"chat-empty"),hero=el("div",null,"chat-hero"),ic=el("div",null,"chat-hero-ic chat-hero-av");
+  {const ta=$("topAv"),url=ta&&!ta.hidden&&ta.getAttribute("src");   // your own avatar above "Hello"
+    if(url){const im=document.createElement("img");im.src=url;im.alt="";ic.appendChild(im)}
+    else{const nm0=(($("pname")&&$("pname").value)||"").trim();ic.textContent=(nm0&&!/@/.test(nm0)?nm0[0]:"S").toUpperCase();ic.classList.add("letter")}}
   let nm=(($("pname")&&$("pname").value)||"").trim();if(/@/.test(nm))nm="";
   const hi=el("b",null,"chat-hello");hi.append(document.createTextNode(L3({en:"Hello",ru:"Привет",kk:"Сәлем"})+(nm?", ":"!")));
   if(nm){const n=el("span",nm+"!","chat-hello-nm");n.setAttribute("translate","no");hi.appendChild(n)}
