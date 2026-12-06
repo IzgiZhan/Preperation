@@ -1083,24 +1083,41 @@ html body .aichat button.rp-x .ico{width:18px;height:18px}
 
 
 /* university cards with photo under the coach's answer */
-.aichat .uc-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;width:100%}
-.aichat .uc{flex:1 1 230px;max-width:320px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--bd);box-shadow:0 8px 20px -14px rgba(76,29,149,.5)}
-:root[data-theme=dark] .aichat .uc{background:#232327;border-color:#34343a}
-.aichat .uc-ph{position:relative;height:140px;display:grid;place-items:center;background:linear-gradient(135deg,#ede9fe,#fce7f3)}
-:root[data-theme=dark] .aichat .uc-ph{background:linear-gradient(135deg,#2e1f52,#3b1530)}
-.aichat .uc-ph-ic{color:#7c3aed;opacity:.6}.aichat .uc-ph-ic .ico{width:42px;height:42px}
-.aichat .uc-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.aichat .uc-cr{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;text-decoration:none}
-.aichat .uc-bd{display:flex;flex-direction:column;gap:6px;padding:12px}
-.aichat .uc-bd>b{font-size:14.5px;line-height:1.3;color:var(--tx)}
-.aichat .uc-loc{font-size:12.5px;color:var(--mu)}
-.aichat .uc-rq{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.aichat .uc-ch{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--bd);font-size:12.5px;color:var(--tx)}
-.aichat .uc-ch b{font-size:11px;font-weight:800;color:#64748b}
+.aichat .uc-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px;width:100%;max-width:640px}
+.aichat .uc{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--bd);box-shadow:0 10px 24px -18px rgba(15,23,42,.55)}
+:root[data-theme=dark] .aichat .uc{background:#1f1f23;border-color:#34343a}
+.aichat .uc-ph{position:relative;height:150px;overflow:hidden;background:linear-gradient(135deg,#6d28d9,#db2777)}
+.aichat .uc.cc-kz .uc-ph{background:linear-gradient(135deg,#0891b2,#2563eb)}
+.aichat .uc.cc-us .uc-ph{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+.aichat .uc.cc-gb .uc-ph{background:linear-gradient(135deg,#4c1d95,#7c3aed)}
+.aichat .uc.cc-ca .uc-ph,.aichat .uc.cc-tr .uc-ph{background:linear-gradient(135deg,#991b1b,#ef4444)}
+.aichat .uc.cc-sg .uc-ph,.aichat .uc.cc-hk .uc-ph{background:linear-gradient(135deg,#9f1239,#f43f5e)}
+.aichat .uc-ini{position:absolute;top:14px;left:14px;font-size:28px;font-weight:800;letter-spacing:.5px;color:rgba(255,255,255,.92)}
+.aichat .uc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.aichat .uc-ph.has .uc-ini{display:none}
+.aichat .uc-ov{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));color:#fff}
+.aichat .uc-ov b{display:block;font-size:15px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.aichat .uc-loc{font-size:12.5px;opacity:.9}
+.aichat .uc-cr{position:absolute;top:8px;right:8px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font-size:10px;text-decoration:none;opacity:.8}
+.aichat .uc-cr:hover{opacity:1}
+.aichat .uc-bd{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px}
+.aichat .uc-mine{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;background:#f0fdfa;color:#0f766e;font-size:12.5px;font-weight:600}
+:root[data-theme=dark] .aichat .uc-mine{background:#0f2a26;color:#5eead4}
+.aichat .uc-mine .ico{width:15px;height:15px;flex:none}
+.aichat .uc-rq{display:flex;flex-wrap:wrap;gap:6px}
+.aichat .uc-ch{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:9px;background:var(--bg);border:1px solid var(--bd);font-size:12.5px;font-weight:600;color:var(--tx)}
+:root[data-theme=dark] .aichat .uc-ch{background:#26262b;border-color:#3a3a40}
+.aichat .uc-ch b{font-size:10.5px;font-weight:800;letter-spacing:.3px;color:#64748b}
 .aichat .uc-ch.x-ielts b{color:#dc2626}.aichat .uc-ch.x-sat b{color:#0284c7}.aichat .uc-ch.x-unt b{color:#0d9488}.aichat .uc-ch.x-act b{color:#ea580c}.aichat .uc-ch.x-nuet b{color:#7c3aed}.aichat .uc-ch.x-ap b{color:#2563eb}
-.aichat a.uc-go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:7px 12px;border-radius:9px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:13px;font-weight:600;text-decoration:none}
-.aichat a.uc-go .ico{width:15px;height:15px}
-.aichat a.uc-go:hover{filter:brightness(1.08)}
+.aichat .uc-ch i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#fff}
+.aichat .uc-ch i .ico{width:11px;height:11px;stroke-width:3}
+.aichat .uc-ch i.ok{background:#16a34a}.aichat .uc-ch i.no{background:#dc2626}
+.aichat .uc-ch.is-ok{border-color:#86efac}.aichat .uc-ch.is-no{border-color:#fca5a5}
+.aichat a.uc-go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#7c3aed;text-decoration:none}
+:root[data-theme=dark] .aichat a.uc-go{color:#c4b5fd}
+.aichat a.uc-go .ico{width:14px;height:14px}
+.aichat a.uc-go:hover{text-decoration:underline}
+@media(max-width:600px){.aichat .uc-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -3317,40 +3334,68 @@ function uniBrief(text){
   const kz=list.some(u=>u.cc==="KZ");
   return "\n\n[Verified admission data, checked "+UNI_CHECKED+". Use these exact numbers and never invent other scores. If a university is not in this list, say you have no verified data for it and point to its official admissions site.\n"+
     (kz?"UNT 2026 thresholds: other universities 50, national universities 65, healthcare 70, pedagogy 75, law 75. From 1 Sep 2026 a university may set its own passing score.\n":"")+
+    uniMineBrief()+
     list.map(u=>uniLine(u,!ids.length)).join("\n")+"]";
 }
-// photo of the university from Wikipedia (loaded in the browser, cached)
-async function uniPhoto(id){
-  const key="uniimg_"+id,c=lsGet(key,null);if(c&&c.t>Date.now()-30*864e5)return c.v;
-  const title=UNI_WIKI[id];if(!title)return null;
-  const bad=/logo|seal|emblem|coat|crest|arms|wordmark|flag|map|icon|signature|\.svg/i,good=/campus|building|main|aerial|hall|library|dome|view|panorama|quad|tower|entrance|night|university|college|institute/i;
-  const api="https://en.wikipedia.org/w/api.php?format=json&origin=*&redirects=1&titles="+encodeURIComponent(title);
-  let v=null;
-  try{
-    const a=await (await fetch(api+"&action=query&prop=pageimages&piprop=original|name&pilicense=free")).json();
-    const p=Object.values((a.query||{}).pages||{})[0]||{};
-    if(p.original&&p.pageimage&&!bad.test(p.pageimage))v={src:p.original.source,page:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(p.pageimage)};
-    if(!v){
-      const b=await (await fetch(api+"&action=query&generator=images&gimlimit=50&prop=imageinfo&iiprop=url|mime&iiurlwidth=900")).json();
-      const im=Object.values((b.query||{}).pages||{}).filter(x=>x.imageinfo&&/jpeg|png/.test(x.imageinfo[0].mime)&&!bad.test(x.title)&&good.test(x.title));
-      if(im.length)v={src:im[0].imageinfo[0].thumburl||im[0].imageinfo[0].url,page:im[0].imageinfo[0].descriptionurl};
-    }
-  }catch(e){v=null}
-  lsSet(key,{t:Date.now(),v});return v;
+// the student's own best results and UNT subjects
+function uniMine(){
+  const best=k=>{try{const a=attemptsOf(k);return a.length?Math.max(...a.map(x=>x.score)):null}catch(e){return null}};
+  const subs=(entSubs||[]).filter(x=>SUBJ[x]).map(x=>SUBJ[x]);
+  return{IELTS:best("IELTS"),SAT:best("SAT"),UNT:best("ENT"),subs};
 }
+function uniMineBrief(){
+  const m=uniMine(),bits=[];
+  if(m.subs.length)bits.push("UNT profile subjects: "+m.subs.map(x=>x.en).join(" + "));
+  ["UNT","IELTS","SAT"].forEach(k=>{if(m[k]!=null)bits.push("best "+k+": "+uniFmt(k,m[k]))});
+  return bits.length?"Student data (already known, do not ask for it): "+bits.join("; ")+". Start from these right away: compare them with each requirement, and for Kazakh universities suggest only programmes that accept this UNT subject pair.\n":"";
+}
+// photo of the university from Wikipedia / Wikimedia Commons (loaded in the browser)
+const UNI_BAD=/logo|seal|emblem|coat[ _]of[ _]arms|crest|wordmark|flag|map|icon|signature|\.svg|_arms|arms_/i;
+async function uniPhoto(id){
+  const key="uniimg2_"+id,c=lsGet(key,null);if(c&&c.v&&c.t>Date.now()-30*864e5)return c.v;
+  const u=uniById(id),title=UNI_WIKI[id];if(!u)return null;
+  const j=async url=>{const r=await fetch(url);if(!r.ok)throw 0;return r.json()};
+  let v=null;
+  try{ // 1) the main picture of the Wikipedia article
+    if(title){const a=await j("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|name&pithumbsize=800&pilicense=free&titles="+encodeURIComponent(title));
+      const pg=Object.values((a.query||{}).pages||{})[0]||{};
+      if(pg.thumbnail&&pg.pageimage&&!UNI_BAD.test(pg.pageimage))v={src:pg.thumbnail.source,page:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(pg.pageimage)}}
+  }catch(e){}
+  if(!v){ // 2) search Wikimedia Commons for a campus photo
+    const nm=u.name.replace(/\s*\(.*?\)\s*/g," ").trim();
+    for(const q of[nm+" campus",nm]){
+      try{const b=await j("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|mime&iiurlwidth=800&gsrsearch="+encodeURIComponent(q+" filetype:bitmap"));
+        const im=Object.values((b.query||{}).pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).filter(x=>x.imageinfo&&/jpeg|png/.test(x.imageinfo[0].mime)&&!UNI_BAD.test(x.title));
+        if(im.length){const ii=im[0].imageinfo[0];v={src:ii.thumburl||ii.url,page:ii.descriptionurl};break}}catch(e){}
+    }
+  }
+  if(v)lsSet(key,{t:Date.now(),v});   // only a found photo is remembered, so a failed try is repeated next time
+  return v;
+}
+const UNI_SHORT={nu:"NU",kaznu:"KazNU",enu:"ENU",kbtu:"KBTU",aitu:"AITU",sdu:"SDU",kimep:"KIMEP",mit:"MIT",stanford:"Stanford",imperial:"Imperial",uoft:"U of T",nus:"NUS",hku:"HKU",metu:"METU"};
 function uniCard(id){
-  const u=uniById(id);if(!u)return null;
-  const c=el("div",null,"uc"),ph=el("div",null,"uc-ph");ph.innerHTML='<span class="uc-ph-ic">'+IC("cap")+"</span>";c.appendChild(ph);
-  uniPhoto(id).then(v=>{if(!v||!ph.isConnected)return;const img=new Image();img.alt=u.name;img.loading="lazy";img.referrerPolicy="no-referrer";
-    img.onload=()=>{ph.replaceChildren(img);const cr=document.createElement("a");cr.className="uc-cr";cr.href=v.page;cr.target="_blank";cr.rel="noopener";cr.textContent="Photo: Wikimedia Commons";ph.appendChild(cr);ph.classList.add("has")};img.src=v.src});
-  const bd=el("div",null,"uc-bd"),nm=el("b",u.name);nm.setAttribute("translate","no");
+  const u=uniById(id);if(!u)return null;const me=uniMine();
+  const c=el("div",null,"uc cc-"+u.cc.toLowerCase()),ph=el("div",null,"uc-ph");
+  const ini=el("span",UNI_SHORT[id]||u.name.slice(0,3),"uc-ini");ini.setAttribute("translate","no");ph.appendChild(ini);
+  const ov=el("div",null,"uc-ov"),nm=el("b",u.name);nm.setAttribute("translate","no");
   const loc=el("span",null,"uc-loc");const cy=el("span",u.city);cy.setAttribute("translate","no");loc.append(cy,document.createTextNode(" · "),el("span",UNI_CC[u.cc]));
+  ov.append(nm,loc);ph.appendChild(ov);c.appendChild(ph);
+  uniPhoto(id).then(v=>{if(!v||!ph.isConnected)return;const img=document.createElement("img");img.alt=u.name;img.className="uc-img";
+    img.onload=()=>{ph.classList.add("has");const cr=document.createElement("a");cr.className="uc-cr";cr.href=v.page;cr.target="_blank";cr.rel="noopener";cr.textContent="Wikimedia Commons";ph.appendChild(cr)};
+    img.onerror=()=>img.remove();ph.insertBefore(img,ph.firstChild);img.src=v.src});
+  const bd=el("div",null,"uc-bd");
+  if(u.cc==="KZ"&&(me.UNT!=null||me.subs.length)){const mm=el("div",null,"uc-mine");mm.innerHTML=IC("user");
+    const t=[];if(me.UNT!=null)t.push("UNT "+me.UNT);if(me.subs.length)t.push(me.subs.map(x=>L3(x)).join(" + "));mm.append(el("span",t.join(" · ")));bd.appendChild(mm)}
   const rq=el("div",null,"uc-rq");
-  u.req.forEach(r=>{if(r.lab==="none")return;const t=r.lab==="min"?uniFmt(r.ex,r.min)+"+":r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):r.lab==="opt"?null:L3(r.val);
+  u.req.forEach(r=>{if(r.lab==="none")return;
+    const t=r.lab==="min"?uniFmt(r.ex,r.min)+"+":r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):r.lab==="opt"?null:L3(r.val);
     const ch=el("span",null,"uc-ch x-"+r.ex.toLowerCase().replace(/[^a-z]/g,""));const b=el("b",r.ex);b.setAttribute("translate","no");ch.appendChild(b);
-    ch.appendChild(t==null?el("span","Optional"):el("span",t));rq.appendChild(ch)});
-  const a=document.createElement("a");a.className="uc-go";a.href=u.url;a.target="_blank";a.rel="noopener";a.innerHTML=IC("link");a.append(el("span","Official site"));
-  bd.append(nm,loc,rq,a);c.appendChild(bd);return c;
+    ch.appendChild(t==null?el("span","Optional"):el("span",t));
+    const mine=me[r.ex];if(mine!=null&&(r.lab==="min"||r.lab==="mid")){const ok=mine>=r.min,i=el("i",null,ok?"ok":"no");i.innerHTML=IC(ok?"check":"x");i.title=uniFmt(r.ex,mine);ch.appendChild(i);ch.classList.add(ok?"is-ok":"is-no")}
+    rq.appendChild(ch)});
+  bd.appendChild(rq);
+  const a=document.createElement("a");a.className="uc-go";a.href=u.url;a.target="_blank";a.rel="noopener";a.append(el("span","Official site"));a.insertAdjacentHTML("beforeend",IC("link"));
+  bd.appendChild(a);c.appendChild(bd);return c;
 }
 function uniCards(ids){const w=el("div",null,"uc-row");ids.slice(0,3).forEach(id=>{const c=uniCard(id);if(c)w.appendChild(c)});return w.children.length?w:null}
 
@@ -3582,7 +3627,6 @@ in range|в диапазоне|аралықта
 enough|хватает|жетеді
 Any one of the marked exams is enough.|Достаточно одного из отмеченных экзаменов.|Белгіленген емтихандардың біреуі жеткілікті.
 Official site|Официальный сайт|Ресми сайт
-Photo: Wikimedia Commons|Фото: Wikimedia Commons|Фото: Wikimedia Commons
 Ask AI Coach|Спросить AI Coach|AI Coach-тан сұрау
 No universities match these filters.|По этим фильтрам вузов нет.|Бұл сүзгілер бойынша университет жоқ.
 Reply|Ответить|Жауап беру
