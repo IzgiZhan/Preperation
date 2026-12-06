@@ -1235,6 +1235,48 @@ html body .aichat.fs button.aichat-exb{height:28px;padding:0 10px;margin:0;borde
 html body .aichat.fs button.aichat-exb:hover{color:var(--cg-tx)}
 html body .aichat.fs button.aichat-exb.on{background:var(--cg-bg);color:var(--cg-tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 @media(max-width:600px){html body .aichat.fs .aichat-ti b{font-size:15px}}
+
+/* chat sidebar with saved chats */
+html body .aichat.fs>.aichat-in{flex-direction:row!important}
+html body .aichat.fs .aichat-main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+html body .aichat.fs .aichat-side{position:relative;flex:none;display:none;flex-direction:column;height:100%;background:#f9f9f9;border-right:1px solid var(--cg-bd)}
+:root[data-theme=dark] body .aichat.fs .aichat-side{background:#181818}
+html body .aichat.fs .aichat-in.side-on .aichat-side{display:flex}
+html body .aichat.fs .aichat-in.side-on .side-open{display:none}
+html body .aichat.fs .aichat-in.resizing{cursor:col-resize;user-select:none}
+html body .aichat.fs .cs-top{display:flex;align-items:center;gap:6px;padding:10px 10px 6px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+html body .aichat.fs button.side-new{flex:1;display:flex;align-items:center;gap:9px;height:38px;padding:0 10px;margin:0;border:0;border-radius:10px;background:transparent;color:var(--cg-tx);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;box-shadow:none;transform:none;width:auto}
+html body .aichat.fs button.side-new:hover{background:var(--cg-me)}
+:root[data-theme=dark] body .aichat.fs button.side-new:hover,:root[data-theme=dark] body .aichat.fs .aichat-side .hp-it:hover,:root[data-theme=dark] body .aichat.fs .aichat-side .hp-it.on{background:#2a2a2a}
+html body .aichat.fs button.side-new .ico{width:18px;height:18px}
+html body .aichat.fs .cs-list{flex:1;overflow-y:auto;padding:4px 8px 12px;scrollbar-width:thin}
+html body .aichat.fs .aichat-side .hp-t{padding:14px 10px 6px}
+html body .aichat.fs .aichat-side .hp-it{border-radius:10px}
+html body .aichat.fs .aichat-side .hp-it:hover,html body .aichat.fs .aichat-side .hp-it.on{background:#ececec}
+html body .aichat.fs .aichat-side button.hp-open{padding:8px 10px}
+html body .aichat.fs .side-grip{position:absolute;top:0;right:-3px;width:6px;height:100%;cursor:col-resize;z-index:3}
+html body .aichat.fs .side-grip:hover,html body .aichat.fs .aichat-in.resizing .side-grip{background:rgba(124,58,237,.35)}
+html body .aichat.fs .side-shade{display:none}
+html body .aichat.fs button.side-tg .ico{width:20px;height:20px}
+/* nick in the same colour as the text */
+html body .aichat.fs .chat-hello-nm{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--cg-tx)}
+/* coloured exam switcher */
+html body .aichat.fs .aichat-ex{background:transparent;gap:6px;padding:0}
+html body .aichat.fs button.aichat-exb{height:30px;padding:0 12px;border-radius:999px;border:1.5px solid currentColor;background:transparent}
+html body .aichat.fs button.aichat-exb.x-ielts{color:#dc2626}html body .aichat.fs button.aichat-exb.x-sat{color:#0284c7}html body .aichat.fs button.aichat-exb.x-ent{color:#0d9488}
+:root[data-theme=dark] body .aichat.fs button.aichat-exb.x-ielts{color:#f87171}:root[data-theme=dark] body .aichat.fs button.aichat-exb.x-sat{color:#38bdf8}:root[data-theme=dark] body .aichat.fs button.aichat-exb.x-ent{color:#2dd4bf}
+html body .aichat.fs button.aichat-exb:hover{color:inherit;filter:brightness(.9)}
+html body .aichat.fs button.aichat-exb.on{color:#fff!important;box-shadow:none}
+html body .aichat.fs button.aichat-exb.on.x-ielts{background:#dc2626;border-color:#dc2626}html body .aichat.fs button.aichat-exb.on.x-sat{background:#0284c7;border-color:#0284c7}html body .aichat.fs button.aichat-exb.on.x-ent{background:#0d9488;border-color:#0d9488}
+/* phone: the sidebar slides over the chat */
+@media(max-width:820px){
+ html body .aichat.fs .aichat-side{position:absolute;left:0;top:0;bottom:0;z-index:30;width:min(300px,84%)!important;box-shadow:8px 0 30px rgba(0,0,0,.18)}
+ html body .aichat.fs .aichat-in.side-on .side-shade{display:block;position:absolute;inset:0;z-index:25;background:rgba(0,0,0,.35)}
+ html body .aichat.fs .side-grip{display:none}
+ html body .aichat.fs .aichat-ex{gap:4px}html body .aichat.fs button.aichat-exb{padding:0 8px;font-size:12px;height:28px}
+ html body .aichat.fs .aichat-ti b{display:none}
+}
+@media(min-width:821px){html body .aichat.fs .aichat-in.side-on .aichat-head button.aichat-new{display:none}}
 </style>
 </head>
 <body>
@@ -1290,8 +1332,8 @@ html body .aichat.fs button.aichat-exb.on{background:var(--cg-bg);color:var(--cg
     <nav class="app-nav" id="appNav" aria-label="Main navigation">
       <button class="nav-btn active" data-panel="overview"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Overview</button>
       <button class="nav-btn" data-panel="addPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Add Exam</button>
-      <button class="nav-btn" data-panel="assistantPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/></svg>AI Coach</button>
-      <button class="nav-btn" data-panel="chatPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>AI Chat</button>
+      <button class="nav-btn" data-panel="assistantPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/></svg>Coach</button>
+      <button class="nav-btn" data-panel="chatPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M12 7.6l1.05 2.85L15.9 11.5l-2.85 1.05L12 15.4l-1.05-2.85L8.1 11.5l2.85-1.05z"/></svg>AI Chat</button>
       <button class="nav-btn" data-panel="progressPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Progress</button>
       <button class="nav-btn" data-panel="statsPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="3"/><circle cx="16.5" cy="16.5" r="3"/></svg>Percentages</button>
       <button class="nav-btn" data-panel="goalsPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M13 3.055a9 9 0 1 0 7.941 7.945"/><path d="M15 6v3h3l3-3h-3v-3z"/><path d="M15 9l-3 3"/></svg>Goals</button>
@@ -1804,7 +1846,7 @@ const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICP[n]+'<
 Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'});
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
 Object.assign(ICP,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;stroke:none"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/>'});
-Object.assign(ICP,{back:'<path d="M15 18l-6-6 6-6"/>',chevd:'<path d="M6 9l6 6 6-6"/>',arrowup:'<path d="M12 19V5"/><path d="M5.5 11.5L12 5l6.5 6.5"/>',newchat:'<path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L13 14l-4 1 1-4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',link:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',reply:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>'});
+Object.assign(ICP,{back:'<path d="M15 18l-6-6 6-6"/>',chevd:'<path d="M6 9l6 6 6-6"/>',sidebar:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',arrowup:'<path d="M12 19V5"/><path d="M5.5 11.5L12 5l6.5 6.5"/>',newchat:'<path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L13 14l-4 1 1-4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',link:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',reply:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>'});
 const fs=(ex,v)=>ex==="IELTS"&&v!=null&&v!==""&&!isNaN(v)?Number(v).toFixed(1):v;
 const fd=(ex,d)=>(d>0?"+":"")+(ex==="IELTS"?Number(d).toFixed(1):d);
 const BI=[[/^save/i,"save"],[/^edit/i,"edit"],[/^add/i,"plus"],[/^cancel/i,"cancel"],[/^details/i,"details"],[/^hide/i,"hide"],[/^change photo/i,"camera"],[/^change password/i,"key"],[/^share/i,"share"],[/^log in/i,"login"],[/^create account/i,"userplus"],[/^mark/i,"save"],[/^turn/i,"bell"],[/^(resend|connect telegram)/i,"send"],[/^disconnect/i,"cancel"],[/^(check|ask again|try again)/i,"refresh"],[/^copy/i,"copy"],[/^show (less|all)/i,"list"]];
@@ -2170,7 +2212,7 @@ function loadNotifUI(){
   const on=S.browser&&("Notification" in window)&&Notification.permission==="granted";$("nBrowser").textContent=on?"Turn off browser notifications":"Turn on browser notifications";
 }
 function saveNotifUI(){lsSet("notif",Object.assign(nSet(),{daily:$("nDaily").checked,streak:$("nStreak").checked,goals:$("nGoals").checked,improve:$("nImprove").checked,plan:$("nPlan").checked,freeOnly:$("nFree").checked}));renderNotif()}
-function openPanel(id){document.querySelectorAll(".app-panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));const names={overview:"Overview",addPanel:"Add Exam",progressPanel:"Progress",profilePanel:"Settings",subjectsPanel:"Portfolio",assistantPanel:"AI Coach",statsPanel:"Percentages",plannerPanel:"Plans",groupsPanel:"Group",notifPanel:"Notifications",goalsPanel:"Goals",historyPanel:"History",chatPanel:"AI Chat"};$("pageTitle").textContent=names[id]||"Overview";document.body.dataset.panel=id;window.scrollTo({top:0,behavior:"smooth"});if(id==="progressPanel")chart();if(id==="overview")freq();if(id==="addPanel")setTodayLabel();if(id==="groupsPanel"&&window.renderGroups)window.renderGroups();if(id==="chatPanel")renderChat()}window.openPanel=openPanel;
+function openPanel(id){document.querySelectorAll(".app-panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));const names={overview:"Overview",addPanel:"Add Exam",progressPanel:"Progress",profilePanel:"Settings",subjectsPanel:"Portfolio",assistantPanel:"Coach",statsPanel:"Percentages",plannerPanel:"Plans",groupsPanel:"Group",notifPanel:"Notifications",goalsPanel:"Goals",historyPanel:"History",chatPanel:"AI Chat"};$("pageTitle").textContent=names[id]||"Overview";document.body.dataset.panel=id;window.scrollTo({top:0,behavior:"smooth"});if(id==="progressPanel")chart();if(id==="overview")freq();if(id==="addPanel")setTodayLabel();if(id==="groupsPanel"&&window.renderGroups)window.renderGroups();if(id==="chatPanel")renderChat()}window.openPanel=openPanel;
 function updateShare(){const sl=$("pslug").value.trim().toLowerCase();if(sl)$("plink").value=location.origin+location.pathname+"?u="+sl}
 async function loadProfile(){
   const {data:p}=await sb.from("profiles").select("*").eq("user_id",uid).maybeSingle();
@@ -2876,7 +2918,7 @@ function setReply(m){
   const bar=chatRpBar;if(!bar||!bar.isConnected)return;bar.replaceChildren();bar.hidden=!chatReply;
   if(!chatReply)return;
   const ic=el("span",null,"rp-ic");ic.innerHTML=IC("reply");
-  const tx=el("div",null,"rp-tx");tx.append(el("b",chatReply.role==="ai"?"Replying to AI Coach":"Replying to your message"),el("span",chatReply.text));
+  const tx=el("div",null,"rp-tx");tx.append(el("b",chatReply.role==="ai"?"Replying to AI":"Replying to your message"),el("span",chatReply.text));
   const x=el("button",null,"rp-x");x.type="button";x.title="Cancel";x.setAttribute("aria-label","Cancel");x.innerHTML=IC("x");x.onclick=()=>setReply(null);
   bar.append(ic,tx,x);if(chatTa)chatTa.focus();
 }
@@ -2894,7 +2936,7 @@ function chatRow(m,empty){
   if(m.role==="ai"){if(!empty){bub.appendChild(mdRender(m.text));bub.appendChild(copyBtn(m.text))}}
   else{
     if(m.reply){const q=el("button",null,"bub-quote "+(m.reply.role==="ai"?"q-ai":"q-me"));q.type="button";
-      q.append(el("b",m.reply.role==="ai"?"AI Coach":"You"),el("span",m.reply.text));q.onclick=()=>jumpTo(m.reply.id);bub.appendChild(q)}
+      q.append(el("b",m.reply.role==="ai"?"AI":"You"),el("span",m.reply.text));q.onclick=()=>jumpTo(m.reply.id);bub.appendChild(q)}
     bub.appendChild(el("div",m.text,"bub-tx"));
   }
   const rp=el("div",null,"msg-rp msg-acts");
@@ -2952,39 +2994,56 @@ function chatBlock(k){
   chatLoad();
   const wrap=el("div",null,"aichat"),inn=el("div",null,"aichat-in");wrap.appendChild(inn);
   inn.addEventListener("scroll",()=>{if(inn.scrollTop)inn.scrollTop=0});
+  // left: saved chats, like ChatGPT (open/close, drag the edge to resize)
+  const mob=matchMedia("(max-width:820px)").matches;
+  const side=el("aside",null,"aichat-side"),main=el("div",null,"aichat-main");inn.append(side,main);
+  let open=mob?false:lsGet("chat_side_open",true);const setOpen=v=>{open=v;inn.classList.toggle("side-on",v);if(!mob)lsSet("chat_side_open",v)};
+  side.style.width=Math.min(420,Math.max(200,lsGet("chat_side_w",268)))+"px";
+  const sTop=el("div",null,"cs-top");
+  const sClose=el("button",null,"ma side-tg");sClose.type="button";sClose.title="Close sidebar";sClose.setAttribute("aria-label","Close sidebar");sClose.innerHTML=IC("sidebar");sClose.onclick=()=>setOpen(false);
+  const sNew=el("button",null,"side-new");sNew.type="button";sNew.innerHTML=IC("newchat");sNew.append(el("span","New chat"));sNew.onclick=()=>{chatNew();chatErr="";chatReply=null;renderChat()};
+  sTop.append(sClose,sNew);side.appendChild(sTop);
+  const sList=el("div",null,"cs-list");side.appendChild(sList);
+  const drawSide=()=>{sList.replaceChildren();const st=chatStore(),list=st.list.filter(c=>c.msgs.length);
+    if(!list.length){sList.appendChild(el("p","No saved chats yet","hp-empty"));return}
+    const d0=new Date();d0.setHours(0,0,0,0);const T=d0.getTime(),D=864e5;
+    const grp=ts=>ts>=T?"Today":ts>=T-D?"Yesterday":ts>=T-7*D?"Previous 7 days":"Older";let last="";
+    list.forEach(c=>{const g=grp(c.ts);if(g!==last){sList.appendChild(el("div",g,"hp-t"));last=g}
+      const it=el("div",null,"hp-it"+(c.id===st.cur?" on":"")),o=el("button",null,"hp-open");o.type="button";
+      const tt=el("span",c.title||"…","hp-tt");tt.setAttribute("translate","no");o.append(tt);
+      o.onclick=()=>{chatOpen(c.id);chatErr="";chatReply=null;renderChat()};
+      const d=el("button",null,"hp-del");d.type="button";d.title="Delete";d.setAttribute("aria-label","Delete");d.innerHTML=IC("trash");
+      d.onclick=e=>{e.stopPropagation();const wasCur=c.id===st.cur;chatDel(c.id);if(wasCur){chatErr="";renderChat()}else drawSide()};
+      it.append(o,d);sList.appendChild(it)})};
+  drawSide();
+  const grip=el("div",null,"side-grip");grip.title="Drag to resize";side.appendChild(grip);
+  grip.addEventListener("pointerdown",e=>{if(mob)return;e.preventDefault();grip.setPointerCapture(e.pointerId);const x0=e.clientX,w0=side.offsetWidth;inn.classList.add("resizing");
+    const mv=ev=>{side.style.width=Math.min(420,Math.max(200,w0+ev.clientX-x0))+"px"};
+    const up=()=>{grip.removeEventListener("pointermove",mv);grip.removeEventListener("pointerup",up);inn.classList.remove("resizing");lsSet("chat_side_w",side.offsetWidth)};
+    grip.addEventListener("pointermove",mv);grip.addEventListener("pointerup",up)});
+  const shade=el("div",null,"side-shade");shade.onclick=()=>setOpen(false);inn.appendChild(shade);
+  setOpen(open);
   const head=el("div",null,"aichat-head");
+  const sOpen=el("button",null,"ma side-tg side-open");sOpen.type="button";sOpen.title="Open sidebar";sOpen.setAttribute("aria-label","Open sidebar");sOpen.innerHTML=IC("sidebar");sOpen.onclick=()=>setOpen(true);
   const ti=el("div",null,"aichat-ti");ti.append(el("b","AI Chat"),chatCtxStrip(k));
   wrap.classList.add("fs");
   const exs=el("div",null,"aichat-ex");
-  Object.keys(EX).forEach(x=>{const b=el("button",EX[x].n,"aichat-exb"+(x===k?" on":""));b.type="button";b.setAttribute("translate","no");b.onclick=()=>{if(x===k)return;asstEx=x;renderChat()};exs.appendChild(b)});
+  Object.keys(EX).forEach(x=>{const b=el("button",EX[x].n,"aichat-exb x-"+x.toLowerCase()+(x===k?" on":""));b.type="button";b.setAttribute("translate","no");b.onclick=()=>{if(x===k)return;asstEx=x;renderChat()};exs.appendChild(b)});
   const acts=el("div",null,"aichat-acts");
-  const hs=el("button",null,"aichat-hb aichat-hist");hs.type="button";hs.innerHTML=IC("clock");hs.append(el("span","History"));hs.title="History";
   const cl=el("button",null,"aichat-hb aichat-new");cl.type="button";cl.innerHTML=IC("newchat");cl.append(el("span","New chat"));cl.title="New chat";
   cl.onclick=()=>{chatNew();chatErr="";chatReply=null;renderChat()};
-  const hp=el("div",null,"aichat-hp");hp.hidden=true;
-  const drawHist=()=>{hp.replaceChildren();const st=chatStore(),list=st.list.filter(c=>c.msgs.length);
-    hp.appendChild(el("div","History","hp-t"));
-    if(!list.length){hp.appendChild(el("p","No saved chats yet","hp-empty"));return}
-    list.forEach(c=>{const it=el("div",null,"hp-it"+(c.id===st.cur?" on":"")),o=el("button",null,"hp-open");o.type="button";
-      const tt=el("span",c.title||"…","hp-tt");tt.setAttribute("translate","no");o.append(tt,el("span",new Date(c.ts).toLocaleDateString(siteLang==="en"?"en-GB":siteLang==="kk"?"kk-KZ":"ru-RU",{day:"numeric",month:"short"}),"hp-dt"));
-      o.onclick=()=>{chatOpen(c.id);chatErr="";chatReply=null;renderChat()};
-      const d=el("button",null,"hp-del");d.type="button";d.title="Delete";d.setAttribute("aria-label","Delete");d.innerHTML=IC("trash");
-      d.onclick=e=>{e.stopPropagation();const wasCur=c.id===st.cur;chatDel(c.id);if(wasCur){chatErr="";renderChat()}else drawHist()};
-      it.append(o,d);hp.appendChild(it)})};
-  hs.onclick=e=>{e.stopPropagation();hp.hidden=!hp.hidden;if(!hp.hidden)drawHist()};
-  document.addEventListener("click",e=>{if(!hp.hidden&&!hp.contains(e.target))hp.hidden=true});
-  acts.append(hs,cl);head.append(ti,exs,acts,hp);inn.appendChild(head);
+  acts.append(cl);head.append(sOpen,ti,exs,acts);main.appendChild(head);
   const log=el("div",null,"chat-log");chatLogEl=log;
   if(!chatLog.length)log.appendChild(chatHero(k));
   chatLog.forEach(m=>log.appendChild(chatRow(m)));
   if(chatBusy)log.appendChild(typingRow());
-  inn.appendChild(chatScroller(log));
-  if(chatErr){const w=el("div",null,"ai-err");w.append(el("b","Chat did not answer"),el("p",chatErr));w.style.margin="0 12px 8px";inn.appendChild(w)}
+  main.appendChild(chatScroller(log));
+  if(chatErr){const w=el("div",null,"ai-err");w.append(el("b","Chat did not answer"),el("p",chatErr));w.style.margin="0 12px 8px";main.appendChild(w)}
   const qr=el("div",null,"qr");chatQrEl=qr;qr.hidden=!chatLog.length||chatBusy;
   QR.forEach(([icn,t])=>{const c=el("button",null,"hbtn qrb");c.type="button";c.innerHTML=IC(icn);c.append(el("span",t));
     c.onclick=()=>chatSend(k,(siteLang!=="en"&&tr1(t))||t);qr.appendChild(c)});
-  inn.appendChild(qr);
-  const rpb=el("div",null,"rp-bar");chatRpBar=rpb;rpb.hidden=true;inn.appendChild(rpb);
+  main.appendChild(qr);
+  const rpb=el("div",null,"rp-bar");chatRpBar=rpb;rpb.hidden=true;main.appendChild(rpb);
   const row=el("div",null,"chat-row"),ta=document.createElement("textarea");chatTa=ta;
   ta.rows=1;ta.placeholder="Write your question\u2026";ta.className="chat-in";
   const send=el("button",null,"chat-send");send.type="button";send.innerHTML=IC("arrowup");send.title="Send";
@@ -2992,7 +3051,7 @@ function chatBlock(k){
   send.onclick=fire;
   ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();fire()}};
   ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};
-  row.append(ta,send);inn.appendChild(row);
+  row.append(ta,send);main.appendChild(row);
   b.appendChild(wrap);
   if(chatReply)setReply(chatReply);
   setTimeout(()=>{fitChat();log.scrollTop=log.scrollHeight;ta.focus()},30);
@@ -3345,7 +3404,7 @@ function renderSiteSet(){
       s.append(b)});r.append(s)};
   seg(row("lang","Site language","Language of menus and buttons","blue"),[["en","English",null,"EN"],["ru","Русский",null,"RU"],["kk","Қазақша",null,"KZ"]],siteLang,v=>setLang(v));
   seg(row("contrast","Theme","Also changes with the button at the top right","violet"),[["light","Light","sun"],["dark","Dark","moon"]],document.documentElement.dataset.theme,v=>setTheme(v),"data-theme-btn");
-  seg(row("login","Open the site on","Page shown after you log in","green"),[["overview","Overview","home"],["assistantPanel","AI Coach","bot"],["addPanel","Add Exam","pen"],["plannerPanel","Plans","cal"]],lsGet("start_page","overview"),v=>lsSet("start_page",v));
+  seg(row("login","Open the site on","Page shown after you log in","green"),[["overview","Overview","home"],["assistantPanel","Coach","bot"],["chatPanel","AI Chat","chat"],["addPanel","Add Exam","pen"],["plannerPanel","Plans","cal"]],lsGet("start_page","overview"),v=>lsSet("start_page",v));
   box.querySelectorAll(".opt-seg").forEach(x=>{if(x.children.length>3)x.classList.add("four")});
   {const r=row("share","Share my profile","Copy the link to your public profile","orange");
   const cp=el("button",null,"main set-copy");cp.type="button";cp.insertAdjacentHTML("afterbegin",IC("copy"));const sp=el("span","Copy profile link");cp.append(sp);
@@ -3751,6 +3810,15 @@ Open the site on|Открывать сайт на|Сайтты ашқанда
 Share my profile|Поделиться профилем|Профильмен бөлісу
 Copy profile link|Скопировать ссылку|Сілтемені көшіру
 Back|Назад|Артқа
+Coach|Коуч|Коуч
+Replying to AI|Ответ на сообщение AI|AI хабарламасына жауап
+Today|Сегодня|Бүгін
+Yesterday|Вчера|Кеше
+Previous 7 days|Последние 7 дней|Соңғы 7 күн
+Older|Раньше|Ертерек
+Open sidebar|Открыть панель|Панельді ашу
+Close sidebar|Закрыть панель|Панельді жабу
+Drag to resize|Потяни, чтобы изменить ширину|Енін өзгерту үшін тарт
 AI Chat|AI-чат|AI-чат
 New chat|Новый чат|Жаңа чат
 No saved chats yet|Сохранённых чатов пока нет|Сақталған чат әзірге жоқ
