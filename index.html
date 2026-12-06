@@ -1277,6 +1277,18 @@ html body .aichat.fs button.aichat-exb.on.x-ielts{background:#dc2626;border-colo
  html body .aichat.fs .aichat-ti b{display:none}
 }
 @media(min-width:821px){html body .aichat.fs .aichat-in.side-on .aichat-head button.aichat-new{display:none}}
+
+/* AI Chat as a normal section: card under the top bar */
+html body .aichat.fs{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:1;border:1px solid var(--cg-bd)!important;border-radius:18px!important;overflow:hidden;padding:0}
+html body .aichat.fs>.aichat-in{border-radius:17px!important}
+html body .aichat.fs .aichat-head{padding-top:8px!important;min-height:54px}
+html body .aichat.fs .cs-top{padding-top:10px}
+html body .aichat.fs .aichat-ti>b{display:none}
+html body .aichat.fs .chat-row{margin-bottom:12px!important}
+#chatPanel .block.chat-blk{margin:0}
+@media(max-width:820px){html body .aichat.fs{border-radius:14px!important}html body .aichat.fs>.aichat-in{border-radius:13px!important}}
+html body .aichat.fs{height:var(--chat-h,600px)!important}
+html body .aichat.fs .aichat-side{height:auto!important;align-self:stretch}
 </style>
 </head>
 <body>
@@ -1333,7 +1345,7 @@ html body .aichat.fs button.aichat-exb.on.x-ielts{background:#dc2626;border-colo
       <button class="nav-btn active" data-panel="overview"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Overview</button>
       <button class="nav-btn" data-panel="addPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Add Exam</button>
       <button class="nav-btn" data-panel="assistantPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/></svg>Coach</button>
-      <button class="nav-btn" data-panel="chatPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M12 7.6l1.05 2.85L15.9 11.5l-2.85 1.05L12 15.4l-1.05-2.85L8.1 11.5l2.85-1.05z"/></svg>AI Chat</button>
+      <button class="nav-btn" data-panel="chatPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></svg>AI Chat</button>
       <button class="nav-btn" data-panel="progressPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Progress</button>
       <button class="nav-btn" data-panel="statsPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="3"/><circle cx="16.5" cy="16.5" r="3"/></svg>Percentages</button>
       <button class="nav-btn" data-panel="goalsPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M13 3.055a9 9 0 1 0 7.941 7.945"/><path d="M15 6v3h3l3-3h-3v-3z"/><path d="M15 9l-3 3"/></svg>Goals</button>
@@ -2212,7 +2224,7 @@ function loadNotifUI(){
   const on=S.browser&&("Notification" in window)&&Notification.permission==="granted";$("nBrowser").textContent=on?"Turn off browser notifications":"Turn on browser notifications";
 }
 function saveNotifUI(){lsSet("notif",Object.assign(nSet(),{daily:$("nDaily").checked,streak:$("nStreak").checked,goals:$("nGoals").checked,improve:$("nImprove").checked,plan:$("nPlan").checked,freeOnly:$("nFree").checked}));renderNotif()}
-function openPanel(id){document.querySelectorAll(".app-panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));const names={overview:"Overview",addPanel:"Add Exam",progressPanel:"Progress",profilePanel:"Settings",subjectsPanel:"Portfolio",assistantPanel:"Coach",statsPanel:"Percentages",plannerPanel:"Plans",groupsPanel:"Group",notifPanel:"Notifications",goalsPanel:"Goals",historyPanel:"History",chatPanel:"AI Chat"};$("pageTitle").textContent=names[id]||"Overview";document.body.dataset.panel=id;window.scrollTo({top:0,behavior:"smooth"});if(id==="progressPanel")chart();if(id==="overview")freq();if(id==="addPanel")setTodayLabel();if(id==="groupsPanel"&&window.renderGroups)window.renderGroups();if(id==="chatPanel")renderChat()}window.openPanel=openPanel;
+function openPanel(id){document.querySelectorAll(".app-panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));const names={overview:"Overview",addPanel:"Add Exam",progressPanel:"Progress",profilePanel:"Settings",subjectsPanel:"Portfolio",assistantPanel:"Coach",statsPanel:"Percentages",plannerPanel:"Plans",groupsPanel:"Group",notifPanel:"Notifications",goalsPanel:"Goals",historyPanel:"History",chatPanel:"AI Chat"};$("pageTitle").textContent=names[id]||"Overview";document.body.dataset.panel=id;window.scrollTo({top:0,behavior:"smooth"});if(id==="progressPanel")chart();if(id==="overview")freq();if(id==="addPanel")setTodayLabel();if(id==="groupsPanel"&&window.renderGroups)window.renderGroups();if(id==="chatPanel"){scrollTo(0,0);renderChat()}}window.openPanel=openPanel;
 function updateShare(){const sl=$("pslug").value.trim().toLowerCase();if(sl)$("plink").value=location.origin+location.pathname+"?u="+sl}
 async function loadProfile(){
   const {data:p}=await sb.from("profiles").select("*").eq("user_id",uid).maybeSingle();
@@ -3054,7 +3066,7 @@ function chatBlock(k){
   row.append(ta,send);main.appendChild(row);
   b.appendChild(wrap);
   if(chatReply)setReply(chatReply);
-  setTimeout(()=>{fitChat();log.scrollTop=log.scrollHeight;ta.focus()},30);
+  setTimeout(()=>{fitChat();log.scrollTop=log.scrollHeight;if(!matchMedia("(max-width:820px)").matches)ta.focus({preventScroll:true})},30);
   return b;
 }
 let asstPrev="chance";
@@ -3077,13 +3089,13 @@ function chatScroller(log){
   setTimeout(upd,60);setTimeout(upd,400);
   return lw;
 }
-// the chat always covers the whole working area of the screen (the menu stays visible)
+// the chat fills the free height under the top bar (account + section name), like the other sections
 function fitChat(){
-  const w=document.querySelector(".aichat.fs");if(!w||!w.isConnected)return;
-  const sb=document.querySelector(".sidebar");let left=0,bottom=0;
-  if(sb&&sb.offsetWidth>0){const r=sb.getBoundingClientRect();
-    if(getComputedStyle(sb).position==="fixed"&&r.top>innerHeight/2)bottom=Math.max(0,innerHeight-r.top);else if(r.right<innerWidth/2)left=Math.max(0,r.right)}
-  w.style.left=left+"px";w.style.bottom=bottom+"px";w.style.height="";
+  const w=document.querySelector(".aichat.fs");if(!w||!w.isConnected||!w.offsetParent)return;
+  if(scrollY)scrollTo(0,0);
+  const sb=document.querySelector(".sidebar");let bottom=18;
+  if(sb&&sb.offsetWidth>0&&getComputedStyle(sb).position==="fixed"){const r=sb.getBoundingClientRect();if(r.top>innerHeight/2)bottom+=Math.max(0,innerHeight-r.top)}
+  w.style.left=w.style.bottom="";w.style.setProperty("--chat-h",Math.max(420,innerHeight-w.getBoundingClientRect().top-bottom)+"px");
 }
 addEventListener("resize",fitChat);
 async function chatSend(k,text){
