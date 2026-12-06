@@ -1412,6 +1412,17 @@ html body .aichat .uc{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 
 html body .aichat .uc-ph{min-height:180px}
 @media(min-width:601px){html body .aichat .uc{min-height:180px}html body .aichat .uc-ph{flex:0 0 38%}}
 html body .aichat .ut-req{white-space:nowrap}html body .aichat .ut-r{grid-template-columns:minmax(74px,1fr) auto minmax(44px,.7fr) minmax(58px,.8fr);column-gap:14px}
+
+/* official requirements table (no personal comparison) */
+html body .aichat .ut-r{grid-template-columns:minmax(70px,auto) minmax(64px,auto) 1fr!important;column-gap:16px!important;align-items:baseline}
+html body .aichat .ut-r.off{opacity:.65}
+html body .aichat .ut-det{font-size:12.5px;color:var(--cg-mu,#6b6b6b);line-height:1.35}
+html body .aichat .ut-desc{font-size:13px;line-height:1.5;color:var(--cg-mu,#6b6b6b)}
+html body .aichat .ut-subs{display:none}
+html body .aichat.fs .chat-row .chat-send.wait{background:var(--ac,#0a6cff)!important;animation:sendwait 1s ease-in-out infinite}
+@keyframes sendwait{50%{opacity:.55}}
+html body .aichat .ut-r{grid-template-columns:78px 104px 1fr!important}
+@media(max-width:600px){html body .aichat .ut-r{grid-template-columns:66px 92px 1fr!important;column-gap:10px!important}}
 </style>
 </head>
 <body>
@@ -3089,7 +3100,7 @@ function attAdd(files){
 }
 let attDraw=()=>{};
 function attBrief(list){
-  return list.filter(a=>a.status==="ok").map(a=>a.type==="img"
+  return list.map(a=>a.status!=="ok"?'[File "'+a.name+'" attached by the student, but its text could not be read.]':a.type==="img"
     ?'[Photo "'+a.name+'" attached by the student. Text recognized on it (OCR, may contain mistakes): '+(a.text?"\n"+a.text:"(no readable text)")+"]"
     :'[File "'+a.name+'" attached by the student. Its text:\n'+(a.text||"(empty)")+"]").join("\n\n").slice(0,6000);
 }
@@ -3235,9 +3246,12 @@ function chatBlock(k){
   const row=el("div",null,"chat-row"),ta=document.createElement("textarea");chatTa=ta;
   ta.rows=1;ta.placeholder="Write your question\u2026";ta.className="chat-in";
   const send=el("button",null,"chat-send");send.type="button";send.innerHTML=IC("arrowup");send.title="Send";
-  const canSend=()=>!chatBusy&&!chatAtt.some(a=>a.status==="busy")&&(ta.value.trim()||chatAtt.some(a=>a.status==="ok"));
-  const upd=()=>{send.disabled=!canSend()};
-  const fire=()=>{if(!canSend())return;const t=ta.value.trim(),at=chatAtt.filter(a=>a.status==="ok");chatAtt=[];attDraw();
+  let waitSend=false;
+  const canSend=()=>!chatBusy&&!!(ta.value.trim()||chatAtt.length);
+  const upd=()=>{send.disabled=!canSend();send.classList.toggle("wait",waitSend)};
+  const fire=()=>{if(!canSend())return;
+    if(chatAtt.some(a=>a.status==="busy")){waitSend=true;upd();return}   // sends by itself when the files are read
+    waitSend=false;const t=ta.value.trim(),at=chatAtt.slice();chatAtt=[];attDraw();
     chatSend(k,t||L3({en:"Please look at the attachment.",ru:"Посмотри, пожалуйста, вложение.",kk:"Тіркемені қарап шықшы."}),at)};
   send.onclick=fire;
   ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();fire()}};
@@ -3260,7 +3274,8 @@ function chatBlock(k){
       if(a.status==="busy")c.appendChild(el("i",null,"at-spin"));
       if(a.status==="err"&&a.type==="img")c.appendChild(el("span","!","at-bad"));
       const x=el("button",null,"at-x");x.type="button";x.title="Remove";x.innerHTML=IC("x");x.onclick=()=>{chatAtt=chatAtt.filter(z=>z!==a);attDraw()};c.appendChild(x);
-      att.appendChild(c)});upd()};
+      att.appendChild(c)});upd();
+    if(waitSend&&!chatAtt.some(a=>a.status==="busy"))setTimeout(fire,0)};
   ta.addEventListener("paste",e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length){e.preventDefault();attAdd(fs)}});
   row.addEventListener("dragover",e=>{e.preventDefault();row.classList.add("drop")});row.addEventListener("dragleave",()=>row.classList.remove("drop"));
   row.addEventListener("drop",e=>{e.preventDefault();row.classList.remove("drop");if(e.dataTransfer&&e.dataTransfer.files.length)attAdd(e.dataTransfer.files)});
@@ -3729,7 +3744,7 @@ const UNI_ALIAS={
  enu:/\bENU\b|ЕНУ|gumil[yi]ov|гумил[её]в|евразийск|еуразия/i,
  kbtu:/kbtu|кбту|қбту|kazakh-british|казахстанско-британ|қазақстан-британ/i,
  aitu:/\bAITU\b|АИТУ|astana\s*it|астана\s*(it|ит)/i,
- sdu:/\bSDU\b|СДУ|demirel|демирел/i,
+ sdu:/\bSDU\b|СДУ|сду\b|demirel|демирел|s[uü]leyman|с[уү]лейман/i,
  kimep:/kimep|кимэп|кимеп/i,
  mit:/\bMIT\b|massachusetts|массачусет|\bМИТ\b/,
  stanford:/stanford|стэнфорд|стенфорд/i,
@@ -3738,6 +3753,8 @@ const UNI_ALIAS={
  nus:/\bNUS\b|national university of singapore|университет сингапура|сингапур ұлттық/i,
  hku:/\bHKU\b|university of hong kong|гонконгск|гонконг университет/i,
  metu:/\bMETU\b|odt[üu]|middle east technical|ближневосточн/i};
+const UNI_ALT={sdu:["SDU University","Suleyman Demirel University (Kazakhstan)","Süleyman Demirel University (Kazakhstan)"],aitu:["Astana IT University","Astana International Technological University"],kbtu:["Kazakh-British Technical University","KBTU Building"],enu:["L. N. Gumilev Eurasian National University","Eurasian National University"],kimep:["KIMEP University","KIMEP"]};
+const UNI_RU={nu:"Назарбаев Университет",kaznu:"Казахский национальный университет имени аль-Фараби",enu:"Евразийский национальный университет имени Л. Н. Гумилёва",kbtu:"Казахстанско-Британский технический университет",aitu:"Astana IT University",sdu:"SDU University",kimep:"КИМЭП"};
 const UNI_WIKI={nu:"Nazarbayev University",kaznu:"Al-Farabi Kazakh National University",enu:"L. N. Gumilev Eurasian National University",kbtu:"Kazakh-British Technical University",
  aitu:"Astana IT University",sdu:"SDU University",kimep:"KIMEP University",mit:"Massachusetts Institute of Technology",stanford:"Stanford University",imperial:"Imperial College London",
  uoft:"University of Toronto",nus:"National University of Singapore",hku:"University of Hong Kong",metu:"Middle East Technical University"};
@@ -3781,25 +3798,26 @@ const UNI_BAD=/logo|seal|emblem|coat[ _]of[ _]arms|crest|wordmark|flag|map|icon|
 const uniFile=f=>({src:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f.replace(/ /g,"_"))+"?width=800",page:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"))});
 const UNI_GOODNAME=/building|campus|main|hall|dome|quad|tower|library|aerial|panorama|view|facade|entrance|university|institute|college|universit|здани|корпус|университет|ғимарат|кампус/i;
 async function uniPhotos(id){
-  const key="uniimg4_"+id,c=lsGet(key,null);if(c&&Array.isArray(c.v)&&c.v.length&&c.t>Date.now()-14*864e5)return c.v;
-  const title=UNI_WIKI[id];if(!title)return[];
+  const key="uniimg5_"+id,c=lsGet(key,null);if(c&&Array.isArray(c.v)&&c.v.length&&c.t>Date.now()-14*864e5)return c.v;
   const j=async url=>{const r=await fetch(url);if(!r.ok)throw 0;return r.json()};
   const out=[],add=f=>{if(f&&!UNI_BAD.test(f)&&!out.some(x=>x.f===f))out.push(Object.assign({f},uniFile(f)))};
   const wapi=(lang,q)=>"https://"+lang+".wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&"+q;
   const pageImg=async(lang,t)=>{try{const a=await j(wapi(lang,"prop=pageimages|pageprops&ppprop=wikibase_item&piprop=name&pilicense=free&titles="+encodeURIComponent(t)));return Object.values((a.query||{}).pages||{})[0]||{}}catch(e){return{}}};
   const listImgs=async(lang,t)=>{try{const a=await j(wapi(lang,"prop=images&imlimit=60&titles="+encodeURIComponent(t)));const pg=Object.values((a.query||{}).pages||{})[0]||{};
     return (pg.images||[]).map(x=>x.title.replace(/^[^:]+:/,"")).filter(f=>/\.(jpe?g|png|webp)$/i.test(f)&&UNI_GOODNAME.test(f))}catch(e){return[]}};
+  // find the English article (some universities have several possible names)
+  let title=null,en={};for(const t of (UNI_ALT[id]||[UNI_WIKI[id]])){if(!t)continue;const p=await pageImg("en",t);if(p&&!("missing" in p)&&(p.pageprops||p.pageimage)){title=t;en=p;break}}
+  let ru=UNI_RU[id]||null;
   // 1) Wikidata "image" (P18) — the photo chosen to show the university itself
-  const en=await pageImg("en",title);let ru=null;
   const qid=en.pageprops&&en.pageprops.wikibase_item;
   if(qid){try{const w=await j("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims|sitelinks&ids="+qid);
     const e=(w.entities||{})[qid]||{};((e.claims||{}).P18||[]).forEach(x=>add(x.mainsnak&&x.mainsnak.datavalue&&x.mainsnak.datavalue.value));
-    ru=e.sitelinks&&e.sitelinks.ruwiki&&e.sitelinks.ruwiki.title;}catch(e){}}
+    ru=(e.sitelinks&&e.sitelinks.ruwiki&&e.sitelinks.ruwiki.title)||ru;}catch(e){}}
   // 2) the main photo of the English and Russian Wikipedia articles
   add(en.pageimage);
   if(ru){const r=await pageImg("ru",ru);add(r.pageimage)}
   // 3) other photos of buildings / campus used in those articles
-  (await listImgs("en",title)).forEach(add);
+  if(title)(await listImgs("en",title)).forEach(add);
   if(ru)(await listImgs("ru",ru)).forEach(add);
   const v=out.slice(0,6).map(({src,page})=>({src,page}));
   if(v.length)lsSet(key,{t:Date.now(),v});
@@ -3818,23 +3836,21 @@ function uniCard(id){
     img.onerror=()=>{n++;if(n<list.length)img.src=list[n].src;else img.remove()};   // a broken picture → the next photo
     ph.insertBefore(img,ph.firstChild);img.src=list[0].src});
   const bd=el("div",null,"uc-bd");
-  // requirements as a clean table: exam · required · your best · status
-  const tb=el("div",null,"ut"),hd=el("div",null,"ut-r ut-h");hd.append(el("span","Exam"),el("span","Required"),el("span","Yours"),el("span",""));tb.appendChild(hd);
+  // official entry requirements: exam · requirement · details
+  const tb=el("div",null,"ut"),hd=el("div",null,"ut-r ut-h");hd.append(el("span","Exam"),el("span","Requirement"),el("span","Details"));tb.appendChild(hd);
   const exCol={IELTS:"var(--ielts)",SAT:"var(--sat)",UNT:"var(--ent)"};
-  u.req.forEach(r=>{if(r.lab==="none")return;
-    const row=el("div",null,"ut-r"+(r.alt?" alt":""));
+  u.req.forEach(r=>{
+    const row=el("div",null,"ut-r"+(r.alt?" alt":"")+(r.lab==="none"?" off":""));
     const ex=el("span",null,"ut-ex");const dot=el("i");dot.style.background=exCol[r.ex]||"#94a3b8";const en=el("b",r.ex);en.setAttribute("translate","no");ex.append(dot,en);
-    const req=r.lab==="min"?uniFmt(r.ex,r.min)+"+":r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):r.lab==="opt"?tr("Optional"):L3(r.val);
-    const rq=el("span",req,"ut-req"+(r.lab==="opt"?" muted":""));if(r.lab==="mid")rq.title=tr("Typical range");
-    const mine=me[r.ex],you=el("span",mine==null?"—":uniFmt(r.ex,mine),"ut-you");
-    const st=el("span",null,"ut-st");
-    if(mine!=null&&(r.lab==="min"||r.lab==="mid")){const ok=mine>=r.min;st.className="ut-st "+(ok?"ok":"no");
-      st.textContent=ok?tr(r.lab==="mid"?"In range":"Meets"):"−"+uniFmt(r.ex,Math.round((r.min-mine)*10)/10)}
-    row.append(ex,rq,you,st);tb.appendChild(row)});
+    const req=r.lab==="min"?uniFmt(r.ex,r.min):r.lab==="mid"?uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max):r.lab==="opt"?tr("Optional"):r.lab==="none"?tr("Not required"):L3(r.val);
+    const rq=el("span",req,"ut-req"+(r.lab==="opt"||r.lab==="none"?" muted":""));
+    const kind=r.lab==="min"?tr("Minimum score"):r.lab==="mid"?tr("Middle 50% of admitted students"):"";
+    const det=el("span",[kind,r.sub?L3(r.sub):""].filter(Boolean).join(" · "),"ut-det");
+    row.append(ex,rq,det);tb.appendChild(row)});
   bd.appendChild(tb);
   const alts=u.req.filter(r=>r.alt).map(r=>r.ex);
-  if(alts.length)bd.appendChild(el("div",L3({en:"Any one of: ",ru:"Достаточно одного: ",kk:"Біреуі жеткілікті: "})+alts.join(" / "),"ut-note"));
-  if(u.cc==="KZ"&&me.subs.length){const sb=el("div",null,"ut-subs");sb.innerHTML=IC("cap");sb.append(el("span",L3({en:"Your UNT subjects: ",ru:"Твои предметы ЕНТ: ",kk:"ҰБТ пәндерің: "})+me.subs.map(x=>L3(x)).join(" + ")));bd.appendChild(sb)}
+  if(alts.length)bd.appendChild(el("div",L3({en:"One of these is enough: ",ru:"Достаточно одного из: ",kk:"Біреуі жеткілікті: "})+alts.join(" / "),"ut-note"));
+  bd.appendChild(el("div",L3(u.note),"ut-desc"));
   const a=document.createElement("a");a.className="uc-go";a.href=u.url;a.target="_blank";a.rel="noopener";a.append(el("span","Official site"));a.insertAdjacentHTML("beforeend",IC("link"));
   bd.appendChild(a);c.appendChild(bd);return c;
 }
@@ -4042,6 +4058,10 @@ Open the site on|Открывать сайт на|Сайтты ашқанда
 Share my profile|Поделиться профилем|Профильмен бөлісу
 Copy profile link|Скопировать ссылку|Сілтемені көшіру
 Back|Назад|Артқа
+Requirement|Требование|Талап
+Details|Подробно|Толығырақ
+Minimum score|Минимальный балл|Ең төменгі балл
+Middle 50% of admitted students|Средние 50% принятых студентов|Қабылданғандардың орташа 50%-ы
 Exam|Экзамен|Емтихан
 Required|Нужно|Қажет
 Yours|Твой|Сенің
