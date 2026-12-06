@@ -1049,6 +1049,95 @@ html body .aichat button.cs-down .ico{width:20px;height:20px;stroke-width:2.2}
 html body .aichat button.cs-down:hover{filter:brightness(1.08)}
 @media(max-width:600px){.cs-bar{width:10px;right:3px}.cs-bar i{width:10px}html body .aichat button.cs-down{right:20px}}
 html body .aichat.fs .chat-scroll>.chat-log{padding-right:max(28px,calc((100% - 860px)/2))}
+
+/* reply to a chosen message */
+.aichat .msg-col{display:flex;flex-direction:column;min-width:0;max-width:min(600px,80%)}
+.aichat .msg-col>.bub{max-width:100%}
+@media(max-width:820px){.aichat .msg-col{max-width:88%}}
+.aichat .msg.me .msg-col{align-items:flex-end}.aichat .msg.ai .msg-col{align-items:flex-start}
+html body .aichat button.msg-rp{display:inline-flex;align-items:center;gap:5px;height:26px;margin:4px 6px 0;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--mu);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s,background .15s,color .15s;box-shadow:none;transform:none;width:auto}
+html body .aichat button.msg-rp .ico{width:15px;height:15px}
+.aichat .msg:hover button.msg-rp,.aichat button.msg-rp:focus-visible{opacity:1}
+html body .aichat button.msg-rp:hover{background:#ede9fe;color:#6d28d9}
+:root[data-theme=dark] body .aichat button.msg-rp:hover{background:#2e1f52;color:#c4b5fd}
+@media(hover:none){html body .aichat button.msg-rp{opacity:.85}}
+.aichat .msg.flash .bub{animation:msgFlash 1.3s ease}
+@keyframes msgFlash{0%,40%{box-shadow:0 0 0 4px rgba(168,85,247,.55)}100%{box-shadow:0 0 0 0 rgba(168,85,247,0)}}
+html body .aichat button.bub-quote{display:block;width:100%;text-align:left;margin:0 0 8px;padding:7px 10px;border:0;border-left:3px solid #fff;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font-family:inherit;cursor:pointer;box-shadow:none;transform:none}
+html body .aichat button.bub-quote b{display:block;font-size:12px;font-weight:700;opacity:.95;margin-bottom:2px}
+html body .aichat button.bub-quote span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;opacity:.9;line-height:1.35}
+html body .aichat button.bub-quote:hover{background:rgba(255,255,255,.26)}
+.aichat .rp-bar{flex:none;display:flex;align-items:center;gap:12px;margin:0 auto 8px;width:calc(100% - 32px);max-width:860px;padding:9px 10px 9px 12px;border-radius:12px;background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #7c3aed}
+.aichat .rp-bar[hidden]{display:none}
+:root[data-theme=dark] .aichat .rp-bar{background:#1e1533;border-color:#3b2a63;border-left-color:#a855f7}
+.aichat .rp-ic{color:#7c3aed;display:grid;place-items:center;flex:none}.aichat .rp-ic .ico{width:20px;height:20px}
+.aichat .rp-tx{flex:1;min-width:0}
+.aichat .rp-tx b{display:block;font-size:13px;color:#6d28d9}
+:root[data-theme=dark] .aichat .rp-tx b{color:#c4b5fd}
+.aichat .rp-tx span{display:block;font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .aichat button.rp-x{flex:none;width:32px;height:32px;padding:0;margin:0;border:0;border-radius:8px;display:grid;place-items:center;background:transparent;color:var(--mu);cursor:pointer;box-shadow:none;transform:none}
+html body .aichat button.rp-x:hover{background:rgba(124,58,237,.12);color:#6d28d9}
+html body .aichat button.rp-x .ico{width:18px;height:18px}
+.aichat-in:has(.rp-bar:not([hidden])) .qr{display:none!important}
+
+/* universities */
+#uniBody .uni-unt{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;margin:0 0 14px;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe}
+:root[data-theme=dark] #uniBody .uni-unt{background:linear-gradient(135deg,#0f1d33,#1c1533);border-color:#1e3a5f}
+#uniBody .uni-unt-ic{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:#2563eb;color:#fff}
+#uniBody .uni-unt-ic .ico{width:20px;height:20px}
+#uniBody .uni-unt b{font-size:15px;color:var(--tx)}
+#uniBody .uni-unt p{margin:8px 0 0;font-size:13px}
+#uniBody .uni-thr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#uniBody .uni-thr-i{display:flex;align-items:baseline;gap:7px;padding:7px 12px;border-radius:10px;background:var(--card);border:1px solid var(--bd);font-size:13px;color:var(--mu)}
+#uniBody .uni-thr-i strong{font-size:17px;color:#2563eb}
+:root[data-theme=dark] #uniBody .uni-thr-i strong{color:#60a5fa}
+#uniBody .uni-me{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:14px}
+#uniBody .uni-me-p{display:inline-flex;gap:7px;align-items:center;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--bd)}
+#uniBody .uni-me-p b{font-size:12px;font-weight:800;letter-spacing:.3px}
+#uniBody .uni-me-p.x-ielts b{color:#dc2626}#uniBody .uni-me-p.x-sat b{color:#0284c7}#uniBody .uni-me-p.x-unt b{color:#0d9488}
+#uniBody .uni-filters{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0 0 16px}
+#uniBody .uni-fg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#uniBody .uni-fl{font-size:13px;font-weight:600;color:var(--mu)}
+#uniBody .uni-chips{display:flex;flex-wrap:wrap;gap:6px}
+html body #uniBody button.uni-chip{height:34px;padding:0 13px;margin:0;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer;box-shadow:none;transform:none;width:auto}
+html body #uniBody button.uni-chip:hover{border-color:var(--ac);color:var(--ac)}
+html body #uniBody button.uni-chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+#uniBody .uni-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+#uniBody .uni-card{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--bd);box-shadow:0 6px 20px -16px rgba(15,23,42,.35)}
+#uniBody .uni-hd{display:flex;gap:12px;align-items:center}
+#uniBody .uni-cc{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;letter-spacing:.5px}
+#uniBody .cc-kz{background:#00afca}#uniBody .cc-us{background:#1d4ed8}#uniBody .cc-gb{background:#7c3aed}#uniBody .cc-ca{background:#dc2626}#uniBody .cc-sg{background:#e11d48}#uniBody .cc-hk{background:#be123c}#uniBody .cc-tr{background:#b91c1c}
+#uniBody .uni-nm{min-width:0}
+#uniBody .uni-nm b{display:block;font-size:15.5px;line-height:1.3;color:var(--tx)}
+#uniBody .uni-loc{font-size:13px;color:var(--mu)}
+#uniBody .uni-req{display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+#uniBody .uni-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--bd)}
+#uniBody .uni-r:first-child{border-top:0}
+#uniBody .uni-r.alt{box-shadow:inset 3px 0 0 #a855f7}
+#uniBody .uni-r.muted{opacity:.6}
+#uniBody .uni-ex{flex:none;min-width:62px;text-align:center;padding:5px 8px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.3px;color:#fff;background:#64748b}
+#uniBody .uni-ex.x-ielts{background:#dc2626}#uniBody .uni-ex.x-sat{background:#0284c7}#uniBody .uni-ex.x-unt{background:#0d9488}#uniBody .uni-ex.x-act{background:#ea580c}#uniBody .uni-ex.x-nuet{background:#7c3aed}#uniBody .uni-ex.x-ap{background:#2563eb}#uniBody .uni-ex.x-alevel{background:#475569}
+#uniBody .uni-rv{flex:1;min-width:0}
+#uniBody .uni-rv>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#uniBody .uni-lb{font-size:12.5px;color:var(--mu)}
+#uniBody .uni-rv strong{font-size:16px;color:var(--tx)}
+#uniBody .uni-st{font-size:14px;font-weight:600;color:var(--mu)}
+#uniBody .uni-sub{font-size:12.5px;color:var(--mu);margin-top:2px;line-height:1.35}
+#uniBody .uni-ok{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
+#uniBody .uni-ok .ico{width:14px;height:14px;stroke-width:2.6}
+#uniBody .uni-ok.yes{background:#dcfce7;color:#15803d}#uniBody .uni-ok.no{background:#fee2e2;color:#b91c1c}
+:root[data-theme=dark] #uniBody .uni-ok.yes{background:#0f2f1d;color:#86efac}:root[data-theme=dark] #uniBody .uni-ok.no{background:#3b1414;color:#fca5a5}
+#uniBody .uni-alt{padding:7px 12px;font-size:12px;color:#7c3aed;background:#f5f3ff;border-top:1px solid var(--bd)}
+:root[data-theme=dark] #uniBody .uni-alt{background:#1e1533;color:#c4b5fd}
+#uniBody .uni-note{margin:0;font-size:13.5px;line-height:1.5;color:var(--mu)}
+#uniBody .uni-ft{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+html body #uniBody .uni-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;margin:0;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-family:inherit;font-size:13.5px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;box-shadow:none;transform:none;width:auto}
+html body #uniBody .uni-btn .ico{width:16px;height:16px}
+html body #uniBody .uni-btn:hover{border-color:var(--ac);color:var(--ac)}
+html body #uniBody .uni-btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+html body #uniBody .uni-btn.pri:hover{filter:brightness(1.08);color:#fff}
+#uniBody .uni-foot{margin:16px 0 0;font-size:12.5px}
+@media(max-width:600px){#uniBody .uni-grid{grid-template-columns:1fr}#uniBody .uni-card{padding:14px}}
 </style>
 </head>
 <body>
@@ -1105,6 +1194,7 @@ html body .aichat.fs .chat-scroll>.chat-log{padding-right:max(28px,calc((100% - 
       <button class="nav-btn active" data-panel="overview"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Overview</button>
       <button class="nav-btn" data-panel="addPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Add Exam</button>
       <button class="nav-btn" data-panel="assistantPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/></svg>AI Coach</button>
+      <button class="nav-btn" data-panel="unisPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>Universities</button>
       <button class="nav-btn" data-panel="progressPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Progress</button>
       <button class="nav-btn" data-panel="statsPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="3"/><circle cx="16.5" cy="16.5" r="3"/></svg>Percentages</button>
       <button class="nav-btn" data-panel="goalsPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M13 3.055a9 9 0 1 0 7.941 7.945"/><path d="M15 6v3h3l3-3h-3v-3z"/><path d="M15 9l-3 3"/></svg>Goals</button>
@@ -1154,6 +1244,7 @@ html body .aichat.fs .chat-scroll>.chat-log{padding-right:max(28px,calc((100% - 
 </section>
 <section class="app-panel" id="subjectsPanel"><div id="portBody"></div></section>
 <section class="app-panel" id="assistantPanel"><div id="asstBody"></div></section>
+<section class="app-panel" id="unisPanel"><div id="uniBody"></div></section>
 <section class="app-panel own" id="groupsPanel"><div id="grpBody"></div></section>
 <section class="app-panel" id="statsPanel"><div id="statsBody"></div></section>
 
@@ -1616,7 +1707,7 @@ const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICP[n]+'<
 Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'});
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
 Object.assign(ICP,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;stroke:none"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/>'});
-Object.assign(ICP,{back:'<path d="M15 18l-6-6 6-6"/>',chevd:'<path d="M6 9l6 6 6-6"/>'});
+Object.assign(ICP,{back:'<path d="M15 18l-6-6 6-6"/>',chevd:'<path d="M6 9l6 6 6-6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',link:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',reply:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>'});
 const fs=(ex,v)=>ex==="IELTS"&&v!=null&&v!==""&&!isNaN(v)?Number(v).toFixed(1):v;
 const fd=(ex,d)=>(d>0?"+":"")+(ex==="IELTS"?Number(d).toFixed(1):d);
 const BI=[[/^save/i,"save"],[/^edit/i,"edit"],[/^add/i,"plus"],[/^cancel/i,"cancel"],[/^details/i,"details"],[/^hide/i,"hide"],[/^change photo/i,"camera"],[/^change password/i,"key"],[/^share/i,"share"],[/^log in/i,"login"],[/^create account/i,"userplus"],[/^mark/i,"save"],[/^turn/i,"bell"],[/^(resend|connect telegram)/i,"send"],[/^disconnect/i,"cancel"],[/^(check|ask again|try again)/i,"refresh"],[/^copy/i,"copy"],[/^show (less|all)/i,"list"]];
@@ -1982,7 +2073,7 @@ function loadNotifUI(){
   const on=S.browser&&("Notification" in window)&&Notification.permission==="granted";$("nBrowser").textContent=on?"Turn off browser notifications":"Turn on browser notifications";
 }
 function saveNotifUI(){lsSet("notif",Object.assign(nSet(),{daily:$("nDaily").checked,streak:$("nStreak").checked,goals:$("nGoals").checked,improve:$("nImprove").checked,plan:$("nPlan").checked,freeOnly:$("nFree").checked}));renderNotif()}
-function openPanel(id){document.querySelectorAll(".app-panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));const names={overview:"Overview",addPanel:"Add Exam",progressPanel:"Progress",profilePanel:"Settings",subjectsPanel:"Portfolio",assistantPanel:"AI Coach",statsPanel:"Percentages",plannerPanel:"Plans",groupsPanel:"Group",notifPanel:"Notifications",goalsPanel:"Goals",historyPanel:"History"};$("pageTitle").textContent=names[id]||"Overview";document.body.dataset.panel=id;window.scrollTo({top:0,behavior:"smooth"});if(id==="progressPanel")chart();if(id==="overview")freq();if(id==="addPanel")setTodayLabel();if(id==="groupsPanel"&&window.renderGroups)window.renderGroups()}window.openPanel=openPanel;
+function openPanel(id){document.querySelectorAll(".app-panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));const names={overview:"Overview",addPanel:"Add Exam",progressPanel:"Progress",profilePanel:"Settings",subjectsPanel:"Portfolio",assistantPanel:"AI Coach",statsPanel:"Percentages",plannerPanel:"Plans",groupsPanel:"Group",notifPanel:"Notifications",goalsPanel:"Goals",historyPanel:"History",unisPanel:"Universities"};$("pageTitle").textContent=names[id]||"Overview";document.body.dataset.panel=id;window.scrollTo({top:0,behavior:"smooth"});if(id==="progressPanel")chart();if(id==="overview")freq();if(id==="addPanel")setTodayLabel();if(id==="groupsPanel"&&window.renderGroups)window.renderGroups();if(id==="unisPanel")renderUnis()}window.openPanel=openPanel;
 function updateShare(){const sl=$("pslug").value.trim().toLowerCase();if(sl)$("plink").value=location.origin+location.pathname+"?u="+sl}
 async function loadProfile(){
   const {data:p}=await sb.from("profiles").select("*").eq("user_id",uid).maybeSingle();
@@ -2663,18 +2754,39 @@ function mdRender(text){
   flush();
   return frag;
 }
-let chatLogEl=null,chatQrEl=null;
+let chatLogEl=null,chatQrEl=null,chatReply=null,chatRpBar=null,chatTa=null;
+const snip=t=>String(t||"").replace(/[*_#`>|]/g,"").replace(/\s+/g," ").trim().slice(0,160);
+const newMid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// choose a message to answer: it is shown above the input until you send or press ×
+function setReply(m){
+  chatReply=m?{id:m.id||null,role:m.role,text:snip(m.text)}:null;
+  const bar=chatRpBar;if(!bar||!bar.isConnected)return;bar.replaceChildren();bar.hidden=!chatReply;
+  if(!chatReply)return;
+  const ic=el("span",null,"rp-ic");ic.innerHTML=IC("reply");
+  const tx=el("div",null,"rp-tx");tx.append(el("b",chatReply.role==="ai"?"Replying to AI Coach":"Replying to your message"),el("span",chatReply.text));
+  const x=el("button",null,"rp-x");x.type="button";x.title="Cancel";x.setAttribute("aria-label","Cancel");x.innerHTML=IC("x");x.onclick=()=>setReply(null);
+  bar.append(ic,tx,x);if(chatTa)chatTa.focus();
+}
+function jumpTo(id){const r=chatLogEl&&id&&chatLogEl.querySelector('.msg[data-mid="'+id+'"]');if(!r)return;
+  r.scrollIntoView({block:"center",behavior:"smooth"});r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash")}
 const CHAT_HINT="\n\n[Reply fast: max 4 short sentences or 5 bullets, no intro. Use 2-3 fitting emojis. Reply in the language of my message above.]";
 const SUGS=[["bulb","How do I fix my weakest part?"],["target","Why is my chance so low?"],["cal","Make me a plan for this week"],["bolt","What should I study today?"],["cap","What universities fit my portfolio?"],["chart","Explain my chance in simple words"]];
 function copyBtn(text){const c=el("button",null,"bub-copy");c.type="button";c.title="Copy";c.innerHTML=IC("copy");
   c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.classList.add("ok");setTimeout(()=>c.classList.remove("ok"),1200)}catch(e){}};return c}
 function chatRow(m,empty){
-  const r=el("div",null,"msg "+(m.role==="ai"?"ai":"me"));
+  if(!m.id)m.id=newMid();
+  const r=el("div",null,"msg "+(m.role==="ai"?"ai":"me"));r.dataset.mid=m.id;
   if(m.role==="ai"){const av=el("div",null,"msg-av");av.innerHTML=IC("spark");r.appendChild(av)}
   const bub=el("div",null,"bub");
   if(m.role==="ai"){if(!empty){bub.appendChild(mdRender(m.text));bub.appendChild(copyBtn(m.text))}}
-  else bub.textContent=m.text;
-  r.appendChild(bub);
+  else{
+    if(m.reply){const q=el("button",null,"bub-quote "+(m.reply.role==="ai"?"q-ai":"q-me"));q.type="button";
+      q.append(el("b",m.reply.role==="ai"?"AI Coach":"You"),el("span",m.reply.text));q.onclick=()=>jumpTo(m.reply.id);bub.appendChild(q)}
+    bub.appendChild(el("div",m.text,"bub-tx"));
+  }
+  const rp=el("button",null,"msg-rp");rp.type="button";rp.title="Reply";rp.setAttribute("aria-label","Reply");rp.innerHTML=IC("reply");rp.append(el("span","Reply"));
+  rp.onclick=()=>setReply(m);
+  const col=el("div",null,"msg-col");col.append(bub,rp);r.appendChild(col);
   return r;
 }
 function typingRow(){const r=el("div",null,"msg ai typ"),av=el("div",null,"msg-av");av.innerHTML=IC("spark");
@@ -2727,8 +2839,7 @@ function chatBlock(k){
   bk.onclick=()=>{asstTab=asstPrev||"chance";renderAssistant();scrollTo(0,0)};
   const acts=el("div",null,"aichat-acts");
   const cl=el("button",null,"aichat-hb aichat-del");cl.type="button";cl.innerHTML=IC("trash");cl.append(el("span","Clear chat"));
-  cl.onclick=()=>{if(chatBusy||!chatLog.length)return;chatLog=[];chatErr="";chatSave();renderAssistant()};
-  cl.disabled=!chatLog.length;
+  cl.onclick=()=>{chatLog=[];chatErr="";chatReply=null;chatSave();renderAssistant()};
   acts.append(cl);head.append(bk,av,ti,acts);inn.appendChild(head);
   inn.appendChild(chatCtxStrip(k));
   const log=el("div",null,"chat-log");chatLogEl=log;
@@ -2741,7 +2852,8 @@ function chatBlock(k){
   QR.forEach(([icn,t])=>{const c=el("button",null,"hbtn qrb");c.type="button";c.innerHTML=IC(icn);c.append(el("span",t));
     c.onclick=()=>chatSend(k,(siteLang!=="en"&&tr1(t))||t);qr.appendChild(c)});
   inn.appendChild(qr);
-  const row=el("div",null,"chat-row"),ta=document.createElement("textarea");
+  const rpb=el("div",null,"rp-bar");chatRpBar=rpb;rpb.hidden=true;inn.appendChild(rpb);
+  const row=el("div",null,"chat-row"),ta=document.createElement("textarea");chatTa=ta;
   ta.rows=1;ta.placeholder="Write your question\u2026";ta.className="chat-in";
   const send=el("button",null,"chat-send");send.type="button";send.innerHTML=IC("send");send.title="Send";
   const fire=()=>{const t=ta.value.trim();if(t&&!chatBusy)chatSend(k,t)};
@@ -2750,6 +2862,7 @@ function chatBlock(k){
   ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};
   row.append(ta,send);inn.appendChild(row);
   b.appendChild(wrap);
+  if(chatReply)setReply(chatReply);
   setTimeout(()=>{fitChat();log.scrollTop=log.scrollHeight;ta.focus()},30);
   return b;
 }
@@ -2785,23 +2898,26 @@ addEventListener("resize",fitChat);
 async function chatSend(k,text){
   if(chatBusy)return;
   chatLoad();
-  chatLog.push({role:"me",text});chatSave();
+  const me={id:newMid(),role:"me",text};if(chatReply)me.reply=chatReply;
+  chatLog.push(me);chatSave();setReply(null);
   chatBusy=true;chatErr="";
   const live=chatLogEl&&chatLogEl.isConnected&&asstTab==="chat";let tp=null;
   if(live){
     const blk=chatLogEl.closest(".aichat-in"),e=chatLogEl.querySelector(".chat-empty"),er=blk&&blk.querySelector(".ai-err"),ta=blk&&blk.querySelector(".chat-in");
     if(e)e.remove();if(er)er.remove();if(ta){ta.value="";ta.style.height="auto"}
     if(chatQrEl)chatQrEl.hidden=true;
-    chatLogEl.appendChild(chatRow({role:"me",text}));tp=typingRow();chatLogEl.appendChild(tp);
+    chatLogEl.appendChild(chatRow(me));tp=typingRow();chatLogEl.appendChild(tp);
     chatLogEl.scrollTop=chatLogEl.scrollHeight;
   }else renderAssistant();
-  const hist=chatLog.slice(-6).map((m,i,a)=>({role:m.role,text:String(m.text).slice(0,i===a.length-1&&m.role==="me"?600:500)+(i===a.length-1&&m.role==="me"?CHAT_HINT:"")}));
+  const hist=chatLog.slice(-6).map((m,i,a)=>{const last=i===a.length-1&&m.role==="me";
+    const pre=m.reply?'(Replying to '+(m.reply.role==="ai"?"your earlier answer":"my earlier message")+': "'+m.reply.text+'")\n':"";
+    return{role:m.role,text:pre+String(m.text).slice(0,last?600:500)+(last?CHAT_HINT:"")}});
   const body={chat:true,fast:true,max_words:120,language:{en:"English",ru:"Russian",kk:"Kazakh"}[asstLang]||"English",
     context:chatContext(k),messages:hist};
   let data,error;try{({data,error}=await sb.functions.invoke("smart-assistant",{body}))}catch(e){error=e}
   chatBusy=false;
   if(error||!data||data.error||!data.reply){chatErr=await errDetail(error,data);renderAssistant();return}
-  const m={role:"ai",text:data.reply};chatLog.push(m);chatSave();
+  const m={id:newMid(),role:"ai",text:data.reply};chatLog.push(m);chatSave();
   if(tp&&tp.isConnected&&chatLogEl&&chatLogEl.isConnected){const row=chatRow(m,true);tp.replaceWith(row);typeIn(row,m.text,chatLogEl,()=>{if(chatQrEl)chatQrEl.hidden=false})}
   else renderAssistant();
 }
@@ -3139,6 +3255,133 @@ function styleBtns(){
   });
 }
 
+/* ===================== UNIVERSITIES ===================== */
+// Requirements collected from the universities' own pages and official news (checked December 2026).
+// lab: min = minimum score, mid = middle 50% of admitted students, opt = optional, req = required (no minimum), none = not needed
+const UNI_CHECKED="Dec 2026";
+const UNIS=[
+ {id:"nu",name:"Nazarbayev University",city:"Astana",cc:"KZ",url:"https://nu.edu.kz/?p=14609",
+  req:[{ex:"SAT",lab:"min",min:1240,alt:1},{ex:"NUET",lab:"min",min:120,sub:{en:"at least 50 in each part",ru:"не меньше 50 за каждую часть",kk:"әр бөлімнен кемінде 50"},alt:1},{ex:"ACT",lab:"min",min:26,alt:1},
+       {ex:"IELTS",lab:"min",min:6,sub:{en:"Writing 6.0, other parts 5.5",ru:"Writing 6.0, остальные части 5.5",kk:"Writing 6.0, қалғандары 5.5"}}],
+  note:{en:"One of SAT, NUET or ACT plus IELTS. Foundation year: IELTS 5.5; SAT 1140 for international applicants.",
+        ru:"Нужен один из SAT, NUET или ACT и IELTS. Foundation: IELTS 5.5; SAT 1140 для иностранных абитуриентов.",
+        kk:"SAT, NUET немесе ACT-тың біреуі және IELTS керек. Foundation: IELTS 5.5; шетелдік үміткерлерге SAT 1140."}},
+ {id:"kaznu",name:"Al-Farabi Kazakh National University",city:"Almaty",cc:"KZ",url:"https://www.kaznu.kz",
+  req:[{ex:"UNT",lab:"min",min:65,sub:{en:"medicine 70 · pedagogy and law 75",ru:"медицина 70 · педагогика и право 75",kk:"медицина 70 · педагогика мен құқық 75"}}],
+  note:{en:"National university: the national UNT threshold is 65.",ru:"Национальный вуз: порог ЕНТ для национальных вузов — 65.",kk:"Ұлттық университет: ұлттық ЖОО-ға ҰБТ шегі — 65."}},
+ {id:"enu",name:"L.N. Gumilyov Eurasian National University",city:"Astana",cc:"KZ",url:"https://enu.kz",
+  req:[{ex:"UNT",lab:"min",min:65,sub:{en:"medicine 70 · pedagogy and law 75",ru:"медицина 70 · педагогика и право 75",kk:"медицина 70 · педагогика мен құқық 75"}}],
+  note:{en:"National university: the national UNT threshold is 65.",ru:"Национальный вуз: порог ЕНТ для национальных вузов — 65.",kk:"Ұлттық университет: ұлттық ЖОО-ға ҰБТ шегі — 65."}},
+ {id:"kbtu",name:"Kazakh-British Technical University (KBTU)",city:"Almaty",cc:"KZ",url:"https://kbtu.edu.kz",
+  req:[{ex:"UNT",lab:"min",min:50},{ex:"IELTS",lab:"min",min:5.5,sub:{en:"or TOEFL iBT 46",ru:"или TOEFL iBT 46",kk:"немесе TOEFL iBT 46"}}],
+  note:{en:"An English certificate is in the 2026 document list for admission.",ru:"Сертификат по английскому входит в список документов для поступления 2026.",kk:"Ағылшын тілі сертификаты 2026 жылғы құжаттар тізімінде бар."}},
+ {id:"aitu",name:"Astana IT University (AITU)",city:"Astana",cc:"KZ",url:"https://astanait.edu.kz/en/how-to-apply",
+  req:[{ex:"UNT",lab:"min",min:50},{ex:"IELTS",lab:"min",min:5,sub:{en:"indicative score on ielts.org",ru:"ориентировочно, по ielts.org",kk:"шамамен, ielts.org бойынша"}}],
+  note:{en:"Admission by the AITU Excellence Test (AET) and minimum UNT scores.",ru:"Поступление по AITU Excellence Test (AET) и минимальным баллам ЕНТ.",kk:"Қабылдау AITU Excellence Test (AET) және ҰБТ ең төменгі балы бойынша."}},
+ {id:"sdu",name:"SDU University",city:"Kaskelen",cc:"KZ",url:"https://sdu.edu.kz",
+  req:[{ex:"UNT",lab:"min",min:50},{ex:"IELTS",lab:"min",min:5.5}],
+  note:{en:"Most programmes are taught in English.",ru:"Большинство программ на английском языке.",kk:"Бағдарламалардың көбі ағылшын тілінде."}},
+ {id:"kimep",name:"KIMEP University",city:"Almaty",cc:"KZ",url:"https://www.kimep.kz",
+  req:[{ex:"UNT",lab:"min",min:50},{ex:"IELTS",lab:"min",min:6.5,sub:{en:"5.5–6.0 → interview",ru:"5.5–6.0 → собеседование",kk:"5.5–6.0 → сұхбат"}}],
+  note:{en:"IELTS 6.5+ goes straight to academic courses; 5.5 or 6.0 means a mandatory interview.",ru:"С IELTS 6.5+ сразу на основные курсы; с 5.5 или 6.0 — обязательное собеседование.",kk:"IELTS 6.5+ болса бірден негізгі курстарға; 5.5 не 6.0 болса міндетті сұхбат."}},
+ {id:"mit",name:"Massachusetts Institute of Technology (MIT)",city:"Cambridge",cc:"US",url:"https://mitadmissions.org/apply/process/stats/",
+  req:[{ex:"SAT",lab:"mid",min:1520,max:1570,sub:{en:"Math 780–800",ru:"Math 780–800",kk:"Math 780–800"}},{ex:"ACT",lab:"mid",min:34,max:36}],
+  note:{en:"SAT or ACT is required, there is no minimum. Class of 2029: 6,926 international applicants, 136 admitted.",ru:"SAT или ACT обязателен, минимума нет. Набор 2029: 6 926 иностранных заявок, принято 136.",kk:"SAT немесе ACT міндетті, ең төменгі балл жоқ. 2029 қабылдауы: 6 926 шетелдік өтінім, 136 қабылданды."}},
+ {id:"stanford",name:"Stanford University",city:"Stanford",cc:"US",url:"https://admission.stanford.edu/apply/international/",
+  req:[{ex:"SAT",lab:"mid",min:1520,max:1570},{ex:"ACT",lab:"mid",min:34,max:36},{ex:"IELTS",lab:"none"}],
+  note:{en:"SAT or ACT is required, with no minimum. An English test is not required.",ru:"SAT или ACT обязателен, минимума нет. Тест по английскому не нужен.",kk:"SAT немесе ACT міндетті, ең төменгі балл жоқ. Ағылшын тесті қажет емес."}},
+ {id:"imperial",name:"Imperial College London",city:"London",cc:"GB",url:"https://www.imperial.ac.uk/study/apply/undergraduate/process/entry-requirements/accepted-qualifications/",
+  req:[{ex:"A-level",lab:"txt",val:"AAA – A*A*A*"},{ex:"AP",lab:"txt",val:{en:"3–4 tests with grade 5",ru:"3–4 экзамена на 5",kk:"3–4 емтихан 5 баллға"}},
+       {ex:"IELTS",lab:"min",min:6.5,sub:{en:"6.0 in each part; higher level 7.0 / 6.5",ru:"6.0 в каждой части; высокий уровень 7.0 / 6.5",kk:"әр бөлімнен 6.0; жоғары деңгей 7.0 / 6.5"}}],
+  note:{en:"A school certificate alone is not enough: you need A-levels, IB or AP. Some courses ask for more.",ru:"Одного аттестата мало: нужны A-level, IB или AP. Некоторые программы требуют больше.",kk:"Аттестат жеткіліксіз: A-level, IB немесе AP керек. Кейбір бағдарламалар көбірек талап етеді."}},
+ {id:"uoft",name:"University of Toronto",city:"Toronto",cc:"CA",url:"https://future.utoronto.ca",
+  req:[{ex:"SAT",lab:"opt"},{ex:"IELTS",lab:"min",min:6.5,sub:{en:"no part below 6.0",ru:"ни одна часть не ниже 6.0",kk:"бірде-бір бөлім 6.0-ден төмен емес"}}],
+  note:{en:"SAT/ACT are not required, and applying without them is no disadvantage.",ru:"SAT/ACT не обязательны, без них шансы не хуже.",kk:"SAT/ACT міндетті емес, оларсыз да мүмкіндік бірдей."}},
+ {id:"nus",name:"National University of Singapore (NUS)",city:"Singapore",cc:"SG",url:"https://nus.edu.sg/oam/admissions/international-qualifications-for-foreigners/international-qualifications/other-high-school-qualifications",
+  req:[{ex:"SAT",lab:"txt",val:{en:"R&W 600+, Math 650+",ru:"R&W 600+, Math 650+",kk:"R&W 600+, Math 650+"}},{ex:"AP",lab:"txt",val:{en:"3+ courses with score 3+",ru:"от 3 курсов на 3+",kk:"3+ курс, 3+ балл"}},
+       {ex:"ACT",lab:"txt",val:{en:"29 + Writing 8",ru:"29 + Writing 8",kk:"29 + Writing 8"}},{ex:"IELTS",lab:"none"}],
+  note:{en:"With a Kazakh school certificate: SAT + 3 AP, or 5 AP, or ACT + 3 AP. AP Calculus BC is compulsory (except Law).",ru:"С казахстанским аттестатом: SAT + 3 AP, или 5 AP, или ACT + 3 AP. AP Calculus BC обязателен (кроме права).",kk:"Қазақстан аттестатымен: SAT + 3 AP, не 5 AP, не ACT + 3 AP. AP Calculus BC міндетті (құқықтан басқа)."}},
+ {id:"hku",name:"The University of Hong Kong (HKU)",city:"Hong Kong",cc:"HK",url:"https://admissions.hku.hk",
+  req:[{ex:"IELTS",lab:"min",min:6.5,sub:{en:"Writing and Speaking 6.0",ru:"Writing и Speaking 6.0",kk:"Writing пен Speaking 6.0"}}],
+  note:{en:"School qualification rules are on the admissions site.",ru:"Требования к школьному документу — на сайте приёмной комиссии.",kk:"Мектеп құжатына талаптар қабылдау сайтында."}},
+ {id:"metu",name:"Middle East Technical University (METU)",city:"Ankara",cc:"TR",url:"https://iso.metu.edu.tr/en/who-can-apply",
+  req:[{ex:"SAT",lab:"min",min:1200,sub:{en:"Math 600+ for engineering, economics, business",ru:"Math 600+ для инженерии, экономики, бизнеса",kk:"инженерия, экономика, бизнеске Math 600+"},alt:1},{ex:"ACT",lab:"min",min:27,alt:1},
+       {ex:"IELTS",lab:"min",min:6,sub:{en:"British Council listing",ru:"по данным British Council",kk:"British Council деректері"}}],
+  note:{en:"SAT or ACT is one of the accepted entry results for international students.",ru:"SAT или ACT — один из принятых результатов для иностранных студентов.",kk:"SAT немесе ACT — шетелдік студенттер үшін қабылданатын нәтижелердің бірі."}}
+];
+const UNI_CC={KZ:"Kazakhstan",US:"USA",GB:"UK",CA:"Canada",SG:"Singapore",HK:"Hong Kong",TR:"Turkey"};
+const UNI_EXK={IELTS:"IELTS",SAT:"SAT",UNT:"ENT"};
+let uniCountry="all",uniExam="all";
+const L3=o=>o==null?"":typeof o==="string"?o:(o[siteLang]||o.en);
+function uniBest(ex){const k=UNI_EXK[ex];if(!k)return null;try{const a=attemptsOf(k);return a.length?Math.max(...a.map(x=>x.score)):null}catch(e){return null}}
+function uniFmt(ex,v){return ex==="IELTS"?(+v).toFixed(1):String(v)}
+function renderUnis(){
+  const box=$("uniBody");if(!box)return;box.replaceChildren();
+  const intro=el("div",null,"page-intro");intro.append(el("h2","Universities"),el("p","Which exams each university accepts and what score you need. Your best results are compared automatically.","mu"));box.appendChild(intro);
+  // UNT thresholds
+  const ub=el("div",null,"uni-unt"),ui=el("span",null,"uni-unt-ic");ui.innerHTML=IC("info");
+  const ut=el("div");ut.append(el("b","UNT thresholds 2026"));
+  const row=el("div",null,"uni-thr");[["50","Other universities"],["65","National universities"],["70","Medicine"],["75","Pedagogy and law"]].forEach(([n,t])=>{const c=el("span",null,"uni-thr-i");c.append(el("strong",n),el("span",t));row.appendChild(c)});
+  ut.append(row,el("p","From 1 September 2026 a university may also set its own passing score.","mu"));ub.append(ui,ut);box.appendChild(ub);
+  // my best scores
+  const me=el("div",null,"uni-me");me.append(el("span","Your best:","mu"));
+  ["IELTS","SAT","UNT"].forEach(ex=>{const v=uniBest(ex),p=el("span",null,"uni-me-p x-"+ex.toLowerCase());p.append(el("b",ex),el("span",v==null?"—":uniFmt(ex,v)));me.appendChild(p)});
+  box.appendChild(me);
+  // filters
+  const f=el("div",null,"uni-filters");
+  const mk=(label,opts,cur,set)=>{const g=el("div",null,"uni-fg");g.appendChild(el("span",label,"uni-fl"));const w=el("div",null,"uni-chips");
+    opts.forEach(([v,t])=>{const b=el("button",t,"uni-chip"+(v===cur?" on":""));b.type="button";b.onclick=()=>{set(v);renderUnis()};w.appendChild(b)});g.appendChild(w);return g};
+  f.append(mk("Country",[["all","All"],...Object.entries(UNI_CC)],uniCountry,v=>uniCountry=v),
+           mk("Exam",[["all","All"],["UNT","UNT"],["SAT","SAT"],["IELTS","IELTS"],["ACT","ACT"],["NUET","NUET"],["AP","AP"]],uniExam,v=>uniExam=v));
+  box.appendChild(f);
+  const list=UNIS.filter(u=>(uniCountry==="all"||u.cc===uniCountry)&&(uniExam==="all"||u.req.some(r=>r.ex===uniExam&&r.lab!=="none")));
+  const grid=el("div",null,"uni-grid");
+  if(!list.length)grid.appendChild(el("p","No universities match these filters.","mu"));
+  list.forEach(u=>{
+    const c=el("div",null,"uni-card");
+    const hd=el("div",null,"uni-hd"),cc=el("span",u.cc,"uni-cc cc-"+u.cc.toLowerCase());cc.setAttribute("translate","no");
+    const nm=el("div",null,"uni-nm"),t=el("b",u.name);t.setAttribute("translate","no");nm.append(t);
+    const loc=el("span",null,"uni-loc");const cy=el("span",u.city);cy.setAttribute("translate","no");loc.append(cy,document.createTextNode(" · "),el("span",UNI_CC[u.cc]));nm.append(loc);
+    hd.append(cc,nm);c.appendChild(hd);
+    const rq=el("div",null,"uni-req");
+    u.req.forEach(r=>{
+      const ln=el("div",null,"uni-r"+(r.lab==="none"?" muted":""));
+      const bx=el("span",r.ex==="UNT"?"UNT":r.ex,"uni-ex x-"+r.ex.toLowerCase().replace(/[^a-z]/g,""));bx.setAttribute("translate","no");
+      const mid=el("div",null,"uni-rv");
+      let main;
+      if(r.lab==="min"){main=el("div");main.append(el("span","Minimum","uni-lb"),el("strong",uniFmt(r.ex,r.min)))}
+      else if(r.lab==="mid"){main=el("div");main.append(el("span","Typical range","uni-lb"),el("strong",uniFmt(r.ex,r.min)+"–"+uniFmt(r.ex,r.max)))}
+      else if(r.lab==="opt")main=el("div","Optional","uni-st");
+      else if(r.lab==="none")main=el("div","Not required","uni-st");
+      else{main=el("div");const sv=el("strong",L3(r.val));main.append(sv)}
+      mid.appendChild(main);if(r.sub)mid.appendChild(el("div",L3(r.sub),"uni-sub"));
+      ln.append(bx,mid);
+      // compare with the student's best result
+      const best=uniBest(r.ex);
+      if(best!=null&&(r.lab==="min"||r.lab==="mid")){
+        const ok=best>=r.min,ch=el("span",null,"uni-ok "+(ok?"yes":"no"));ch.innerHTML=IC(ok?"check":"x");
+        ch.append(el("span",ok?(r.lab==="mid"?"in range":"enough"):("+"+uniFmt(r.ex,Math.round((r.min-best)*10)/10))));ch.title=uniFmt(r.ex,best);ln.appendChild(ch);
+      }
+      rq.appendChild(ln);
+    });
+    if(u.req.some(r=>r.alt))rq.appendChild(el("div","Any one of the marked exams is enough.","uni-alt"));
+    u.req.forEach((r,i)=>{if(r.alt)rq.children[i].classList.add("alt")});
+    c.appendChild(rq);
+    c.appendChild(el("p",L3(u.note),"uni-note"));
+    const ft=el("div",null,"uni-ft");
+    const a=document.createElement("a");a.className="uni-btn pri";a.href=u.url;a.target="_blank";a.rel="noopener";a.innerHTML=IC("link");a.append(el("span","Official site"));
+    const ask=el("button",null,"uni-btn");ask.type="button";ask.innerHTML=IC("spark");ask.append(el("span","Ask AI Coach"));
+    ask.onclick=()=>{openPanel("assistantPanel");asstTab="chat";renderAssistant();
+      const q={en:"What do I need to get into "+u.name+"? Compare with my results.",ru:"Что мне нужно для поступления в "+u.name+"? Сравни с моими результатами.",kk:u.name+" университетіне түсу үшін не керек? Менің нәтижелеріммен салыстыр."}[siteLang]||("What do I need to get into "+u.name+"?");
+      setTimeout(()=>chatSend(asstEx,q),80)};
+    ft.append(a,ask);c.appendChild(ft);
+    grid.appendChild(c);
+  });
+  box.appendChild(grid);
+  box.appendChild(el("p",L3({en:"Checked in December 2026. Requirements change every year — confirm on the official site before applying.",ru:"Проверено в декабре 2026. Требования меняются каждый год — перед подачей проверь на официальном сайте.",kk:"2026 жылғы желтоқсанда тексерілді. Талаптар жыл сайын өзгереді — өтінім берер алдында ресми сайттан тексер."}),"uni-foot mu"));
+  translateTree(box);
+}
+
 /* ===================== SITE LANGUAGE ===================== */
 let siteLang=lsGet("site_lang","en");
 const TRL=`UNT language:|Язык ЕНТ:|ҰБТ тілі:
@@ -3341,6 +3584,39 @@ Open the site on|Открывать сайт на|Сайтты ашқанда
 Share my profile|Поделиться профилем|Профильмен бөлісу
 Copy profile link|Скопировать ссылку|Сілтемені көшіру
 Back|Назад|Артқа
+Universities|Вузы|Университеттер
+Which exams each university accepts and what score you need. Your best results are compared automatically.|Какие экзамены принимает каждый вуз и сколько баллов нужно. Твои лучшие результаты сравниваются автоматически.|Әр университет қандай емтихан қабылдайды және қанша балл керек. Ең жақсы нәтижелерің автоматты түрде салыстырылады.
+UNT thresholds 2026|Пороговые баллы ЕНТ 2026|ҰБТ шекті балдары 2026
+Other universities|Остальные вузы|Басқа ЖОО
+National universities|Национальные вузы|Ұлттық ЖОО
+Medicine|Медицина|Медицина
+Pedagogy and law|Педагогика и право|Педагогика және құқық
+From 1 September 2026 a university may also set its own passing score.|С 1 сентября 2026 года вуз может установить и свой проходной балл.|2026 жылғы 1 қыркүйектен бастап ЖОО өз өту балын да белгілей алады.
+Your best:|Твои лучшие:|Ең жақсы нәтижең:
+Country|Страна|Ел
+Exam|Экзамен|Емтихан
+Kazakhstan|Казахстан|Қазақстан
+USA|США|АҚШ
+UK|Великобритания|Ұлыбритания
+Canada|Канада|Канада
+Singapore|Сингапур|Сингапур
+Hong Kong|Гонконг|Гонконг
+Turkey|Турция|Түркия
+Minimum|Минимум|Ең төмен
+Typical range|Обычный диапазон|Әдеттегі аралық
+Optional|Не обязательно|Міндетті емес
+Not required|Не нужен|Қажет емес
+in range|в диапазоне|аралықта
+enough|хватает|жетеді
+Any one of the marked exams is enough.|Достаточно одного из отмеченных экзаменов.|Белгіленген емтихандардың біреуі жеткілікті.
+Official site|Официальный сайт|Ресми сайт
+Ask AI Coach|Спросить AI Coach|AI Coach-тан сұрау
+No universities match these filters.|По этим фильтрам вузов нет.|Бұл сүзгілер бойынша университет жоқ.
+Reply|Ответить|Жауап беру
+Replying to AI Coach|Ответ на сообщение AI Coach|AI Coach хабарламасына жауап
+Replying to your message|Ответ на ваше сообщение|Өз хабарламаңызға жауап
+You|Вы|Сіз
+Cancel|Отмена|Болдырмау
 Newest messages|Новые сообщения|Жаңа хабарламалар
 Copied!|Скопировано!|Көшірілді!
 🎯 Chance|🎯 Шанс|🎯 Мүмкіндік
@@ -3638,7 +3914,7 @@ function translateTree(root){
   let n;while((n=w.nextNode())){if(n.__en===undefined||(n.nodeValue!==n.__tr&&n.nodeValue!==n.__en))n.__en=n.nodeValue;const v=tr(n.__en);if(n.nodeValue!==v)n.nodeValue=v;n.__tr=v}
   root.querySelectorAll("[placeholder]").forEach(e=>{if(e.dataset.enPh===undefined)e.dataset.enPh=e.placeholder;e.placeholder=tr(e.dataset.enPh)});
 }
-function setLang(v){siteLang=v;lsSet("site_lang",v);entLang=v;try{fillEntElectives();renderExamParts();render();renderEntSet()}catch(e){}document.documentElement.lang=v==="kk"?"kk":v;if(v!=="en"){asstLang=v;lsSet("asst_lang",v)}setQuote(quoteTxt);translateTree(document.body);}
+function setLang(v){siteLang=v;lsSet("site_lang",v);entLang=v;try{fillEntElectives();renderExamParts();render();renderEntSet()}catch(e){}try{if($("unisPanel").classList.contains("active"))renderUnis()}catch(e){}document.documentElement.lang=v==="kk"?"kk":v;if(v!=="en"){asstLang=v;lsSet("asst_lang",v)}setQuote(quoteTxt);translateTree(document.body);}
 document.documentElement.lang=siteLang;
 
 /* a draggable scroll handle next to the section buttons */
