@@ -365,11 +365,24 @@ h2.bad{color:var(--bad)}
 .am-photo{display:block;width:min(240px,64vw);aspect-ratio:1;margin:8px auto 18px;border-radius:50%;object-fit:cover}
 .am-letter{display:grid;place-items:center;background:var(--ink);color:#fff;font-size:96px;font-weight:700}
 .am-name{font-size:24px;font-weight:700;overflow-wrap:anywhere}
-.am-id{margin-top:6px;color:var(--mu);font-size:14px;font-weight:700;letter-spacing:.08em}
-.pid-row{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
-.pid-val{font-size:15px;letter-spacing:.1em;padding:3px 10px;border-radius:8px;background:rgba(37,99,235,.1);color:var(--ac)}
-.pid-copy{font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;border:1px solid var(--ln,#e2e8f0);background:var(--card,#fff);color:inherit;cursor:pointer}
-.pid-copy.done{color:#16a34a;border-color:#16a34a}
+.am-id{margin-top:10px;display:flex;justify-content:center}
+.pid-row{margin-top:8px}
+.pid-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 4px 4px 10px;border-radius:12px;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.2);color:var(--ac);line-height:1}
+.pid-ic{display:inline-grid;place-items:center;width:18px;height:18px;flex:none}.pid-ic .ico{width:18px;height:18px}
+.pid-lab{font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.75}
+.pid-val{font-size:16px;font-weight:800;letter-spacing:.14em;color:var(--ink,#0f172a);font-variant-numeric:tabular-nums}
+.pid-copy{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:9px;background:var(--card,#fff);color:var(--ac);cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:background .15s,color .15s}
+.pid-copy:hover{background:var(--ac);color:#fff}.pid-copy .ico{width:16px;height:16px}
+.pid-copy .pid-ok{display:none}.pid-copy.done{background:#16a34a;color:#fff}.pid-copy.done .pid-ok{display:inline-grid}.pid-copy.done .pid-cic{display:none}
+.pid-copy span{display:inline-grid;place-items:center}
+html[data-theme="dark"] .pid-chip{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.3)}
+html[data-theme="dark"] .pid-val{color:#f1f5f9}
+.pid-field{position:relative;display:flex;align-items:center;flex:1;min-width:0}
+.pid-field .pid-ic{position:absolute;left:12px;color:var(--mu);pointer-events:none}
+.pid-field input.pid-input{padding-left:40px;width:100%;letter-spacing:.12em;font-weight:700}
+.pid-field input.pid-input::placeholder{letter-spacing:normal;font-weight:400}
+.pid-add{display:inline-flex;align-items:center;gap:7px}.pid-add .ico{width:17px;height:17px}
+.pid-hint{margin:8px 0 0;font-size:13px}
 .am-quote{margin-top:10px;color:var(--mu);font-size:17px;font-style:italic;line-height:1.45;overflow-wrap:anywhere}
 .stp-b{width:28px}.stp-b svg{width:11px;height:11px}
 .stp[hidden]{display:none!important}
@@ -1721,7 +1734,7 @@ html body .aichat.fs .chat-hero{padding-top:14px!important}
 <section class="app-panel" id="statsPanel"><div id="statsBody"></div></section>
 
     <section class="app-panel" id="profilePanel"><div class="seg tabs" id="setTabs"></div>
-<div class="card own" data-tab="profile"><div class="prof-head"><div class="avatar" id="avatar"><img id="avatarImg" alt="" hidden><span id="avatarLetter">S</span></div><div><b id="acEmail"></b><div class="mu">Member since <span id="acJoined"></span></div><div class="pid-row" id="pidRow" hidden><span class="mu">Your ID</span><b class="pid-val" id="pidVal" translate="no"></b><button class="pid-copy" id="pidCopy" type="button" aria-label="Copy ID">Copy</button></div><button class="hbtn" id="avatarBtn" type="button" style="margin-top:8px">Change photo</button><input type="file" id="avatarFile" accept="image/*" class="vh"></div></div>
+<div class="card own" data-tab="profile"><div class="prof-head"><div class="avatar" id="avatar"><img id="avatarImg" alt="" hidden><span id="avatarLetter">S</span></div><div><b id="acEmail"></b><div class="mu">Member since <span id="acJoined"></span></div><div class="pid-row" id="pidRow" hidden></div><button class="hbtn" id="avatarBtn" type="button" style="margin-top:8px">Change photo</button><input type="file" id="avatarFile" accept="image/*" class="vh"></div></div>
 <div id="profForm"><div class="row"><div><label>Nickname</label><input id="pname" maxlength="20" placeholder="Unique nickname"></div><div><label>Status</label><select id="pgrade"></select></div></div>
 <div class="row"><div><label>Birthday</label><div id="pbirth"></div></div><div></div></div>
 <label class="switch"><input type="checkbox" id="ppub" checked> Public profile</label></div>
@@ -2161,12 +2174,12 @@ async function add(){
 }
 async function del(id){await sb.from("entries").delete().eq("id",id);load()}
 $("add").onclick=add;
-const ICP={copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',send:'<path d="M4.5 12 20 4.5 15.5 20 12 13z"/><path d="M12 13 4.5 12"/>',up:'<path d="M7 17 17 7M8 7h9v9"/>',down:'<path d="M7 7l10 10M17 8v9H8"/>',flat:'<path d="M5 12h14M15 8l4 4-4 4"/>',
+const ICP={copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/>',check:'<path d="M20 6 9 17l-5-5"/>',idcard:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.2c.6-1.4 1.7-2.1 3-2.1s2.4.7 3 2.1M14.5 10h4M14.5 13.5h3"/>',send:'<path d="M4.5 12 20 4.5 15.5 20 12 13z"/><path d="M12 13 4.5 12"/>',up:'<path d="M7 17 17 7M8 7h9v9"/>',down:'<path d="M7 7l10 10M17 8v9H8"/>',flat:'<path d="M5 12h14M15 8l4 4-4 4"/>',
 edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',save:'<path d="m5 12.5 4.5 4.5L19 7"/>',cancel:'<path d="M6 6l12 12M18 6 6 18"/>',
 details:'<path d="m6 9 6 6 6-6"/>',hide:'<path d="m6 15 6-6 6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
 share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
-login:'<path d="M15 4h4v16h-4"/><path d="m10 8 4 4-4 4M14 12H3"/>',userplus:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6M17 11v6M14 14h6"/>',
+login:'<path d="M15 4h4v16h-4"/><path d="m10 8 4 4-4 4M14 12H3"/>',userplus:'<path d="M15 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 2 19.5V21"/><circle cx="8.5" cy="7.5" r="3.8"/><path d="M19 8v6M22 11h-6"/>',
 week:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',month:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M14 14h2M8 17h2"/>',
 all:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
 clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
@@ -2548,10 +2561,16 @@ function saveNotifUI(){lsSet("notif",Object.assign(nSet(),{daily:$("nDaily").che
 function openPanel(id){document.querySelectorAll(".app-panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));const names={overview:"Overview",addPanel:"Add Exam",progressPanel:"Progress",profilePanel:"Settings",subjectsPanel:"Portfolio",assistantPanel:"Coach",statsPanel:"Percentages",plannerPanel:"Plans",groupsPanel:"Group",notifPanel:"Notifications",goalsPanel:"Goals",historyPanel:"History",chatPanel:"AI Chat"};$("pageTitle").textContent=names[id]||"Overview";document.body.dataset.panel=id;window.scrollTo({top:0,behavior:"smooth"});if(id==="progressPanel")chart();if(id==="overview")freq();if(id==="addPanel")setTodayLabel();if(id==="groupsPanel"&&window.renderGroups)window.renderGroups();if(id==="chatPanel"){scrollTo(0,0);renderChat()}}window.openPanel=openPanel;
 function updateShare(){const sl=$("pslug").value.trim().toLowerCase();if(sl)$("plink").value=location.origin+location.pathname+"?u="+sl}
 let myPid="";
-function drawPid(){const r=$("pidRow");if(!r)return;r.hidden=!myPid;$("pidVal").textContent=myPid}
-document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#pidCopy");if(!b||!myPid)return;
+// the ID chip: card icon, "ID", the code, and a copy button (used in the profile card and the photo window)
+function pidChip(){const w=el("span",null,"pid-chip");w.setAttribute("translate","no");
+  w.insertAdjacentHTML("beforeend",'<span class="pid-ic">'+IC("idcard")+'</span><span class="pid-lab">ID</span>');
+  w.append(el("b",myPid,"pid-val"));
+  const c=el("button",null,"pid-copy");c.type="button";c.setAttribute("aria-label",tr("Copy ID"));c.title=tr("Copy ID");
+  c.insertAdjacentHTML("beforeend",'<span class="pid-cic">'+IC("copy")+'</span><span class="pid-ok">'+IC("check")+'</span>');w.append(c);return w}
+function drawPid(){const r=$("pidRow");if(!r)return;r.hidden=!myPid;r.replaceChildren();if(myPid)r.append(pidChip())}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest(".pid-copy");if(!b||!myPid)return;e.stopPropagation();
   try{await navigator.clipboard.writeText(myPid)}catch(_){const t=document.createElement("textarea");t.value=myPid;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
-  const o=b.textContent;b.textContent=tr("Copied");b.classList.add("done");setTimeout(()=>{b.textContent=tr("Copy");b.classList.remove("done")},1500)});
+  b.classList.add("done");b.title=tr("Copied");setTimeout(()=>{b.classList.remove("done");b.title=tr("Copy ID")},1500)});
 async function loadProfile(){
   const {data:p}=await sb.from("profiles").select("*").eq("user_id",uid).maybeSingle();
   const {data:pi}=await sb.from("private_info").select("*").eq("user_id",uid).maybeSingle();
@@ -2672,7 +2691,8 @@ const aY=+today().slice(0,4),aDate=dateSel(today(),()=>{const g=aDate.get();if(g
   const img=$("topAv"),url=img&&!img.hidden&&img.getAttribute("src")?img.src:"",name=($("topName").textContent||"").trim()||"Student",letter=esc(name[0].toUpperCase());
   m.firstChild.innerHTML='<button class="am-x" type="button" aria-label="Close">\u00d7</button>'+
    (url?'<img class="am-photo" src="'+esc(url)+'" alt="">':'<div class="am-photo am-letter">'+letter+'</div>')+
-   '<div class="am-name">'+esc(name)+'</div>'+(myPid?'<div class="am-id" translate="no">ID · '+esc(myPid)+'</div>':"")+(quoteTxt?'<div class="am-quote">\u201c'+esc(quoteTxt)+'\u201d</div>':"");
+   '<div class="am-name">'+esc(name)+'</div>'+(myPid?'<div class="am-id"></div>':"")+(quoteTxt?'<div class="am-quote">\u201c'+esc(quoteTxt)+'\u201d</div>':"");
+  {const idb=m.firstChild.querySelector(".am-id");if(idb)idb.append(pidChip())}
   m.classList.add("show");document.body.style.overflow="hidden";
  }
  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#avOpen"))open()});
@@ -4233,6 +4253,8 @@ Practice your weakest section|Потренируй самую слабую се�
 Change photo|Сменить фото|Фотоны өзгерту
 Member since|С нами с|Бізбен бірге:
 Your ID|Ваш ID|Сіздің ID
+Copy ID|Скопировать ID|ID көшіру
+Your friend's ID is in Settings → Profile|ID друга — в Настройки → Профиль|Досыңыздың ID-і: Баптаулар → Профиль
 Copy|Копировать|Көшіру
 Copied|Скопировано|Көшірілді
 Profile ID, e.g. 123ABC|ID профиля, например 123ABC|Профиль ID, мысалы 123ABC
@@ -4851,7 +4873,11 @@ function drawSettings(){
         if(!f)throw new Error(tr("No user with this ID"));if(!f.display_name)throw new Error(tr("This user has no nickname yet"));who=f.display_name}
       else if(!v)throw new Error(tr("Enter a profile ID"));
       await rpc("group_add_member",{p_id:G.gid,p_nick:who});nick.value="";msg("");await loadGroup()}catch(e){msg(e.message)}};
-  nick.addEventListener("keydown",e=>{if(e.key==="Enter")go()});row.append(nick,btn("Add","pri ok",go));add.append(el("h3","Add member"),row);b.append(add);
+  nick.addEventListener("keydown",e=>{if(e.key==="Enter")go()});nick.classList.add("pid-input");nick.setAttribute("translate","no");
+  nick.addEventListener("input",()=>{const p=nick.selectionStart;nick.value=nick.value.toUpperCase();nick.setSelectionRange(p,p)});
+  const fw=el("label",null,"pid-field");fw.insertAdjacentHTML("afterbegin",'<span class="pid-ic">'+IC("idcard")+'</span>');fw.append(nick);
+  const ab=btn("Add","pri ok",go);ab.insertAdjacentHTML("afterbegin",IC("userplus"));ab.classList.add("pid-add");
+  row.append(fw,ab);add.append(el("h3","Add member"),row,el("p",tr("Your friend's ID is in Settings → Profile"),"mu pid-hint"));b.append(add);
   // members
   const mem=el("div",null,"card");mem.append(el("h3","Members"));
   G.rows.forEach(r=>{const it=el("div",null,"grp-item static"),l=el("div",null,"grp-who");l.append(av(r),el("b",r.display_name||"Student"));it.append(l);
