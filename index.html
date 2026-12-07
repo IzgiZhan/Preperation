@@ -1849,10 +1849,21 @@ function partDefs(k){
 }
 function examParts(){return partDefs(cur)}
 document.addEventListener("keydown",e=>{if(e.target.matches&&e.target.matches(".raw-c")&&["-","+","e","E",".",","].includes(e.key))e.preventDefault()});
+document.addEventListener("wheel",e=>{if(e.target.matches&&e.target.matches(".stp-in"))e.target.blur()},{passive:true});
 const IELTS_RAW={listening:{"9.0":[39,40],"8.5":[37,38],"8.0":[35,36],"7.5":[32,34],"7.0":[30,31],"6.5":[26,29],"6.0":[23,25],"5.5":[18,22],"5.0":[16,17],"4.5":[13,15],"4.0":[10,12],"3.5":[8,9],"3.0":[6,7],"2.5":[4,5]},reading:{"9.0":[39,40],"8.5":[37,38],"8.0":[35,36],"7.5":[33,34],"7.0":[30,32],"6.5":[27,29],"6.0":[23,26],"5.5":[19,22],"5.0":[15,18],"4.5":[13,14],"4.0":[10,12],"3.5":[8,9],"3.0":[6,7],"2.5":[4,5]}};
 const ieltsRaw=(part,band)=>cur==="IELTS"&&band!==""&&!isNaN(band)?(IELTS_RAW[part]||{})[Number(band).toFixed(1)]||null:null;
 const STP_UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>',STP_DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 const stepper=(cls,attrs,min,max,step,ph,extra)=>`<div class="stp${cls==="raw-c"?" stp-sm":""}"><button type="button" class="stp-b" data-dir="-1" aria-label="Decrease">${STP_DOWN}</button><input type="text" readonly inputmode="none" class="${cls} stp-in" ${attrs} data-min="${min}" data-max="${max}" data-step="${step}" placeholder="${ph}"><button type="button" class="stp-b" data-dir="1" aria-label="Increase">${STP_UP}</button>${extra||""}</div>`;
+function stepEl(cls,min,max,step,value,half,ph){
+ const w=document.createElement("div");w.innerHTML=stepper(cls,half?'data-fmt="1"':"",min,max,step,ph||(half?(+min).toFixed(1)+"\u2013"+(+max).toFixed(1):min+"\u2013"+max));
+ const box=w.firstChild,inp=box.querySelector(".stp-in");
+ if(value!==""&&value!=null&&!isNaN(value)){const v=Math.min(max,Math.max(min,+value));inp.value=half?v.toFixed(1):String(v)}
+ return {box,inp}}
+// keyboard on a score box: no key changes it (only Tab to move on); the score changes only with the ▲ ▼ buttons
+document.addEventListener("keydown",e=>{const t=e.target;if(!t.matches||!t.matches(".stp-in"))return;if(e.key==="Tab")return;e.preventDefault()},true);
+document.addEventListener("beforeinput",e=>{if(e.target.matches&&e.target.matches(".stp-in"))e.preventDefault()},true);
+document.addEventListener("drop",e=>{if(e.target.matches&&e.target.matches(".stp-in"))e.preventDefault()},true);
+document.addEventListener("paste",e=>{if(e.target.matches&&e.target.matches(".stp-in"))e.preventDefault()});
 function stepIt(inp,dir){
  const mn=+inp.dataset.min,mx=+inp.dataset.max,st=+inp.dataset.step||1;let v=inp.value===""?NaN:parseFloat(inp.value);
  v=isNaN(v)?(dir>0?mn:mx):Math.min(mx,Math.max(mn,+(v+dir*st).toFixed(2)));
@@ -2104,11 +2115,11 @@ function attemptCard(x){
   bE.onclick=()=>{
     det.hidden=false;det.replaceChildren();
     const dp=dateSel(x.date,null,Y0-3,Y0+1);det.appendChild(lab("Date",dp.el));
-    const ins=x.rows.map(r=>{const i=document.createElement("input");i.type="number";i.step=x.exam==="IELTS"?0.5:1;i.min=0;i.max=maxOf(x.exam,r.subject||null);i.value=fs(x.exam,r.score);det.appendChild(lab(partName(x.exam,r.subject)+" (max "+i.max+")",i));return i});
+    const ins=x.rows.map(r=>{const d0=examPartsFor(x.exam).find(p=>p.id===r.subject),mx0=maxOf(x.exam,r.subject||null),st0=stepEl("ed-val",x.exam==="IELTS"?2.5:(d0?.min??0),mx0,x.exam==="IELTS"?0.5:(d0?.step||1),r.score,x.exam==="IELTS"),i=st0.inp;i.max=mx0;det.appendChild(lab(partName(x.exam,r.subject)+" (max "+fs(x.exam,mx0)+")",st0.box));return i});
     const rg=k=>(IELTS_RAW[x.rows[k].subject]||{})[Number(ins[k].value).toFixed(1)]||null;
-    const raws=x.rows.map((r,k)=>{if(x.exam!=="IELTS"||!IELTS_RAW[r.subject])return null;const c=document.createElement("input");c.type="number";c.step=1;c.min=1;c.max=40;c.inputMode="numeric";c.value=r.rc??"";rawRangeUI(c,rg(k));
+    const raws=x.rows.map((r,k)=>{if(x.exam!=="IELTS"||!IELTS_RAW[r.subject])return null;const sc=stepEl("raw-c",1,40,1,r.rc??""),c=sc.inp;rawRangeUI(c,rg(k));
       ins[k].addEventListener("input",()=>{const q=rg(k);rawRangeUI(c,q);if(q&&c.value&&(+c.value<q[0]||+c.value>q[1]))c.value=""});
-      det.appendChild(lab(partName(x.exam,r.subject)+" answers",c));return c});
+      det.appendChild(lab(partName(x.exam,r.subject)+" answers",sc.box));return c});
     const ok=el("button","Save","main"),no=el("button","Cancel","hbtn gray"),bar=el("div",null,"chips");ok.style.minWidth="0";bar.append(ok,no);det.appendChild(bar);
     no.onclick=()=>list();
     ok.onclick=async()=>{
@@ -2159,10 +2170,10 @@ function renderSubjects(){
     h.append(nm,big,del);c.appendChild(h);
     if(rs.length)c.appendChild(el("p","Best "+Math.max(...rs.map(r=>r.score))+", average "+avg,"mu"));
     if(rs.length>1){const g=el("div");g.innerHTML=lineSvg(rs,"var(--ac)");c.appendChild(g)}
-    const f=el("div",null,"s-add"),di=document.createElement("input"),si=document.createElement("input"),ab=el("button","Add result","main");
-    si.type="number";si.min=0;si.max=max;si.step="any";si.placeholder="Max "+max;
+    const f=el("div",null,"s-add"),di=document.createElement("input");let si;const ab=el("button","Add result","main");
+    const sst=stepEl("sub-val",0,max,max<=10?0.5:1,"",false,"0\u2013"+max);si=sst.inp;
     ab.onclick=async()=>{const v=parseFloat(si.value);if(isNaN(v)||v<0||v>max){alert("Enter a score from 0 to "+max);return}await sb.from("subject_results").insert({subject_id:sb0.id,entry_date:today(),score:v});load()};
-    f.append(lab("Score",si),ab);c.appendChild(f);box.appendChild(c)});
+    f.append(lab("Score",sst.box),ab);c.appendChild(f);box.appendChild(c)});
 }
 function render(){
   chips($("exChips"),cur,setEx);chips($("chartChips"),chartEx,k=>{chartEx=k;chartSub="full";render()});
@@ -2440,16 +2451,15 @@ function editGoal(k,wrap){
     wrap.appendChild(el("div",k==="ENT"?"Goal for each subject":"Goal for each part","step"));
     const grid=el("div",null,"pg-grid");
     defs.forEach(p=>{
-      const i=document.createElement("input");i.type="number";i.step=p.step;i.min=p.min??0;i.max=p.max;
-      i.placeholder=(p.min?p.min+"\u2013":"Max ")+p.max;i.value=saved[p.id]>0?saved[p.id]:"";i.oninput=upd;
-      pin[p.id]=i;grid.appendChild(lab(p.name,i));
+      const gs=stepEl("goal-val",k==="IELTS"?4:(p.min??0),p.max,p.step||1,saved[p.id]>0?saved[p.id]:"",k==="IELTS"),i=gs.inp;i.oninput=upd;
+      pin[p.id]=i;grid.appendChild(lab(p.name,gs.box));
     });
     wrap.appendChild(grid);
     totBox=el("div",null,"info");wrap.appendChild(totBox);
     const row=el("div",null,"row");row.append(lab("Date to reach it",dp.el));wrap.appendChild(row);
   }else{
-    t=document.createElement("input");t.type="number";t.step=EX[k].step;t.min=EX[k].step;t.max=EX[k].max;t.placeholder="Max "+EX[k].max;t.value=targets[k]>0?targets[k]:"";
-    const row=el("div",null,"row");row.append(lab("Goal score",t),lab("Date to reach it",dp.el));wrap.appendChild(row);
+    const ts=stepEl("goal-val",EX[k].step,EX[k].max,EX[k].step,targets[k]>0?targets[k]:"",k==="IELTS");t=ts.inp;
+    const row=el("div",null,"row");row.append(lab("Goal score",ts.box),lab("Date to reach it",dp.el));wrap.appendChild(row);
   }
   function partVals(){const v={};defs.forEach(p=>{const x=parseFloat(pin[p.id].value);if(x>0)v[p.id]=x});return v}
   function upd(){
@@ -2906,8 +2916,8 @@ const FIELDS={
 const PCAT={academic:{n:"Olympiads",c:"#4f46e5"},science:{n:"Research",c:"#0891b2"},it:{n:"IT & robotics",c:"#0284c7"},lang:{n:"Languages",c:"#7c3aed"},social:{n:"Leadership & volunteering",c:"#16a34a"},arts:{n:"Arts",c:"#db2777"},sport:{n:"Sport",c:"#ea580c"},biz:{n:"Business",c:"#ca8a04"},extra:{n:"Courses & work",c:"#64748b"}};
 const CAT_ICON={academic:"🏆",science:"🔬",it:"🤖",lang:"🌍",social:"🤝",arts:"🎨",sport:"⚽",biz:"💼",extra:"📚"};
 /* stages: name, points 1-5 */
-const STG={school:["School",1],city:["City",2],region:["Region",3],national:["Republic",4],intl:["International",5],qual:["Qualifier",3],fnat:["National championship",4],open:["Open / Invitational",4],world:["World championship",5]};
-const S_ALL=["school","city","region","national","intl"],S_UP=["city","region","national","intl"],S_FIRST=["qual","fnat","open","world"],S_INT=["intl"];
+const STG={school:["School",1],city:["City",2],region:["Region",3],national:["Republic",4],intl:["International",5],qual:["Qualifier",3],fnat:["National championship",4],open:["Open / Invitational",4],world:["World championship",5],kbo_j:["KBO Junior",3],kbo_s:["KBO Senior",3.5]};
+const S_KBO=["kbo_j","kbo_s"],S_ALL=["region","national","intl"],S_UP=["region","national","intl"],S_FIRST=["qual","fnat","open","world"],S_INT=["intl"];
 /* results: id, name, multiplier 0-1 */
 const RES={
  oly:[["part","Participant",.3],["merit","📜 Certificate",.5],["3","🥉 3rd place",.7],["2","🥈 2nd place",.85],["1","🥇 1st place",1]],
@@ -2948,9 +2958,10 @@ const RES={
 const OLY_EV=[["resp","Subject olympiad",S_ALL,"oly"],["zhaut","Zhautykov Olympiad",S_INT,"medal"],["intl","International olympiad",S_INT,"medal"],["online","Online olympiad / Kangaroo",S_ALL,"oly"],["other","Other olympiad",S_ALL,"oly"]];
 const O_RESP=["resp","Subject olympiad",S_ALL,"oly"],O_ZH=["zhaut","Zhautykov Olympiad",S_INT,"medal"],O_INTL=["intl","Other international olympiad",S_INT,"medal"],
   O_ONLINE=["online","Online olympiad / Kangaroo",S_ALL,"oly"],O_OTHER=["other","Other olympiad",S_ALL,"oly"],
+  O_KBO=["kbo","KBO — Kazakhstan Education Olympiad",S_KBO,"medal"],O_JR=["junior","Junior olympiad (younger grades)",["region","national"],"oly"],
   O_TUY=["tuym","Tuymaada Olympiad",S_INT,"medal"],O_IJSO=["ijso","IJSO (junior science, up to 15)",S_INT,"medal"];
 const io=(id,n)=>[id,n,S_INT,"medal"];
-const olyList=(...mid)=>[O_RESP,...mid,O_INTL,O_ONLINE,O_OTHER];
+const olyList=(...mid)=>[O_RESP,O_JR,O_KBO,...mid,O_INTL,O_ONLINE,O_OTHER];
 /* topic: id, group, name, short text, events [id, name, stages|null, results], career fields */
 const TOPICS=[
  ["oly_math","academic","Mathematics","Math olympiads.",olyList(O_ZH,io("imo","IMO"),io("apmo","APMO (Asian Pacific)"),O_TUY,io("silk","Silk Road math competition")),["it","eng","econ","sci"]],
@@ -3000,10 +3011,17 @@ const LEVELS=[["Beginner","Just started"],["Basic","Club or course"],["Good","Ca
 const topicOf=id=>TOPICS.find(t=>t.id===id);
 const evOf=(t,id)=>(t.ev||[]).find(e=>e[0]===id)||(t.cat==="academic"?OLY_EV.find(e=>e[0]===id):null);
 const resOf=ev=>ev?RES[ev[3]]||[]:[];
+/* olympiad points by level and place: g = 1st / gold, s = 2nd / silver, b = 3rd / bronze, m = certificate / honorable mention, p = participant */
+const OLY_PTS={intl:{g:100,s:85,b:70,m:35,p:30},national:{g:70,s:55,b:40,m:24,p:20},kbo_s:{g:50,s:40,b:30,m:12,p:10},kbo_j:{g:40,s:30,b:20,m:6,p:5},
+  region:{g:30,s:20,b:10,m:6,p:5},city:{g:15,s:10,b:6,m:4,p:3},school:{g:8,s:5,b:3,m:2,p:1}};
+// junior olympiad (younger grades): a separate competition, counted lower than the main subject olympiad
+const OLY_PTS_JR={national:{g:30,s:25,b:20,m:12,p:10},region:{g:20,s:15,b:10,m:6,p:5}};
+const OLY_RANK={"1":"g",gold:"g","2":"s",silver:"s","3":"b",bronze:"b",merit:"m",hm:"m",part:"p"};
 function achInfo(t,a){const ev=evOf(t,a.ev);if(!ev)return null;const st=a.st&&STG[a.st]?STG[a.st]:null,r=resOf(ev).find(x=>x[0]===a.r);
+  const tb=(ev[3]==="oly"||ev[3]==="medal")&&a.st&&(ev[0]==="junior"?OLY_PTS_JR:OLY_PTS)[a.st],rk=r&&OLY_RANK[r[0]];
   // with only one possible stage the name already says it ("International olympiad"), so don't repeat it
   const showSt=st&&!(Array.isArray(ev[2])&&ev[2].length===1);
-  return {text:[ev[1],showSt?st[0]:null,r?r[1]:null,a.y].filter(Boolean).join(" · "),pts:Math.round((ev[2]?(st?st[1]:1)*20:80)*(r?r[2]:.3))}}
+  return {text:[ev[1],showSt?st[0]:null,r?r[1]:null,a.y].filter(Boolean).join(" · "),pts:tb&&rk?tb[rk]:Math.round((ev[2]?(st?st[1]:1)*20:80)*(r?r[2]:.3))}}
 // topic % = skill level (max 40) + best result (max 50) + number of results (max 10)
 function topicPct(it){const t=topicOf(it.topic);const pts=(Array.isArray(it.items)?it.items:[]).map(a=>t&&achInfo(t,a)).filter(Boolean).map(x=>x.pts);
   return Math.min(100,Math.round((+it.level||1)*8+(pts.length?Math.max(...pts)*.5:0)+Math.min(10,Math.max(0,pts.length-1)*3)))}
@@ -4605,6 +4623,10 @@ Linguistics|Лингвистика|Лингвистика
 Other international olympiad|Другая международная олимпиада|Басқа халықаралық олимпиада
 Tuymaada Olympiad|Олимпиада «Туймаада»|«Туймаада» олимпиадасы
 Silk Road math competition|Олимпиада «Шёлковый путь»|«Жібек жолы» олимпиадасы
+KBO — Kazakhstan Education Olympiad|КБО — Казахстанская образовательная олимпиада|ҚБО — Қазақстан білім олимпиадасы
+KBO Junior|КБО Junior|ҚБО Junior
+Junior olympiad (younger grades)|Юниорская олимпиада (младшие классы)|Юниорлар олимпиадасы (кіші сыныптар)
+KBO Senior|КБО Senior|ҚБО Senior
 IJSO (junior science, up to 15)|IJSO (естествознание, до 15 лет)|IJSO (жаратылыстану, 15 жасқа дейін)
 IYPT (young physicists' tournament)|IYPT (турнир юных физиков)|IYPT (жас физиктер турнирі)
 APMO (Asian Pacific)|APMO (Азиатско-Тихоокеанская)|APMO (Азия-Тынық мұхит)
