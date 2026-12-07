@@ -2280,7 +2280,7 @@ function xLast(k){
   const g=attGroups(k).pop();if(!g)return `<div class="xm-sum"><span>No results yet</span></div>`;
   const info=attInfo(k,g.rows),sum=g.rows.reduce((t,r)=>t+r.score,0),tot=k==="IELTS"?band(sum/g.rows.length):sum;
   const mx=k==="IELTS"?9:g.rows.reduce((t,r)=>t+maxOf(k,r.subject||null),0);
-  const rows=info.parts.map(p=>`<div class="xl-r"><b>${esc(p.n)}</b><span class="xl-bar"><i style="width:${Math.max(4,Math.min(100,p.v/p.mx*100))}%"></i></span><span class="xl-v">${fs(k,p.v)}<small> / ${fs(k,p.mx)}</small></span></div>`).join("");
+  const rows=info.parts.map(p=>`<div class="xl-r"><b>${escH(p.n)}</b><span class="xl-bar"><i style="width:${Math.max(4,Math.min(100,p.v/p.mx*100))}%"></i></span><span class="xl-v">${fs(k,p.v)}<small> / ${fs(k,p.mx)}</small></span></div>`).join("");
   return `<div class="xl-head"><span class="xl-date">${IC("cal")}${fmtD(g.date)}</span>${attTag(k,info)}</div>`+
     (info.full&&info.parts.length>1?`<div class="xl-total"><span>${tr(k==="IELTS"?"Overall band":"Total")}</span><strong>${fs(k,tot)}</strong><small>/ ${fs(k,mx)}</small></div>`:"")+
     (rows?`<div class="xl-list">${rows}</div>`:"");
@@ -3238,11 +3238,20 @@ function buildSchedule(k,pw){
 }
 const SUBF={math:["it","eng","econ","sci"],phys:["eng","it","sci"],chem:["med","sci"],bio:["med","sci"],geo:["sci","econ"],whist:["law","edu"],eng:["edu","econ","law"],inf:["it"],kzl:["edu","law"],kzlit:["edu","law"],rul:["edu","law"],rulit:["edu","law"],law:["law"]};
 // career match = portfolio topics (65%) + exam subjects (35%)
+// the top three careers; their percentages share 100% (largest remainder rounding, so they add up exactly)
+function careerTop3(all){
+  const cs=(all||careerScores()).slice(0,3).map(c=>({...c,raw:c.score}));
+  const tot=cs.reduce((t,c)=>t+c.raw,0);if(!tot)return cs.map(c=>({...c,score:0}));
+  const ex=cs.map(c=>c.raw/tot*100),fl=ex.map(Math.floor);let left=100-fl.reduce((t,x)=>t+x,0);
+  ex.map((x,i)=>[x-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left>0){fl[i]++;left--}});
+  return cs.map((c,i)=>({...c,score:fl[i]}))}
 function careerScores(){
   const F={};Object.keys(FIELDS).forEach(f=>F[f]={port:[],exam:[],why:[]});
   portfolio.forEach(p=>{const t=topicOf(p.topic);if(!t)return;const pc=topicPct(p);t.f.forEach((f,i)=>{F[f].port.push(pc*(i===0?1:.7));F[f].why.push(t.n)})});
   entSubs.filter(s=>SUBF[s]).forEach(s=>{const es=entries.filter(e=>e.exam==="ENT"&&e.subject===s);const pc=es.length?avgA(es.slice(-3).map(e=>e.score))/SUBJ[s].max*100:50;SUBF[s].forEach((f,i)=>{F[f].exam.push(pc*(i===0?1:.8));F[f].why.push("UNT "+subName(s))})});
   const sm=entries.filter(e=>e.exam==="SAT"&&e.subject==="sat_math");if(sm.length){const pc=avgA(sm.slice(-3).map(e=>e.score))/8;["it","eng","econ"].forEach(f=>{F[f].exam.push(pc*.9);F[f].why.push("SAT Math")})}
+  const sr=entries.filter(e=>e.exam==="SAT"&&e.subject==="sat_reading");if(sr.length){const pc=avgA(sr.slice(-3).map(e=>e.score))/8;[["edu",.9],["law",.9],["econ",.8]].forEach(([f,w])=>{F[f].exam.push(pc*w);F[f].why.push("SAT Reading & Writing")})}
+  const ia=attemptsOf("IELTS");if(ia.length){const pc=avgA(ia.slice(-3).map(a=>a.score))/9*100;[["edu",1],["law",.85],["econ",.8]].forEach(([f,w])=>{F[f].exam.push(pc*w);F[f].why.push("IELTS")})}
   return Object.entries(F).map(([f,v])=>{
     const ps=v.port.sort((a,b)=>b-a),port=ps.length?Math.min(100,ps[0]+.25*ps.slice(1).reduce((s,x)=>s+x,0)):null,ex=v.exam.length?Math.max(...v.exam):null;
     const score=port!=null&&ex!=null?.65*port+.35*ex:port!=null?port*.9:ex!=null?ex*.6:0;
@@ -3287,7 +3296,7 @@ function chatContext(k){
     o.parts=c?c.parts.map(p=>({part:p.name,goal:p.tg,chance_percent:p.p,last_score:p.now==null?null:p.now,results:p.n})):[];
     o.all_exams=Object.keys(EX).map(x=>{const g=goalOf(x),cc=g?chanceOf(x):null,ll=attemptsOf(x).slice(-1)[0];
       return {exam:EX[x].n,goal:g,last_score:ll?ll.score:null,chance_percent:cc?cc.p:null,days_left:deadlines[x]?daysTo(deadlines[x]):null}});
-    o.top_careers=careerScores().filter(x=>x.score>0).slice(0,3).map(x=>x.n+" "+x.score+"%");
+    o.top_careers=careerTop3().filter(x=>x.score>0).map(x=>x.n+" "+x.score+"%");
     o.portfolio_topics=portfolio.length;
     o.ent_subjects=entSubs.filter(s=>SUBJ[s]).map(s=>SUBJ[s].en);
   }catch(e){}
@@ -3699,7 +3708,7 @@ const ex=el("div",null,"why-box");
 }
 function careerBlock(){
   const b=el("div",null,"block");b.appendChild(el("h2","Careers that fit you"));
-  const all=careerScores(),cs=all.slice(0,3);
+  const all=careerScores(),cs=careerTop3(all);
   if(!all.some(c=>c.score>0)){emptyMsg(b,"Add topics to your Portfolio first.","Open Portfolio",()=>openPanel("subjectsPanel"));return b}
   cs.forEach((c,i)=>{const r=el("div",null,"career"),h=el("div",null,"career-h"),bar=el("div",null,"pbar");h.append(el("b",["🥇","🥈","🥉"][i]+" "+c.n),el("b",c.score+"%"));bar.innerHTML='<i style="width:'+c.score+'%"></i>';r.append(h,bar,el("small",c.m));b.appendChild(r)});
   return b;
@@ -3776,7 +3785,7 @@ async function runAI(k,force){
     last_practice:{date:a.date,total:a.tot,change:a.ch,sections:a.secs.map(s=>({name:s.name,score:s.score,max:s.mx,needed_for_goal:s.tg!=null?roundTo(k,s.tg):null,change:s.ch}))},
     not_practiced_recently:a.stale.map(s=>s.name),
     portfolio:portfolio.map(p=>{const t=topicOf(p.topic);return t?{topic:t.n,level:levName(p.level)}:null}).filter(Boolean).slice(0,8),
-    career_fields:careerScores().filter(x=>x.score>0).slice(0,3).map(x=>({field:x.n,match_percent:x.score})),
+    career_fields:careerTop3().filter(x=>x.score>0).map(x=>({field:x.n,share_percent:x.score})),
     style:"Use very simple words. Keep every item short (max 12 words). Answer quickly."};
   let data,error;try{({data,error}=await sb.functions.invoke("smart-assistant",{body}))}catch(e){error=e}
   aiBusy[k]=false;
