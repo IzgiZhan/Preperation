@@ -378,8 +378,8 @@ h2.bad{color:var(--bad)}
 html[data-theme="dark"] .pid-chip{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.3)}
 html[data-theme="dark"] .pid-val{color:#f1f5f9}
 .pid-field{position:relative;display:flex;align-items:center;flex:1;min-width:0}
-.pid-field .pid-ic{position:absolute;left:12px;color:var(--mu);pointer-events:none}
-.pid-field input.pid-input{padding-left:40px;width:100%;letter-spacing:.12em;font-weight:700}
+.pid-field .pid-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none;z-index:1}
+html body #grpBody .pid-field input.pid-input,html body .pid-field input.pid-input{padding-left:44px!important;padding-right:14px;width:100%;height:44px;letter-spacing:.12em;font-weight:700}
 .pid-field input.pid-input::placeholder{letter-spacing:normal;font-weight:400}
 .pid-add{display:inline-flex;align-items:center;gap:7px}.pid-add .ico{width:17px;height:17px}
 .pid-hint{margin:8px 0 0;font-size:13px}
@@ -4254,6 +4254,7 @@ Change photo|Сменить фото|Фотоны өзгерту
 Member since|С нами с|Бізбен бірге:
 Your ID|Ваш ID|Сіздің ID
 Copy ID|Скопировать ID|ID көшіру
+An ID is 3 digits and 3 letters, e.g. 123ABC|ID — 3 цифры и 3 буквы, например 123ABC|ID — 3 цифр және 3 әріп, мысалы 123ABC
 Your friend's ID is in Settings → Profile|ID друга — в Настройки → Профиль|Досыңыздың ID-і: Баптаулар → Профиль
 Copy|Копировать|Көшіру
 Copied|Скопировано|Көшірілді
@@ -4867,12 +4868,13 @@ function drawGroup(){
 function drawSettings(){
   const b=$("grpBody");if(!b)return;b.replaceChildren();b.append(topBar(),banner(),iconEditor());
   // add by nickname
-  const add=el("div",null,"card"),nick=field(tr("Profile ID, e.g. 123ABC"),"text",20),row=el("div",null,"grp-row");
-  const go=async()=>{try{const v=nick.value.trim();let who=v;
-      if(/^\d{3}[a-z]{3}$/i.test(v)){const r=await rpc("profile_by_code",{p_code:v.toUpperCase()}),f=Array.isArray(r)?r[0]:r;
-        if(!f)throw new Error(tr("No user with this ID"));if(!f.display_name)throw new Error(tr("This user has no nickname yet"));who=f.display_name}
-      else if(!v)throw new Error(tr("Enter a profile ID"));
-      await rpc("group_add_member",{p_id:G.gid,p_nick:who});nick.value="";msg("");await loadGroup()}catch(e){msg(e.message)}};
+  const add=el("div",null,"card"),nick=field(tr("Profile ID, e.g. 123ABC"),"text",6),row=el("div",null,"grp-row");
+  const go=async()=>{try{const v=nick.value.trim().toUpperCase();
+      if(!v)throw new Error(tr("Enter a profile ID"));
+      if(!/^\d{3}[A-Z]{3}$/.test(v))throw new Error(tr("An ID is 3 digits and 3 letters, e.g. 123ABC"));
+      const r=await rpc("profile_by_code",{p_code:v}),f=Array.isArray(r)?r[0]:r;
+      if(!f)throw new Error(tr("No user with this ID"));if(!f.display_name)throw new Error(tr("This user has no nickname yet"));
+      await rpc("group_add_member",{p_id:G.gid,p_nick:f.display_name});nick.value="";msg("");await loadGroup()}catch(e){msg(e.message)}};
   nick.addEventListener("keydown",e=>{if(e.key==="Enter")go()});nick.classList.add("pid-input");nick.setAttribute("translate","no");
   nick.addEventListener("input",()=>{const p=nick.selectionStart;nick.value=nick.value.toUpperCase();nick.setSelectionRange(p,p)});
   const fw=el("label",null,"pid-field");fw.insertAdjacentHTML("afterbegin",'<span class="pid-ic">'+IC("idcard")+'</span>');fw.append(nick);
