@@ -388,19 +388,21 @@ h2.bad{color:var(--bad)}
 .am-name{font-size:24px;font-weight:700;overflow-wrap:anywhere}
 .am-id{margin-top:10px;display:flex;justify-content:center}
 .pid-row{margin-top:8px}
-.pid-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 4px 4px 10px;border-radius:12px;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.2);color:var(--ac);line-height:1}
-.pid-ic{display:inline-grid;place-items:center;width:18px;height:18px;flex:none}.pid-ic .ico{width:18px;height:18px}
-.pid-lab{font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.75}
-.pid-val{font-size:16px;font-weight:800;letter-spacing:.14em;color:var(--ink,#0f172a);font-variant-numeric:tabular-nums}
-.pid-copy{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:9px;background:var(--card,#fff);color:var(--ac);cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:background .15s,color .15s}
-.pid-copy:hover{background:var(--ac);color:#fff}.pid-copy .ico{width:16px;height:16px}
-.pid-copy .pid-ok{display:none}.pid-copy.done{background:#16a34a;color:#fff}.pid-copy.done .pid-ok{display:inline-grid}.pid-copy.done .pid-cic{display:none}
-.pid-copy span{display:inline-grid;place-items:center}
-html[data-theme="dark"] .pid-chip{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.3)}
+.pid-chip{display:inline-flex;align-items:center;height:36px;box-sizing:border-box;padding:0 4px 0 10px;gap:8px;border-radius:10px;background:#f8fafc;border:1px solid #dbe3ef;color:var(--ac);line-height:1;vertical-align:middle}
+.pid-ic{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:none}.pid-ic .ico{width:16px;height:16px;display:block}
+.pid-lab{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ac);padding-right:8px;border-right:1px solid #dbe3ef;height:16px;display:inline-flex;align-items:center}
+.pid-val{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace;font-size:15px;font-weight:700;letter-spacing:.12em;color:#0f172a;line-height:1;display:inline-flex;align-items:center;height:16px}
+.pid-copy{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;padding:0;margin:0;border:1px solid #dbe3ef;border-radius:7px;background:#fff;color:#475569;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.pid-copy:hover{background:var(--ac);border-color:var(--ac);color:#fff}.pid-copy .ico{width:15px;height:15px;display:block}
+.pid-copy span{display:inline-flex}.pid-copy .pid-ok{display:none}
+.pid-copy.done{background:#16a34a;border-color:#16a34a;color:#fff}.pid-copy.done .pid-ok{display:inline-flex}.pid-copy.done .pid-cic{display:none}
+html[data-theme="dark"] .pid-chip{background:#0f172a;border-color:#334155;color:#93c5fd}
+html[data-theme="dark"] .pid-lab{color:#93c5fd;border-color:#334155}
 html[data-theme="dark"] .pid-val{color:#f1f5f9}
+html[data-theme="dark"] .pid-copy{background:#1e293b;border-color:#334155;color:#cbd5e1}
 .pid-field{position:relative;display:flex;align-items:center;flex:1;min-width:0}
 .pid-field .pid-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none;z-index:1}
-html body #grpBody .pid-field input.pid-input,html body .pid-field input.pid-input{padding-left:44px!important;padding-right:14px;width:100%;height:44px;letter-spacing:.12em;font-weight:700}
+html body #grpBody .pid-field input.pid-input,html body .pid-field input.pid-input{padding-left:44px!important;padding-right:14px;width:100%;height:44px;letter-spacing:.12em;font-weight:700;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace}
 .pid-field input.pid-input::placeholder{letter-spacing:normal;font-weight:400}
 .pid-add{display:inline-flex;align-items:center;gap:7px}.pid-add .ico{width:17px;height:17px}
 .pid-hint{margin:8px 0 0;font-size:13px}
@@ -1901,11 +1903,12 @@ function setElective(i,v){
 }
 async function saveEntElectives(){
  lsSet("ent_subjects",entSubs);
- const slug=$("pslug")?.value;
- if(uid&&slug){
-  const {error}=await sb.from("profiles").upsert({user_id:uid,slug,is_public:$("ppub").checked,ent_subjects:entSubs},{onConflict:"user_id"});
-  if(error)console.warn("Could not save elective subjects:",error.message);
- }
+ if(!uid||viewUid||!pairReady())return;            // only a complete pair is saved
+ // update only this column, so nothing else in the profile (public / private, nickname) can change by accident
+ const {data,error}=await sb.from("profiles").update({ent_subjects:entSubs}).eq("user_id",uid).select("user_id");
+ if(error){console.warn("Could not save elective subjects:",error.message);return}
+ if(!data||!data.length){const slug=($("pslug")?.value||"").trim()||("student-"+uid.replace(/-/g,"").slice(0,10)).toLowerCase();
+  const r=await sb.from("profiles").upsert({user_id:uid,slug,is_public:true,ent_subjects:entSubs},{onConflict:"user_id"});if(r.error)console.warn("Could not save elective subjects:",r.error.message)}
 }
 function renderExamParts(){
  fillEntElectives();
@@ -2629,7 +2632,10 @@ async function loadProfile(){
   const {data:p}=await sb.from("profiles").select("*").eq("user_id",uid).maybeSingle();
   const {data:pi}=await sb.from("private_info").select("*").eq("user_id",uid).maybeSingle();
   myPid=p&&p.public_id?String(p.public_id):"";drawPid();
-  entSubs=fixPair(p&&Array.isArray(p.ent_subjects)?p.ent_subjects:lsGet("ent_subjects",[]));
+  // UNT electives: the pair saved in the profile wins; an empty/broken one falls back to this browser's copy (and is written back)
+  {const okPair=x=>{const f=fixPair(Array.isArray(x)?x:[]);return f[0]&&f[1]&&partnersOf(f[0]).includes(f[1])?f:null};
+   const fromDb=okPair(p&&p.ent_subjects),fromLs=okPair(lsGet("ent_subjects",[]));
+   entSubs=fromDb||fromLs||fixPair([]);if(fromDb)lsSet("ent_subjects",fromDb);else if(fromLs&&p)saveEntElectives()}
   $("pname").value=p?.display_name||"";$("pslug").value=p?.slug||"";$("ppub").checked=p?!!p.is_public:true;
   $("pgrade").value=/^Grade/.test(pi?.grade||"")?"School student":/^(College|University)$/.test(pi?.grade||"")?"University student":(pi?.grade||"");birth.set(pi?.birthday||"");showAvatar(p?.avatar_url||"");setQuote(p&&p.quote!=null?p.quote:lsGet("quote",""));
   fillElect();renderExamParts();renderEntSet();fillAccount();setProfileEdit(!pi);
@@ -2648,7 +2654,7 @@ async function saveProfileSettings(auto){
   const slug=($("pslug").value.trim()||("student-"+uid.replace(/-/g,"").slice(0,10))).toLowerCase(),m=$("pmsg");
   const nick=$("pname").value.trim();
   if(nick&&!/^[\p{L}\p{N}_.]{3,20}$/u.test(nick)){m.textContent="Nickname: 3-20 letters, digits, _ or .";return}
-  const row={user_id:uid,display_name:nick||null,slug,is_public:$("ppub").checked,ent_subjects:entSubs||[]};
+  const row={user_id:uid,display_name:nick||null,slug,is_public:$("ppub").checked};if(pairReady())row.ent_subjects=entSubs;
   const {error}=await sb.from("profiles").upsert(row,{onConflict:"user_id"});
   if(error){m.textContent=error.code==="23505"?"This nickname is already taken":error.message;return}
   if(!myPid){const {data:q}=await sb.from("profiles").select("public_id").eq("user_id",uid).maybeSingle();if(q&&q.public_id){myPid=String(q.public_id);drawPid()}}
