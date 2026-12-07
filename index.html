@@ -86,6 +86,27 @@ button.danger{background:var(--bad)}
 .x-head{display:flex;justify-content:space-between;align-items:center;min-height:30px}.x-head b{color:var(--c);font-size:16px}
 .x-score{font-size:68px;line-height:1.05;font-weight:800;letter-spacing:-.05em;margin:6px 0 2px}
 .x-sub{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mu);font-size:14px;font-weight:600}
+.x-att{margin:2px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.att-tagrow{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.att-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap}
+.att-tag .ico{width:13px;height:13px}
+.att-tag.full{background:rgba(22,163,74,.12);color:#15803d}
+.att-tag.one{background:rgba(234,88,12,.12);color:#c2410c}
+.att-mini{display:inline-flex;flex-wrap:wrap;gap:2px 10px;font-size:11.5px;color:var(--mu);font-weight:600}
+.att-mini b{color:var(--ink,#0f172a);font-weight:800}
+html[data-theme="dark"] .att-tag.full{background:rgba(74,222,128,.15);color:#86efac}
+html[data-theme="dark"] .att-tag.one{background:rgba(251,146,60,.15);color:#fdba74}
+html[data-theme="dark"] .att-mini b{color:#f1f5f9}
+.xm-seg{display:grid!important;grid-template-columns:1fr 1fr;width:100%;margin:6px 0 14px}
+.xm-seg .seg-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.xm-seg .ico{width:16px;height:16px}
+.xl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xl-date{display:inline-flex;align-items:center;gap:6px;color:var(--mu);font-weight:600;font-size:14px}.xl-date .ico{width:15px;height:15px}
+.xl-total{display:flex;align-items:baseline;gap:6px;margin:10px 0 12px}.xl-total strong{font-size:40px;font-weight:800;line-height:1}.xl-total small{color:var(--mu);font-weight:600}
+.xl-list{display:grid;gap:10px}
+.xl-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:10px}
+.xl-r b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xl-bar{height:8px;border-radius:99px;background:var(--bd,#e5e7eb);overflow:hidden}.xl-bar i{display:block;height:100%;border-radius:inherit;background:var(--c,var(--ac))}
+.xl-v{font-weight:800;font-variant-numeric:tabular-nums}.xl-v small{color:var(--mu);font-weight:600}
 .delta{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:700}
 .delta .ico{width:19px;height:19px;stroke-width:2.3}.trend-card strong .ico{width:22px;height:22px;stroke-width:2.2;margin-left:4px;vertical-align:-4px}
 .delta.up{background:var(--okbg);color:var(--ok)}.delta.down{background:var(--badbg);color:var(--bad)}
@@ -2048,10 +2069,26 @@ function renderProgressExtra(){
 }
 function partName(ex,id){if(!id||id==="full")return "Total";if(ex==="ENT")return subName(id);const f=examPartsFor(ex).find(p=>p.id===id);return f?f.name:id[0].toUpperCase()+id.slice(1)}
 function hFilterUI(){const b=$("hFilter");b.innerHTML='<div class="rng-label">'+IC("clip")+"<span>Exam</span></div>";[["all","All"],...Object.keys(EX).map(k=>[k,EX[k].n])].forEach(([k,n])=>{const c=el("button",null,"chip"+(k===hFil?" on":""));if(k!=="all")c.dataset.ex=k;c.innerHTML="<span>"+n+"</span>";c.onclick=()=>{hFil=k;list()};b.appendChild(c)})}
+// which parts a test had: all of them, or only some (e.g. only Listening)
+const FULLN={IELTS:4,SAT:2,ENT:5};
+const SHORTP={listening:"L",reading:"R",writing:"W",speaking:"S",sat_reading:"R&W",sat_math:"Math",hist:"Hist",math_l:"Math lit",read_l:"Read lit"};
+function attInfo(k,rows){
+  const subs=[...new Set(rows.map(r=>r.subject).filter(Boolean))],order=examPartsFor(k).map(p=>p.id);
+  const full=!subs.length||subs.includes("full")||subs.length>=(FULLN[k]||99);
+  const parts=rows.filter(r=>r.subject&&r.subject!=="full").sort((a,b)=>order.indexOf(a.subject)-order.indexOf(b.subject))
+    .map(r=>({id:r.subject,n:partName(k,r.subject),sh:SHORTP[r.subject]||(k==="ENT"?subName(r.subject).split(/\s+/)[0]:partName(k,r.subject)),v:r.score,mx:maxOf(k,r.subject)}));
+  return {full,parts}}
+function attGroups(k){const g={};entries.filter(e=>e.exam===k).forEach(e=>{(g[e.date+"|"+(e.ts||0)]??={date:e.date,ts:e.ts||0,rows:[]}).rows.push(e)});
+  return Object.values(g).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.ts-y.ts)}
+// small label: "All parts" + each part's score in small letters, or the one part's name
+function attTag(k,info){
+  if(info.full)return `<span class="att-tag full">${IC("layers")}${tr("All parts")}</span>`+(info.parts.length>1?`<span class="att-mini">${info.parts.map(p=>`<span title="${esc(p.n)}">${esc(p.sh)} <b>${fs(k,p.v)}</b></span>`).join("")}</span>`:"");
+  return `<span class="att-tag one">${IC("target")}${info.parts.map(p=>esc(p.n)).join(" + ")} · ${tr("part only")}</span>`}
 function attemptCard(x){
   const w=el("div",null,"att"),head=el("div",null,"att-head"),dot=el("span",null,"dot"),m=el("div",null,"m"),sc=el("span",null,"sco");
   dot.style.background="var(--"+x.exam.toLowerCase()+")";
-  m.append(el("b",EX[x.exam].n),document.createElement("br"),el("small",fmtD(x.date)+(x.ts?" "+new Date(x.ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"")+", "+x.rows.length+(x.rows.length===1?" part":" parts")));
+  m.append(el("b",EX[x.exam].n),document.createElement("br"),el("small",fmtD(x.date)+(x.ts?" "+new Date(x.ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"")));
+  const tg=el("div",null,"att-tagrow");tg.innerHTML=attTag(x.exam,attInfo(x.exam,x.rows));m.appendChild(tg);
   sc.append(document.createTextNode(fs(x.exam,x.total)),el("small","/"+fs(x.exam,x.max),"mu"));
   const bD=el("button","Details","hbtn"),bE=el("button","Edit","hbtn amber"),bX=el("button",null,"x");bX.innerHTML=ICON_X;bX.title="Delete";
   head.append(dot,m,sc,bD,bE,bX);w.appendChild(head);
@@ -2174,7 +2211,7 @@ async function add(){
 }
 async function del(id){await sb.from("entries").delete().eq("id",id);load()}
 $("add").onclick=add;
-const ICP={copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/>',check:'<path d="M20 6 9 17l-5-5"/>',idcard:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.2c.6-1.4 1.7-2.1 3-2.1s2.4.7 3 2.1M14.5 10h4M14.5 13.5h3"/>',send:'<path d="M4.5 12 20 4.5 15.5 20 12 13z"/><path d="M12 13 4.5 12"/>',up:'<path d="M7 17 17 7M8 7h9v9"/>',down:'<path d="M7 7l10 10M17 8v9H8"/>',flat:'<path d="M5 12h14M15 8l4 4-4 4"/>',
+const ICP={copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/>',check:'<path d="M20 6 9 17l-5-5"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',idcard:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.2c.6-1.4 1.7-2.1 3-2.1s2.4.7 3 2.1M14.5 10h4M14.5 13.5h3"/>',send:'<path d="M4.5 12 20 4.5 15.5 20 12 13z"/><path d="M12 13 4.5 12"/>',up:'<path d="M7 17 17 7M8 7h9v9"/>',down:'<path d="M7 7l10 10M17 8v9H8"/>',flat:'<path d="M5 12h14M15 8l4 4-4 4"/>',
 edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',save:'<path d="m5 12.5 4.5 4.5L19 7"/>',cancel:'<path d="M6 6l12 12M18 6 6 18"/>',
 details:'<path d="m6 9 6 6 6-6"/>',hide:'<path d="m6 15 6-6 6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
@@ -2193,8 +2230,10 @@ Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
 Object.assign(ICP,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;stroke:none"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/>'});
 Object.assign(ICP,{back:'<path d="M15 18l-6-6 6-6"/>',chevd:'<path d="M6 9l6 6 6-6"/>',sidebar:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',clip:'<path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/>',file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',dots:'<circle cx="5" cy="12" r="1.6" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.6" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.6" style="fill:currentColor;stroke:none"/>',arrowup:'<path d="M12 19V5"/><path d="M5.5 11.5L12 5l6.5 6.5"/>',newchat:'<path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L13 14l-4 1 1-4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',link:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',reply:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>'});
-const fs=(ex,v)=>ex==="IELTS"&&v!=null&&v!==""&&!isNaN(v)?Number(v).toFixed(1):v;
-const fd=(ex,d)=>(d>0?"+":"")+(ex==="IELTS"?Number(d).toFixed(1):d);
+// IELTS bands are always whole or half: .25 goes up to .5 and .75 up to the next whole (6.25 → 6.5, 6.75 → 7.0)
+const band=v=>Math.round(Number(v)*2)/2;
+const fs=(ex,v)=>ex==="IELTS"&&v!=null&&v!==""&&!isNaN(v)?band(v).toFixed(1):v;
+const fd=(ex,d)=>(d>0?"+":"")+(ex==="IELTS"?band(d).toFixed(1):d);
 const BI=[[/^save/i,"save"],[/^edit/i,"edit"],[/^add/i,"plus"],[/^cancel/i,"cancel"],[/^details/i,"details"],[/^hide/i,"hide"],[/^change photo/i,"camera"],[/^change password/i,"key"],[/^share/i,"share"],[/^log in/i,"login"],[/^create account/i,"userplus"],[/^mark/i,"save"],[/^turn/i,"bell"],[/^(resend|connect telegram)/i,"send"],[/^disconnect/i,"cancel"],[/^(check|ask again|try again)/i,"refresh"],[/^copy/i,"copy"],[/^show (less|all)/i,"list"]];
 function iconize(){document.querySelectorAll("button:not(.auth-tab):not(.password-toggle):not(.nav-btn):not(.chip):not(.seg-btn):not(.icon-btn):not(.x):not(.quote-btn)").forEach(b=>{
   if(b.hidden||b.querySelector("svg"))return;const t=b.textContent.trim(),m=BI.find(r=>r[0].test(t));
@@ -2235,13 +2274,25 @@ function xModal(){
   return m;
 }
 function closeXModal(){const m=document.getElementById("xModal");if(m&&m.classList.contains("show")){m.classList.remove("show");document.body.style.overflow=""}}
+let xmView="last";
+function xLast(k){
+  const g=attGroups(k).pop();if(!g)return `<div class="xm-sum"><span>No results yet</span></div>`;
+  const info=attInfo(k,g.rows),sum=g.rows.reduce((t,r)=>t+r.score,0),tot=k==="IELTS"?band(sum/g.rows.length):sum;
+  const mx=k==="IELTS"?9:g.rows.reduce((t,r)=>t+maxOf(k,r.subject||null),0);
+  const rows=info.parts.map(p=>`<div class="xl-r"><b>${esc(p.n)}</b><span class="xl-bar"><i style="width:${Math.max(4,Math.min(100,p.v/p.mx*100))}%"></i></span><span class="xl-v">${fs(k,p.v)}<small> / ${fs(k,p.mx)}</small></span></div>`).join("");
+  return `<div class="xl-head"><span class="xl-date">${IC("cal")}${fmtD(g.date)}</span>${attTag(k,{full:info.full,parts:info.full?[]:info.parts})}</div>`+
+    `<div class="xl-total"><strong>${fs(k,tot)}</strong><small>/ ${fs(k,mx)}</small></div>`+(rows?`<div class="xl-list">${rows}</div>`:"");
+}
 function openXModal(k){
   const m=xModal(),box=m.firstChild,a=attemptsOf(k);
   const best=a.length?Math.max(...a.map(x=>x.score)):null,raw=a.length?a.reduce((t,x)=>t+x.score,0)/a.length:null;
   const av=raw==null?null:(k==="IELTS"?Math.round(raw*2)/2:+raw.toFixed(2));
   box.style.setProperty("--c","var(--"+k.toLowerCase()+")");
+  const allV=(a.length?`<div class="xm-sum"><span>Best ${fs(k,best)}</span><span>Average ${fs(k,av)}</span></div>`:`<div class="xm-sum"><span>No results yet</span></div>`)+xParts(k);
   box.innerHTML=`<div class="xm-top"><b>${EX[k].n}</b><button class="xm-x" type="button" aria-label="Close">\u00d7</button></div>`+
-    (a.length?`<div class="xm-sum"><span>Best ${fs(k,best)}</span><span>Average ${fs(k,av)}</span></div>`:`<div class="xm-sum"><span>No results yet</span></div>`)+xParts(k);
+    `<div class="seg xm-seg"><button type="button" class="seg-btn${xmView==="last"?" on":""}" data-v="last">${IC("target")}${tr("This test")}</button><button type="button" class="seg-btn${xmView==="all"?" on":""}" data-v="all">${IC("chart")}${tr("All time")}</button></div>`+
+    `<div class="xm-body">${xmView==="last"?xLast(k):allV}</div>`;
+  box.querySelectorAll(".xm-seg .seg-btn").forEach(b=>b.onclick=()=>{xmView=b.dataset.v;openXModal(k)});
   box.querySelector(".xm-x").onclick=closeXModal;
   m.classList.add("show");document.body.style.overflow="hidden";
 }
@@ -2253,7 +2304,8 @@ function countdown(){
     const avgRaw=a.length?a.reduce((t,x)=>t+x.score,0)/a.length:null,avg=avgRaw==null?null:(k==="IELTS"?Math.round(avgRaw*2)/2:+avgRaw.toFixed(2));
     const delta=d!==0?`<span class="delta ${d>0?"up":"down"}">${fd(k,d)}${arrow(d>0)}</span>`:"";
     const chev='<svg class="x-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-    return `<div class="xcard has-parts" data-k="${k}" role="button" tabindex="0" style="--c:var(--${k.toLowerCase()})"><div class="x-head"><b>${EX[k].n}</b>${delta}${chev}</div><div class="x-score">${l?fs(k,l.score):"\u2013"}</div><div class="x-sub">${l?`<span>Best ${fs(k,best)}</span><span>Average ${fs(k,avg)}</span>`:"<span>No results yet</span>"}${g?`<span>Goal ${fs(k,g)}</span>`:""}</div>${spark(a.slice(-8).map(x=>x.score),!p||l.score>=p.score)}</div>`}).join("");
+    const lg=attGroups(k).pop(),tag=lg?`<div class="x-att">${attTag(k,attInfo(k,lg.rows))}</div>`:"";
+    return `<div class="xcard has-parts" data-k="${k}" role="button" tabindex="0" style="--c:var(--${k.toLowerCase()})"><div class="x-head"><b>${EX[k].n}</b>${delta}${chev}</div><div class="x-score">${l?fs(k,l.score):"\u2013"}</div>${tag}<div class="x-sub">${l?`<span>Best ${fs(k,best)}</span><span>Average ${fs(k,avg)}</span>`:"<span>No results yet</span>"}${g?`<span>Goal ${fs(k,g)}</span>`:""}</div>${spark(a.slice(-8).map(x=>x.score),!p||l.score>=p.score)}</div>`}).join("");
   box.querySelectorAll(".xcard").forEach(c=>{
     c.onclick=()=>openXModal(c.dataset.k);
     c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openXModal(c.dataset.k)}};
@@ -3603,7 +3655,7 @@ function chanceBlock(k){
   if(c.parts.length){
     b.appendChild(el("div","Chance for each part","step"));
     const pb=el("div",null,"pcards"),PIC={listening:"headphones",reading:"book",writing:"pen",speaking:"mic",sat_reading:"book",sat_math:"calc"};
-    const fa=v=>k==="IELTS"?(Math.round(v*10)/10).toFixed(1):String(Math.round(v));
+    const fa=v=>k==="IELTS"?band(v).toFixed(1):String(Math.round(v));
     // bigger parts first (UNT: 50-point subjects before 20 and 10); equal parts: higher chance first
     c.parts.slice().sort((x,y)=>(maxOf(k,y.id)-maxOf(k,x.id))||(y.p-x.p)).forEach(x=>{
       const pc=x.n?(x.p>=70?"var(--ok)":x.p>=40?"#f59e0b":"var(--bad)"):"var(--mu)";
@@ -3645,8 +3697,8 @@ const ex=el("div",null,"why-box");
 }
 function careerBlock(){
   const b=el("div",null,"block");b.appendChild(el("h2","Careers that fit you"));
-  const cs=careerScores().filter(c=>c.score>0).slice(0,3);
-  if(!cs.length){emptyMsg(b,"Add topics to your Portfolio first.","Open Portfolio",()=>openPanel("subjectsPanel"));return b}
+  const all=careerScores(),cs=all.slice(0,3);
+  if(!all.some(c=>c.score>0)){emptyMsg(b,"Add topics to your Portfolio first.","Open Portfolio",()=>openPanel("subjectsPanel"));return b}
   cs.forEach((c,i)=>{const r=el("div",null,"career"),h=el("div",null,"career-h"),bar=el("div",null,"pbar");h.append(el("b",["🥇","🥈","🥉"][i]+" "+c.n),el("b",c.score+"%"));bar.innerHTML='<i style="width:'+c.score+'%"></i>';r.append(h,bar,el("small",c.m));b.appendChild(r)});
   return b;
 }
@@ -3963,7 +4015,7 @@ const UNIS=[
 ];
 const UNI_CC={KZ:"Kazakhstan",US:"USA",GB:"UK",CA:"Canada",SG:"Singapore",HK:"Hong Kong",TR:"Turkey"};
 const L3=o=>o==null?"":typeof o==="string"?o:(o[siteLang]||o.en);
-function uniFmt(ex,v){return ex==="IELTS"?(+v).toFixed(1):String(v)}
+function uniFmt(ex,v){return ex==="IELTS"?band(v).toFixed(1):String(v)}
 // which university a text talks about (names in English, Russian and Kazakh)
 const UNI_ALIAS={
  nu:/nazarbayev|назарбаев/i,
@@ -4253,6 +4305,9 @@ Practice your weakest section|Потренируй самую слабую се�
 Change photo|Сменить фото|Фотоны өзгерту
 Member since|С нами с|Бізбен бірге:
 Your ID|Ваш ID|Сіздің ID
+All parts|Все части|Барлық бөлім
+part only|только часть|тек бөлім
+This test|Этот тест|Осы тест
 Copy ID|Скопировать ID|ID көшіру
 An ID is 3 digits and 3 letters, e.g. 123ABC|ID — 3 цифры и 3 буквы, например 123ABC|ID — 3 цифр және 3 әріп, мысалы 123ABC
 Your friend's ID is in Settings → Profile|ID друга — в Настройки → Профиль|Досыңыздың ID-і: Баптаулар → Профиль
@@ -4724,7 +4779,7 @@ const num=v=>v==null?null:Number(v);
 const smax=r=>{const m=G.maxs&&G.maxs[r.user_id];return m!=null?Number(m):Number(r.streak||0)};
 function overall(r){const v=[];Object.keys(MAX).forEach(k=>{const x=num(r[KEY[k]]);if(x!=null)v.push(x/MAX[k]*100)});return v.length?v.reduce((a,c)=>a+c,0)/v.length:null}
 function metric(r,t){if(t==="overall")return overall(r);if(MAX[t])return num(r[KEY[t]]);return num(t==="streak"?smax(r):r.week_attempts)}
-function label(v,t){if(v==null)return "—";if(t==="overall")return Math.round(v)+"%";if(t==="IELTS")return v.toFixed(1);if(t==="streak")return v+(v===1?" day":" days");return String(v)}
+function label(v,t){if(v==null)return "—";if(t==="overall")return Math.round(v)+"%";if(t==="IELTS")return band(v).toFixed(1);if(t==="streak")return v+(v===1?" day":" days");return String(v)}
 function msg(t,ok){G.msg=t||"";G.ok=!!ok;const m=$("grpMsg");if(m){m.textContent=G.msg;m.className="grp-msg"+(ok?" ok":"")}}
 function av(r){const d=el("span",null,"grp-av");if(r.avatar_url){const i=document.createElement("img");i.src=r.avatar_url;i.alt="";d.append(i)}else d.textContent=(r.display_name||"S").trim().charAt(0).toUpperCase();return d}
 function field(ph,type,max){const i=document.createElement("input");i.type=type||"text";i.placeholder=ph;if(max)i.maxLength=max;i.autocomplete="off";return i}
@@ -4819,7 +4874,7 @@ function topBar(){
 
 const PN={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking",sat_reading:"Reading & Writing",sat_math:"Math",hist:"History of Kazakhstan",math_l:"Math literacy",read_l:"Reading literacy",math:"Mathematics",phys:"Physics",chem:"Chemistry",bio:"Biology",geo:"Geography",whist:"World history",eng:"English",inf:"Computer science",kzl:"Kazakh language",kzlit:"Kazakh literature",rul:"Russian language",rulit:"Russian literature",law:"Fundamentals of law"};
 const PMX={listening:9,reading:9,writing:9,speaking:9,sat_reading:800,sat_math:800,hist:20,math_l:10,read_l:10};
-const pmax=id=>PMX[id]||50,pfmt=(ex,v)=>ex==="IELTS"?Number(v).toFixed(1):String(Math.round(v));
+const pmax=id=>PMX[id]||50,pfmt=(ex,v)=>ex==="IELTS"?band(v).toFixed(1):String(Math.round(v));
 function drawGroup(){
   const b=$("grpBody");if(!b)return;b.replaceChildren();b.style.setProperty("--tc",TCOL[G.tab]||"var(--ac)");b.append(topBar(),banner());
   const seg=el("div",null,"seg");TABS.forEach(([id,n])=>{const s=el("button",n,"seg-btn"+(G.tab===id?" on":""));s.type="button";s.onclick=()=>{G.tab=id;G.ppart=null;drawGroup()};seg.append(s)});
@@ -4859,7 +4914,7 @@ function drawGroup(){
   tb.innerHTML="<thead><tr><th>Member</th><th>IELTS</th><th>SAT</th><th>UNT</th><th>Best streak</th><th>Week</th><th>Total</th></tr></thead>";
   const body=document.createElement("tbody");
   rows.forEach(r=>{const tr=document.createElement("tr");if(r.user_id===uid)tr.className="me";
-    const c=k=>{const l=num(r[KEY[k]]),bs=num(r[BEST[k]]);return l==null?"—":(k==="IELTS"?l.toFixed(1):l)+(bs!=null&&bs!==l?" / "+(k==="IELTS"?bs.toFixed(1):bs):"")};
+    const c=k=>{const l=num(r[KEY[k]]),bs=num(r[BEST[k]]);return l==null?"—":(k==="IELTS"?band(l).toFixed(1):l)+(bs!=null&&bs!==l?" / "+(k==="IELTS"?band(bs).toFixed(1):bs):"")};
     [r.display_name||"Student",c("IELTS"),c("SAT"),c("ENT"),smax(r)+(smax(r)===1?" day":" days"),r.week_attempts,r.total_attempts].forEach(x=>{const td=document.createElement("td");td.textContent=x;tr.append(td)});body.append(tr)});
   tb.append(body);w.append(tb);st.append(w);b.append(st);
   const m=el("p",G.msg,"grp-msg");m.id="grpMsg";b.append(m);
