@@ -101,8 +101,8 @@ html[data-theme="dark"] .att-mini b{color:#f1f5f9}
 .xm-seg .seg-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.xm-seg .ico{width:16px;height:16px}
 .xl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .xl-date{display:inline-flex;align-items:center;gap:6px;color:var(--mu);font-weight:600;font-size:14px}.xl-date .ico{width:15px;height:15px}
-.xl-total{display:flex;align-items:baseline;gap:6px;margin:10px 0 12px}.xl-total strong{font-size:40px;font-weight:800;line-height:1}.xl-total small{color:var(--mu);font-weight:600}
-.xl-list{display:grid;gap:10px}
+.xl-total{display:flex;align-items:baseline;gap:6px;margin:12px 0 4px}.xl-total span{color:var(--mu);font-weight:600;font-size:14px;margin-right:4px}.xl-total strong{font-size:30px;font-weight:800;line-height:1}.xl-total small{color:var(--mu);font-weight:600}
+.xl-list{display:grid;gap:10px;margin-top:14px}
 .xl-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:10px}
 .xl-r b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xl-bar{height:8px;border-radius:99px;background:var(--bd,#e5e7eb);overflow:hidden}.xl-bar i{display:block;height:100%;border-radius:inherit;background:var(--c,var(--ac))}
@@ -2081,9 +2081,10 @@ function attInfo(k,rows){
 function attGroups(k){const g={};entries.filter(e=>e.exam===k).forEach(e=>{(g[e.date+"|"+(e.ts||0)]??={date:e.date,ts:e.ts||0,rows:[]}).rows.push(e)});
   return Object.values(g).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.ts-y.ts)}
 // small label: "All parts" + each part's score in small letters, or the one part's name
+// just a label: green "All parts", or "Part" / "Parts" (more than one)
 function attTag(k,info){
-  if(info.full)return `<span class="att-tag full">${IC("layers")}${tr("All parts")}</span>`+(info.parts.length>1?`<span class="att-mini">${info.parts.map(p=>`<span title="${esc(p.n)}">${esc(p.sh)} <b>${fs(k,p.v)}</b></span>`).join("")}</span>`:"");
-  return `<span class="att-tag one">${IC("target")}${info.parts.map(p=>esc(p.n)).join(" + ")} · ${tr("part only")}</span>`}
+  if(info.full)return `<span class="att-tag full">${IC("layers")}${tr("All parts")}</span>`;
+  return `<span class="att-tag one">${IC("target")}${tr(info.parts.length>1?"Parts":"Part")}</span>`}
 function attemptCard(x){
   const w=el("div",null,"att"),head=el("div",null,"att-head"),dot=el("span",null,"dot"),m=el("div",null,"m"),sc=el("span",null,"sco");
   dot.style.background="var(--"+x.exam.toLowerCase()+")";
@@ -2280,8 +2281,9 @@ function xLast(k){
   const info=attInfo(k,g.rows),sum=g.rows.reduce((t,r)=>t+r.score,0),tot=k==="IELTS"?band(sum/g.rows.length):sum;
   const mx=k==="IELTS"?9:g.rows.reduce((t,r)=>t+maxOf(k,r.subject||null),0);
   const rows=info.parts.map(p=>`<div class="xl-r"><b>${esc(p.n)}</b><span class="xl-bar"><i style="width:${Math.max(4,Math.min(100,p.v/p.mx*100))}%"></i></span><span class="xl-v">${fs(k,p.v)}<small> / ${fs(k,p.mx)}</small></span></div>`).join("");
-  return `<div class="xl-head"><span class="xl-date">${IC("cal")}${fmtD(g.date)}</span>${attTag(k,{full:info.full,parts:info.full?[]:info.parts})}</div>`+
-    `<div class="xl-total"><strong>${fs(k,tot)}</strong><small>/ ${fs(k,mx)}</small></div>`+(rows?`<div class="xl-list">${rows}</div>`:"");
+  return `<div class="xl-head"><span class="xl-date">${IC("cal")}${fmtD(g.date)}</span>${attTag(k,info)}</div>`+
+    (info.full&&info.parts.length>1?`<div class="xl-total"><span>${tr(k==="IELTS"?"Overall band":"Total")}</span><strong>${fs(k,tot)}</strong><small>/ ${fs(k,mx)}</small></div>`:"")+
+    (rows?`<div class="xl-list">${rows}</div>`:"");
 }
 function openXModal(k){
   const m=xModal(),box=m.firstChild,a=attemptsOf(k);
@@ -4307,6 +4309,9 @@ Member since|С нами с|Бізбен бірге:
 Your ID|Ваш ID|Сіздің ID
 All parts|Все части|Барлық бөлім
 part only|только часть|тек бөлім
+Parts|Части|Бөліктер
+Overall band|Общий балл|Жалпы балл
+Total|Всего|Барлығы
 This test|Этот тест|Осы тест
 Copy ID|Скопировать ID|ID көшіру
 An ID is 3 digits and 3 letters, e.g. 123ABC|ID — 3 цифры и 3 буквы, например 123ABC|ID — 3 цифр және 3 әріп, мысалы 123ABC
