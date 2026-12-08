@@ -905,6 +905,14 @@ button.grp-item:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,
 html body .pc-few .ico{color:#b45309!important}
 .pc-few{color:#b45309;background:color-mix(in srgb,#f59e0b 14%,var(--card));border-radius:999px;padding:3px 9px;font-size:12px}.pc-few b{color:#b45309}
 .pd-legend .lg-i{display:inline-flex;align-items:center;gap:5px}.pd-legend .lg-i .ico{width:14px;height:14px}
+.sub-ic{display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;margin-right:6px;color:currentColor;flex:none}.sub-ic .ico{width:17px;height:17px;stroke-width:2.1}
+.pc-ic .sub-ic,.pc-ic .ico{margin:0}.pc-ic .ico{width:24px;height:24px}
+.sec-chip{display:inline-flex;align-items:center;gap:4px}.sec-chip .sub-ic{margin-right:2px}.sec-chip .ico{width:15px;height:15px}
+.tp-n{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-variant-numeric:tabular-nums}.tp-n .ico{width:15px;height:15px}.tp-n.down{color:var(--bad)}
+.trend-card>span .ico{width:20px;height:20px}.trend-card small .ico{width:13px;height:13px;vertical-align:-2px}
+.xp-h .ico{width:15px;height:15px}
+.xm-sum span{display:inline-flex;align-items:center;gap:6px}.xm-sum .ico{width:16px;height:16px}
+.trend-pill .ico{width:18px;height:18px}
 .pc-t .dl{font-size:11px;font-weight:800;margin-left:5px}.dl.up{color:var(--ok)}.dl.down{color:var(--bad)}
 .pc-t.t-last>.ico{color:var(--ac)}.pc-t.t-best>.ico{color:#f59e0b}.pc-t.t-avg>.ico{color:#8b5cf6}.pc-t.t-goal>.ico{color:var(--ok)}
 .pc-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mu)}
@@ -1937,7 +1945,7 @@ function renderExamParts(){
   const lo=cur==="IELTS"?2.5:(p.min??0),st=p.step||1;
   const scoreControl=stepper("part-value",`data-part="${p.id}" ${cur==="IELTS"?'data-fmt="1" ':""}aria-label="${p.name}"`,lo,p.max,st,cur==="IELTS"?lo.toFixed(1)+"\u20139.0":lo+"\u2013"+p.max);
   const rn=cur==="IELTS"&&(p.id==="listening"||p.id==="reading")?40:0;
-  return `<div class="part-row"><label class="part-check"><input type="checkbox" class="part-toggle" value="${p.id}"> ${p.name}</label><div class="part-score" hidden>${scoreControl}${rn?`${stepper("raw-c",`data-part="${p.id}" aria-label="Correct answers"`,1,40,1,"1\u201340")}<input type="hidden" class="raw-t" data-part="${p.id}" value="40">`:""}</div></div>`;
+  return `<div class="part-row"><label class="part-check"><input type="checkbox" class="part-toggle" value="${p.id}"> ${subIc(p.id)}${p.name}</label><div class="part-score" hidden>${scoreControl}${rn?`${stepper("raw-c",`data-part="${p.id}" aria-label="Correct answers"`,1,40,1,"1\u201340")}<input type="hidden" class="raw-t" data-part="${p.id}" value="40">`:""}</div></div>`;
  }).join("");
  $("partsList").querySelectorAll(".raw-c").forEach(r=>{const q=r.closest(".stp");if(q)q.hidden=true});
  $("partsList").querySelectorAll(".part-toggle").forEach(c=>c.addEventListener("change",()=>{c.closest(".part-row").querySelector(".part-score").hidden=!c.checked;updateCalculatedScore()}));
@@ -2021,7 +2029,7 @@ function chart(){
   $("csub").hidden=!hasParts;
   if(hasParts){$("csub").innerHTML='<option value="full">All '+EX[chartEx].n+' sections</option>'+examPartsFor(chartEx).map(k=>`<option value="${k.id}">${k.name}</option>`).join("");$("csub").value=chartSub||"full"}
   const {pts,ex,mx,goal}=chartPoints(),T0=trendOf(pts,mx),pill=$("trendPill"),X=chartEx;
-  pill.hidden=pts.length<2;pill.className="trend-pill "+T0.k;pill.innerHTML=pts.length>1?IC(T0.k)+"<span>"+T0.label+"</span>":"";
+  pill.hidden=pts.length<2;pill.className="trend-pill "+T0.k;pill.innerHTML=pts.length>1?IC(T0.k):"";pill.title=tr(T0.label);pill.setAttribute("aria-label",tr(T0.label));
   if(!pts.length){$("chart").innerHTML='<p class="mu">No records yet.</p>';return}
   const W=Math.max(480,$("chart").clientWidth||480),H=Math.round(Math.min(300,Math.max(210,W*.26))),L=44,R=60,T=24,B=28,iw=W-L-R,ih=H-T-B,slot=iw/pts.length,bw=Math.min(14,slot*.36),y=v=>T+(1-v/mx)*ih,gid="gr"+X;
   const step=mx<=10?1:mx<=20?5:mx<=60?10:mx<=150?20:mx<=1000?200:400,every=Math.ceil(pts.length/12);
@@ -2116,7 +2124,7 @@ function attemptCard(x){
   const bD=el("button","Details","hbtn"),bE=el("button","Edit","hbtn amber"),bX=el("button",null,"x");bX.innerHTML=ICON_X;bX.title="Delete";
   head.append(dot,m,sc,bD,bE,bX);w.appendChild(head);
   const det=el("div",null,"att-parts");det.hidden=true;
-  x.rows.forEach(r=>{const l=el("div",null,"part-line");l.append(el("span",partName(x.exam,r.subject)),el("b",fs(x.exam,r.score)+" / "+fs(x.exam,maxOf(x.exam,r.subject||null))));if(r.rc!=null)l.append(el("small","\u00b7 "+r.rc+"/"+r.rt+" correct","mu"));det.appendChild(l)});
+  x.rows.forEach(r=>{const l=el("div",null,"part-line"),pn=el("span");pn.innerHTML=subIc(r.subject)+escH(partName(x.exam,r.subject));l.append(pn,el("b",fs(x.exam,r.score)+" / "+fs(x.exam,maxOf(x.exam,r.subject||null))));if(r.rc!=null)l.append(el("small","\u00b7 "+r.rc+"/"+r.rt+" correct","mu"));det.appendChild(l)});
   w.appendChild(det);
   bD.onclick=()=>{det.hidden=!det.hidden;bD.textContent=det.hidden?"Details":"Hide"};
   bX.onclick=async()=>{if(confirm("Delete this attempt?")){await sb.from("entries").delete().in("id",x.rows.map(r=>r.id));load()}};
@@ -2234,7 +2242,7 @@ async function add(){
 }
 async function del(id){await sb.from("entries").delete().eq("id",id);load()}
 $("add").onclick=add;
-const ICP={copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/>',check:'<path d="M20 6 9 17l-5-5"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',idcard:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.2c.6-1.4 1.7-2.1 3-2.1s2.4.7 3 2.1M14.5 10h4M14.5 13.5h3"/>',send:'<path d="M4.5 12 20 4.5 15.5 20 12 13z"/><path d="M12 13 4.5 12"/>',up:'<path d="M7 17 17 7M8 7h9v9"/>',down:'<path d="M7 7l10 10M17 8v9H8"/>',flat:'<path d="M5 12h14M15 8l4 4-4 4"/>',
+const ICP={copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/>',check:'<path d="M20 6 9 17l-5-5"/>',arrowr:'<path d="M5 12h14M13 6l6 6-6 6"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',idcard:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.2c.6-1.4 1.7-2.1 3-2.1s2.4.7 3 2.1M14.5 10h4M14.5 13.5h3"/>',send:'<path d="M4.5 12 20 4.5 15.5 20 12 13z"/><path d="M12 13 4.5 12"/>',up:'<path d="M7 17 17 7M8 7h9v9"/>',down:'<path d="M7 7l10 10M17 8v9H8"/>',flat:'<path d="M5 12h14M15 8l4 4-4 4"/>',
 edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',save:'<path d="m5 12.5 4.5 4.5L19 7"/>',cancel:'<path d="M6 6l12 12M18 6 6 18"/>',
 details:'<path d="m6 9 6 6 6-6"/>',hide:'<path d="m6 15 6-6 6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
@@ -2267,10 +2275,27 @@ Object.assign(ICP,{
  warnt:'<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
  hardc:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5M12 16.5h.01"/>',
  infoc:'<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8h.01"/>'});
-// one icon per subject / part
-const SUBIC={listening:"headphones",reading:"book",writing:"pen",speaking:"mic",sat_reading:"bookopen",sat_math:"sigma",
- hist:"landmark",math_l:"calcpad",read_l:"bookopen",math:"sigma",inf:"codescreen",phys:"atom",chem:"flask",bio:"dna",geo:"globe",whist:"scroll",
- eng:"langs",kzl:"letter",rul:"letter",kzlit:"feather",rulit:"feather",law:"scales",full:"grad"};
+// lesson icons: exactly the ones the Telegram bot draws on its cards, so a subject looks the same everywhere
+Object.assign(ICP,{
+ s_listening:'<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>',
+ s_reading:'<path d="M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/>',
+ s_writing:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',
+ s_speaking:'<path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+ s_math:'<path d="M3 13h3l3 7 5-16h7M15.5 8.5l4.5 5.5M20 8.5l-4.5 5.5"/>',
+ s_calc:'<path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
+ s_hist:'<path d="M3 9l9-5 9 5zM6 11v7M10 11v7M14 11v7M18 11v7M3 20h18"/>',
+ s_phys:'<path d="M12 12h.01M2 12c0-2.5 4.5-4 10-4s10 1.5 10 4-4.5 4-10 4-10-1.5-10-4zM7 3.5c2.2-1.3 5.8 1.8 8.5 6.5s3.7 9.7 1.5 11-5.8-1.8-8.5-6.5S4.8 4.8 7 3.5zM17 3.5c2.2 1.3 1.2 6.3-1.5 11s-6.3 7.8-8.5 6.5-1.2-6.3 1.5-11 6.3-7.8 8.5-6.5z"/>',
+ s_chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',
+ s_bio:'<path d="M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19l9-9"/>',
+ s_geo:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/>',
+ s_lang:'<path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/>',
+ s_inf:'<path d="M5 5h14v10H5zM4 15h16l2 4H2z"/>',
+ s_law:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ s_other:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1-5.5-3-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/>'});
+const SUBIC={listening:"s_listening",reading:"s_reading",writing:"s_writing",speaking:"s_speaking",sat_reading:"s_reading",sat_math:"s_math",
+ hist:"s_hist",whist:"s_hist",math_l:"s_calc",read_l:"s_reading",math:"s_math",phys:"s_phys",chem:"s_chem",bio:"s_bio",geo:"s_geo",
+ eng:"s_lang",kzl:"s_lang",rul:"s_lang",kzlit:"s_reading",rulit:"s_reading",inf:"s_inf",law:"s_law",full:"s_other"};
+const subIc=id=>'<span class="sub-ic">'+IC(SUBIC[id]||"s_other")+'</span>';
 const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.clip||"")+'</svg>',EXICON={IELTS:"globe",SAT:"clip",ENT:"flag"};
 Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'});
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
@@ -2306,10 +2331,10 @@ function spark(v,up){
 function xParts(k){
   const rows=examPartsFor(k).map(p=>{
     const v=entries.filter(e=>e.exam===k&&e.subject===p.id).map(e=>e.score);
-    if(!v.length)return `<div class="xp-r"><b>${p.name}</b><span class="mu">\u2014</span><span class="mu">\u2014</span></div>`;
+    if(!v.length)return `<div class="xp-r"><b>${subIc(p.id)}${p.name}</b><span class="mu">\u2014</span><span class="mu">\u2014</span></div>`;
     const raw=v.reduce((t,x)=>t+x,0)/v.length,av=k==="IELTS"?Math.round(raw*2)/2:+raw.toFixed(2);
-    return `<div class="xp-r"><b>${p.name}</b><span>${fs(k,Math.max(...v))}</span><span>${fs(k,av)}</span></div>`}).join("");
-  return `<div class="x-parts"><div class="xp-h"><span>Section</span><span>Best</span><span>Average</span></div>${rows}</div>`;
+    return `<div class="xp-r"><b>${subIc(p.id)}${p.name}</b><span>${fs(k,Math.max(...v))}</span><span>${fs(k,av)}</span></div>`}).join("");
+  return `<div class="x-parts"><div class="xp-h"><span></span><span title="${tr("Best")}">${IC("trophy")}</span><span title="${tr("Average")}">${IC("chart")}</span></div>${rows}</div>`;
 }
 function xModal(){
   let m=document.getElementById("xModal");if(m)return m;
@@ -2325,7 +2350,7 @@ function xLast(k){
   const g=attGroups(k).pop();if(!g)return `<div class="xm-sum"><span>No results yet</span></div>`;
   const info=attInfo(k,g.rows),sum=g.rows.reduce((t,r)=>t+r.score,0),tot=k==="IELTS"?band(sum/g.rows.length):sum;
   const mx=k==="IELTS"?9:g.rows.reduce((t,r)=>t+maxOf(k,r.subject||null),0);
-  const rows=info.parts.map(p=>`<div class="xl-r"><b>${escH(p.n)}</b><span class="xl-bar"><i style="width:${Math.max(4,Math.min(100,p.v/p.mx*100))}%"></i></span><span class="xl-v">${fs(k,p.v)}<small> / ${fs(k,p.mx)}</small></span></div>`).join("");
+  const rows=info.parts.map(p=>`<div class="xl-r"><b>${subIc(p.id)}${escH(p.n)}</b><span class="xl-bar"><i style="width:${Math.max(4,Math.min(100,p.v/p.mx*100))}%"></i></span><span class="xl-v">${fs(k,p.v)}<small> / ${fs(k,p.mx)}</small></span></div>`).join("");
   return `<div class="xl-head"><span class="xl-date">${IC("cal")}${fmtD(g.date)}</span>${attTag(k,info)}</div>`+
     (info.full&&info.parts.length>1?`<div class="xl-total"><span>${tr(k==="IELTS"?"Overall band":"Total")}</span><strong>${fs(k,tot)}</strong><small>/ ${fs(k,mx)}</small></div>`:"")+
     (rows?`<div class="xl-list">${rows}</div>`:"");
@@ -2335,7 +2360,7 @@ function openXModal(k){
   const best=a.length?Math.max(...a.map(x=>x.score)):null,raw=a.length?a.reduce((t,x)=>t+x.score,0)/a.length:null;
   const av=raw==null?null:(k==="IELTS"?Math.round(raw*2)/2:+raw.toFixed(2));
   box.style.setProperty("--c","var(--"+k.toLowerCase()+")");
-  const allV=(a.length?`<div class="xm-sum"><span>Best ${fs(k,best)}</span><span>Average ${fs(k,av)}</span></div>`:`<div class="xm-sum"><span>No results yet</span></div>`)+xParts(k);
+  const allV=(a.length?`<div class="xm-sum"><span title="${tr("Best")}">${IC("trophy")}${fs(k,best)}</span><span title="${tr("Average")}">${IC("chart")}${fs(k,av)}</span></div>`:`<div class="xm-sum"><span>No results yet</span></div>`)+xParts(k);
   box.innerHTML=`<div class="xm-top"><b>${EX[k].n}</b><button class="xm-x" type="button" aria-label="Close">\u00d7</button></div>`+
     `<div class="seg xm-seg"><button type="button" class="seg-btn${xmView==="last"?" on":""}" data-v="last">${IC("target")}${tr("This test")}</button><button type="button" class="seg-btn${xmView==="all"?" on":""}" data-v="all">${IC("chart")}${tr("All time")}</button></div>`+
     `<div class="xm-body">${xmView==="last"?xLast(k):allV}</div>`;
@@ -3755,11 +3780,7 @@ function chanceBlock(k){
       const s=el("span",null,"lg-i");s.innerHTML=IC(icn);if(c)s.firstChild.style.color=c;s.append(document.createTextNode(tr(t)));lg.appendChild(s)});
     b.appendChild(lg);
     
-const ex=el("div",null,"why-box");
-    ex.append(el("b","Why this number?"),el("p","We forecast your level on exam day and compare the gap to your goal with the time you have left. It is an estimate, not a guarantee."));
-    b.appendChild(ex);
 
-    b.appendChild(el("p","The weakest part affects the total the most."+(c.untested?" A part with no results counts as 50%.":""),"mu"));
   }
   const bar=el("div",null,"abar");bar.append(goBtn("What to fix",()=>{asstTab="test";renderAssistant()},"pri","wrench"),hb("My plan",()=>{asstTab="plan";renderAssistant()},"cal"),hb("Why this number?",()=>{openPanel("chatPanel");chatSend(k,(siteLang!=="en"&&tr1("Why is my chance so low?"))||"Why is my chance so low?")},"bulb"));
   b.appendChild(bar);return b;
@@ -3775,18 +3796,20 @@ function practiceBlock(k){
   const b=el("div",null,"block"),a=analyze(k);
   if(!a){emptyMsg(b,"Add a test result. The assistant will check it here.","Add result",()=>{setEx(k);openPanel("addPanel")});return b}
   const cards=el("div",null,"trend-grid sa-cards"),chCls=a.ch==null||a.ch===0?"trend-flat":a.ch>0?"trend-up":"trend-down";
-  cards.innerHTML=`<div class="trend-card"><span>Score</span><strong>${fs(k,a.tot)}</strong><small>${fmtD(a.date)}</small></div><div class="trend-card"><span>Change</span><strong class="${chCls}">${a.ch==null?"—":fd(k,a.ch)}</strong><small>${a.ch==null?"first test":"vs last test"}</small></div>`;cards.style.gridTemplateColumns="1fr 1fr";
+  const chI=a.ch==null||a.ch===0?"flat":a.ch>0?"up":"down";
+  cards.innerHTML=`<div class="trend-card" title="${tr("Score")}"><span>${IC("target")}</span><strong>${fs(k,a.tot)}</strong><small>${IC("cal")} ${fmtD(a.date)}</small></div><div class="trend-card" title="${tr("Change")}"><span>${IC(chI)}</span><strong class="${chCls}">${a.ch==null?"—":fd(k,a.ch)}</strong><small>${a.ch==null?"1st":""}</small></div>`;cards.style.gridTemplateColumns="1fr 1fr";
   b.appendChild(cards);
   const sc=el("div",null,"sec-chips");
-  a.secs.forEach(s=>{const ok=s.tg==null?null:s.score>=s.tg-1e-9,x=el("span",s.name+" "+fs(k,s.score)+(ok===true?" ✓":""),"sec-chip"+(ok===false?" bad":ok?" good":""));sc.appendChild(x)});
+  a.secs.forEach(s=>{const ok=s.tg==null?null:s.score>=s.tg-1e-9,x=el("span",null,"sec-chip"+(ok===false?" bad":ok?" good":""));x.title=s.name;x.innerHTML=subIc(s.id)+"<b>"+fs(k,s.score)+"</b>"+(ok===true?IC("check"):"");sc.appendChild(x)});
   b.appendChild(sc);
   b.appendChild(stepH("Fix this"));
-  const tip=(ic,title,text)=>{const r=el("div",null,"tip"),n=el("span",ic,"tip-ic"),m=el("div");m.appendChild(el("b",title));if(text)m.appendChild(el("div",text,"mu"));r.append(n,m);return r};
+  // a tip line: subject icon + a status icon + numbers; words only where they really help
+  const tip=(ic,title,text,html)=>{const r=el("div",null,"tip"),n=el("span",ic,"tip-ic"),m=el("div"),t=el("b");if(html)t.innerHTML=html;else t.textContent=title;m.appendChild(t);if(text)m.appendChild(el("div",text,"mu"));r.append(n,m);return r};
   let any=false;
-  a.weak.forEach(s=>{any=true;b.appendChild(tip("🔴",s.name+(s.tg!=null?": "+fs(k,s.score)+" → "+fs(k,roundTo(k,s.tg)):""),tipsFor(s.id,s.name)[0]))});
-  a.dropped.forEach(s=>{any=true;b.appendChild(tip("🟠",s.name+" went down ("+fd(k,s.ch)+")",""))});
-  a.stale.forEach(s=>{any=true;b.appendChild(tip("🔵","Practice "+s.name,s.n?"Not done for "+(-daysTo(s.date))+" days":"No results yet"))});
-  if(!any)b.appendChild(tip("✅","All good!","Keep doing full tests."));
+  a.weak.forEach(s=>{any=true;b.appendChild(tip("🔴","",tipsFor(s.id,s.name)[0],subIc(s.id)+escH(s.name)+(s.tg!=null?' <span class="tp-n">'+fs(k,s.score)+IC("arrowr")+IC("target")+fs(k,roundTo(k,s.tg))+"</span>":"")))});
+  a.dropped.forEach(s=>{any=true;b.appendChild(tip("🟠","","",subIc(s.id)+escH(s.name)+' <span class="tp-n down" title="'+tr("went down")+'">'+IC("down")+fd(k,s.ch)+"</span>"))});
+  a.stale.forEach(s=>{any=true;b.appendChild(tip("🔵","","",subIc(s.id)+escH(s.name)+' <span class="tp-n" title="'+tr(s.n?"days without practice":"no results yet")+'">'+IC("clock")+(s.n?(-daysTo(s.date))+" "+tr("d"):"—")+"</span>"))});
+  if(!any)b.appendChild(tip("✅","","",IC("check")));
   b.appendChild(aiBox(k,a));return b;
 }
 function aiBox(k,a){
@@ -4519,6 +4542,10 @@ Give an example|Приведи пример|Мысал келтір
 Why this number?|Почему такое число?|Неге бұл сан?
 Now|Сейчас|Қазір
 Forecast|Прогноз|Болжам
+went down|снизился|төмендеді
+no results yet|пока нет результатов|әзірге нәтиже жоқ
+days without practice|дней без практики|күн жаттығусыз
+d|дн.|күн
 Tests so far (3+ for a good forecast)|Тестов пока (для точного прогноза нужно 3+)|Әзірге тест саны (дәл болжамға 3+ керек)
 Few results so far. Add more tests for a better forecast.|Пока мало результатов. Добавь больше тестов для точного прогноза.|Әзірге нәтиже аз. Болжам дәлірек болу үшін көбірек тест қос.
 We forecast your level on exam day and compare the gap to your goal with the time you have left. It is an estimate, not a guarantee.|Мы прогнозируем твой уровень на день экзамена и сравниваем разрыв до цели с оставшимся временем. Это оценка, а не гарантия.|Емтихан күніндегі деңгейіңді болжап, мақсатқа дейінгі айырманы қалған уақытпен салыстырамыз. Бұл кепілдік емес, шамамен баға.
