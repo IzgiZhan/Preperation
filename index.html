@@ -956,6 +956,20 @@ html body .pc-few .ico{color:#b45309!important}
 .wday .wd-n{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-weight:750;color:var(--ac)}.wday .wd-n .ico{width:12px;height:12px}.wday .wd-n.ok{color:var(--ok)}
 .st-kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.st-kv>span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--bg);font-size:15px}.st-kv .ico{width:16px;height:16px;color:var(--c,var(--ac))}
 .st-nm{display:flex;align-items:center;flex-wrap:wrap}.st-nm small{margin-left:8px}.st-nm .sub-ic{color:var(--c,var(--ac))}
+.x-sub span{display:inline-flex;align-items:center;gap:4px}.x-sub .ico{width:15px;height:15px;color:var(--c)}.x-sub small{font-size:11px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.trend-card>span.tc-l{display:flex!important;align-items:center;gap:6px}.trend-card>span.tc-l .ico{width:16px!important;height:16px!important;margin:0;color:var(--ac)}
+.tb-ic{display:inline-flex;align-items:center;gap:7px}.tb-ic .ico{width:17px;height:17px;color:var(--ac)}.tb-ic .sub-ic{margin:0}
+.th-ic{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px}.th-ic .ico{width:13px;height:13px}
+.ir-l{display:inline-flex;align-items:center;gap:8px}.ir-l .ico{width:17px;height:17px;color:var(--ac)}.ir-l .sub-ic{margin:0}
+.ir-ok{display:flex!important;justify-content:flex-end}.ir-ok .ico{width:16px;height:16px;stroke-width:2.6}
+.ir-when{display:flex;align-items:center;gap:6px}.ir-when .ico{width:15px;height:15px}
+button.ib{min-width:0!important;width:40px;height:40px;min-height:40px;padding:0!important;justify-content:center;display:inline-flex;align-items:center;border-radius:50%!important}button.ib .ico{width:17px;height:17px}button.x.ib{background:var(--badbg);color:var(--bad);border:0}button.ib span{display:none}
+.tchip .tc-ic{display:inline-flex;margin-right:6px;vertical-align:-3px}.tchip .tc-ic .ico{width:16px;height:16px}
+#grpBody .seg-btn{display:inline-flex;align-items:center;gap:6px}#grpBody .seg-btn .ico{width:15px;height:15px}
+#grpBody th .ico{width:13px;height:13px;margin-right:5px;vertical-align:-2px}
+label.lab-ic{display:flex;align-items:center;gap:6px}label.lab-ic .ico{width:15px;height:15px;color:var(--ent)}
+label[data-ic]{display:flex;align-items:center;gap:6px}label[data-ic] .ico{width:14px;height:14px;color:var(--ac)}
+.switch i[data-ic]{display:inline-flex;font-style:normal;margin-left:2px}.switch i[data-ic] .ico{width:16px;height:16px;color:var(--ac)}
 /* ===== Group: calm, serious buttons ===== */
 #grpBody .gbtn{height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px;font-weight:600;box-shadow:none;transform:none;opacity:1}
 #grpBody .gbtn:hover{background:var(--bg);border-color:var(--mu);color:var(--tx)}
@@ -1807,23 +1821,23 @@ html body .aichat.fs .chat-hero{padding-top:14px!important}
 
     <section class="app-panel" id="profilePanel"><div class="seg tabs" id="setTabs"></div>
 <div class="card own" data-tab="profile"><div class="prof-head"><div class="avatar" id="avatar"><img id="avatarImg" alt="" hidden><span id="avatarLetter">S</span></div><div><b id="acEmail"></b><div class="mu">Member since <span id="acJoined"></span></div><div class="pid-row" id="pidRow" hidden></div><button class="hbtn" id="avatarBtn" type="button" style="margin-top:8px">Change photo</button><input type="file" id="avatarFile" accept="image/*" class="vh"></div></div>
-<div id="profForm"><div class="row"><div><label>Nickname</label><input id="pname" maxlength="20" placeholder="Unique nickname"></div><div><label>Status</label><select id="pgrade"></select></div></div>
-<div class="row"><div><label>Birthday</label><div id="pbirth"></div></div><div></div></div>
-<label class="switch"><input type="checkbox" id="ppub" checked> Public profile</label></div>
+<div id="profForm"><div class="row"><div><label data-ic="user">Nickname</label><input id="pname" maxlength="20" placeholder="Unique nickname"></div><div><label data-ic="cap">Status</label><select id="pgrade"></select></div></div>
+<div class="row"><div><label data-ic="cal">Birthday</label><div id="pbirth"></div></div><div></div></div>
+<label class="switch"><input type="checkbox" id="ppub" checked><i data-ic="globe"></i> Public profile</label></div>
 <div id="profView" class="info" hidden><div class="info-row"><span>Name</span><b id="vName"></b></div><div class="info-row"><span>Status</span><b id="vGrade"></b></div><div class="info-row"><span>Birthday</span><b id="vBirth"></b></div><div class="info-row"><span>Public profile</span><b id="vPub"></b></div></div>
 <button class="main" id="psaveBtn" type="button">Save profile</button><p class="mu" id="pmsg"></p></div>
 <div class="card own" id="entSet" data-tab="profile"></div>
 <div class="card own" id="siteSet" data-tab="site"></div>
 <div class="card own" data-tab="notif"><h3 class="sub-h">Reminders</h3>
-<label class="switch"><input type="checkbox" id="nDaily"> Daily study reminder</label>
-<label class="switch"><input type="checkbox" id="nStreak"> Streak reminders</label>
-<label class="switch"><input type="checkbox" id="nGoals"> Goal date alerts</label>
-<label class="switch"><input type="checkbox" id="nImprove"> Improvement alerts</label>
-<label class="switch"><input type="checkbox" id="nPlan"> Plan task alerts</label>
+<label class="switch"><input type="checkbox" id="nDaily"><i data-ic="bell"></i> Daily study reminder</label>
+<label class="switch"><input type="checkbox" id="nStreak"><i data-ic="flame"></i> Streak reminders</label>
+<label class="switch"><input type="checkbox" id="nGoals"><i data-ic="target"></i> Goal date alerts</label>
+<label class="switch"><input type="checkbox" id="nImprove"><i data-ic="up"></i> Improvement alerts</label>
+<label class="switch"><input type="checkbox" id="nPlan"><i data-ic="cal"></i> Plan task alerts</label>
 <label class="switch"><input type="checkbox" id="nFree"> 🕒 Send only in my free time</label>
 <button class="main" id="nBrowser" type="button">Turn on browser notifications</button><p class="mu" id="nMsg"></p></div>
 <div class="card own" id="tgSet" data-tab="tg"></div>
-<div class="card own" data-tab="password"><h3 class="sub-h">Change password</h3><div class="row"><div><label>Current password</label><input type="password" id="oldpw" autocomplete="current-password"></div><div><label>New password</label><input type="password" id="newpw" autocomplete="new-password"></div></div><button class="main" id="pwBtn" type="button">Change password</button><p class="mu" id="pwMsg"></p></div>
+<div class="card own" data-tab="password"><h3 class="sub-h">Change password</h3><div class="row"><div><label data-ic="key">Current password</label><input type="password" id="oldpw" autocomplete="current-password"></div><div><label data-ic="key">New password</label><input type="password" id="newpw" autocomplete="new-password"></div></div><button class="main" id="pwBtn" type="button">Change password</button><p class="mu" id="pwMsg"></p></div>
 <input id="pslug" type="hidden"><input id="plink" type="hidden"><select id="sub1" hidden></select><select id="sub2" hidden></select><div id="shareRow" hidden></div><button id="psave" hidden></button>
 </section>
     <section class="app-panel" id="historyPanel"><div class="page-intro"><h2>History</h2></div><div class="card"><div class="chips" id="hFilter"></div><div class="row"><div><input id="hSearch" type="search" placeholder="Search by exam, section or date"></div><div><select id="hSort"><option value="dnew">Newest first</option><option value="dold">Oldest first</option><option value="shigh">Highest score</option><option value="slow">Lowest score</option></select></div></div><div id="list"></div></div></section>
@@ -1886,7 +1900,7 @@ function lsGet(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 function chips(el,cur,fn){
-  el.innerHTML='<div class="rng-label">'+IC("clip")+"<span>Exam</span></div>";
+  el.innerHTML='<div class="rng-label">'+IC("paper")+"<span>Exam</span></div>";
   Object.keys(EX).forEach(k=>{const b=document.createElement("button");b.className="chip"+(k===cur?" on":"");b.dataset.ex=k;b.innerHTML="<span>"+EX[k].n+"</span>";b.onclick=()=>fn(k);el.appendChild(b)});
 }
 const SAT_PARTS=[{id:"sat_reading",name:"Reading and Writing",max:800,step:10},{id:"sat_math",name:"Math",max:800,step:10}];
@@ -2044,7 +2058,7 @@ function renderTrend(){
   if(!pts.length){box.innerHTML="";return}
   const last=pts[pts.length-1],prev=pts.length>1?pts[pts.length-2]:null,diff=prev?+(last.score-prev.score).toFixed(2):null,best=Math.max(...pts.map(p=>p.score));
   const cls=diff===null||diff===0?"trend-flat":diff>0?"trend-up":"trend-down";
-  box.innerHTML=`<div class="trend-card"><span>Latest</span><strong>${fs(k,last.score)} / ${fs(k,mx)}</strong><small>${fmtD(last.date)}</small></div><div class="trend-card"><span>Change</span><strong class="${cls}">${diff===null?"\u2014":fd(k,diff)+(diff?arrow(diff>0):"")}</strong></div><div class="trend-card"><span>Best</span><strong>${fs(k,best)} / ${fs(k,mx)}</strong></div>`;
+  box.innerHTML=`<div class="trend-card"><span class="tc-l">${IC("clock")}Latest</span><strong>${fs(k,last.score)} / ${fs(k,mx)}</strong><small>${fmtD(last.date)}</small></div><div class="trend-card"><span class="tc-l">${IC(diff>0?"up":diff<0?"down":"flat")}Change</span><strong class="${cls}">${diff===null?"\u2014":fd(k,diff)+(diff?arrow(diff>0):"")}</strong></div><div class="trend-card"><span class="tc-l">${IC("trophy")}Best</span><strong>${fs(k,best)} / ${fs(k,mx)}</strong></div>`;
 }
 function chartPoints(){
   const sel=chartSub&&chartSub!=="full"?chartSub:null,ex=EX[chartEx];
@@ -2112,26 +2126,26 @@ function renderProgressExtra(){
   const C1="--cols:minmax(0,1.2fr) minmax(0,1fr) 90px 110px";
   let h=`<div class="tbl"><div class="tbl-h" style="${C1}"><span>Attempt</span><span>Date</span><span class="n">Score</span><span class="n">Change</span></div>`;
   if(!a.length)h+=`<div class="tbl-r" style="${C1}"><span class="mu">No attempts yet</span></div>`;
-  else{const f=a[0],l=a[a.length-1],p=a.length>1?a[a.length-2]:null,b=a.reduce((m,x)=>x.score>m.score?x:m,a[0]),rows=[["First",f,0]];
+  else{const f=a[0],l=a[a.length-1],p=a.length>1?a[a.length-2]:null,b=a.reduce((m,x)=>x.score>m.score?x:m,a[0]),rows=[["First",f,0]],RI={First:"flag",Latest:"clock",Best:"trophy"};
     if(l!==f)rows.push(["Latest",l,+(l.score-f.score).toFixed(2)]);rows.push(["Best",b,+(b.score-f.score).toFixed(2)]);
-    rows.forEach(([n,x,d])=>{h+=`<div class="tbl-r" style="${C1}"><b>${n}</b><span class="mu">${fmtD(x.date)}</span><span class="n">${fs(k,x.score)}${x.rc!=null?` <small class="mu">(${x.rc}/${x.rt})</small>`:""}</span><span class="n">${chg(d)}</span></div>`})}
+    rows.forEach(([n,x,d])=>{h+=`<div class="tbl-r" style="${C1}"><b class="tb-ic">${IC(RI[n])}<span>${n}</span></b><span class="mu">${fmtD(x.date)}</span><span class="n">${fs(k,x.score)}${x.rc!=null?` <small class="mu">(${x.rc}/${x.rt})</small>`:""}</span><span class="n">${chg(d)}</span></div>`})}
   $("cmpBox").innerHTML=h+"</div>";
   const C2="--cols:minmax(0,1.4fr) repeat(3,minmax(0,.8fr)) 64px 78px";
-  let g=`<div class="tbl"><div class="tbl-h" style="${C2}"><span>Section</span><span class="n">Latest</span><span class="n">Best</span><span class="n">Average</span><span class="n">Change</span><span class="n">To goal</span></div>`;
+  let g=`<div class="tbl"><div class="tbl-h" style="${C2}"><span>Section</span><span class="n th-ic">${IC("clock")}Latest</span><span class="n th-ic">${IC("trophy")}Best</span><span class="n th-ic">${IC("chart")}Average</span><span class="n th-ic">${IC("up")}Change</span><span class="n th-ic">${IC("target")}To goal</span></div>`;
   const D=examPartsFor(k).map(p=>{
     const es=entries.filter(e=>e.exam===k&&e.subject===p.id&&inRange(e.date)).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:(x.ts||0)-(y.ts||0)),v=es.map(e=>e.score),mx=maxOf(k,p.id);
     return {p,v,mx,l:v[v.length-1],le:es[es.length-1]}}),have=D.filter(x=>x.v.length),weak=have.length>1?have.reduce((a,b)=>b.l/b.mx<a.l/a.mx?b:a):null;
   D.forEach(({p,v,mx,l,le})=>{
-    if(!v.length){g+=`<div class="tbl-r" style="${C2}"><b>${p.name}</b><span class="n mu">\u2014</span><span class="n mu">\u2014</span><span class="n mu">\u2014</span><span class="n mu">\u2014</span><span class="n mu">\u2014</span></div>`;return}
+    if(!v.length){g+=`<div class="tbl-r" style="${C2}"><b class="tb-ic">${subIc(p.id)}<span>${p.name}</span></b><span class="n mu">\u2014</span><span class="n mu">\u2014</span><span class="n mu">\u2014</span><span class="n mu">\u2014</span><span class="n mu">\u2014</span></div>`;return}
     const d=v.length>1?+(l-v[v.length-2]).toFixed(2):0,avg=+(v.reduce((t,x)=>t+x,0)/v.length).toFixed(2),avgR=k==="IELTS"?Math.round(avg*2)/2:avg;
     let gap='<span class="n mu">\u2014</span>';
     const tg=partTarget(k,p.id);
     if(tg){gap=l>=tg-1e-9?'<span class="n" style="color:#16a34a">\u2713</span>':`<span class="n" style="display:inline-flex;align-items:center;justify-content:flex-end;gap:4px">${fs(k,+(tg-l).toFixed(k==="IELTS"?1:0))}<span style="width:13px;height:13px;display:inline-flex;opacity:.7;position:relative;top:-3px">${IC("target")}</span></span>`}
-    g+=`<div class="tbl-r" style="${C2}"><div><b>${p.name}</b></div><span class="n">${fs(k,l)}${le&&le.rc!=null?` <small class="mu">(${le.rc}/${le.rt})</small>`:""}</span><span class="n">${fs(k,Math.max(...v))}</span><span class="n">${fs(k,avgR)}</span><span class="n">${chg(d)}</span>${gap}</div>`});
+    g+=`<div class="tbl-r" style="${C2}"><div><b class="tb-ic">${subIc(p.id)}<span>${p.name}</span></b></div><span class="n">${fs(k,l)}${le&&le.rc!=null?` <small class="mu">(${le.rc}/${le.rt})</small>`:""}</span><span class="n">${fs(k,Math.max(...v))}</span><span class="n">${fs(k,avgR)}</span><span class="n">${chg(d)}</span>${gap}</div>`});
   $("secStats").innerHTML=g+"</div>";
 }
 function partName(ex,id){if(!id||id==="full")return "Total";if(ex==="ENT")return subName(id);const f=examPartsFor(ex).find(p=>p.id===id);return f?f.name:id[0].toUpperCase()+id.slice(1)}
-function hFilterUI(){const b=$("hFilter");b.innerHTML='<div class="rng-label">'+IC("clip")+"<span>Exam</span></div>";[["all","All"],...Object.keys(EX).map(k=>[k,EX[k].n])].forEach(([k,n])=>{const c=el("button",null,"chip"+(k===hFil?" on":""));if(k!=="all")c.dataset.ex=k;c.innerHTML="<span>"+n+"</span>";c.onclick=()=>{hFil=k;list()};b.appendChild(c)})}
+function hFilterUI(){const b=$("hFilter");b.innerHTML='<div class="rng-label">'+IC("paper")+"<span>Exam</span></div>";[["all","All"],...Object.keys(EX).map(k=>[k,EX[k].n])].forEach(([k,n])=>{const c=el("button",null,"chip"+(k===hFil?" on":""));if(k!=="all")c.dataset.ex=k;c.innerHTML="<span>"+n+"</span>";c.onclick=()=>{hFil=k;list()};b.appendChild(c)})}
 // which parts a test had: all of them, or only some (e.g. only Listening)
 const FULLN={IELTS:4,SAT:2,ENT:5};
 const SHORTP={listening:"L",reading:"R",writing:"W",speaking:"S",sat_reading:"R&W",sat_math:"Math",hist:"Hist",math_l:"Math lit",read_l:"Read lit"};
@@ -2154,7 +2168,7 @@ function attemptCard(x){
   m.append(el("b",EX[x.exam].n),document.createElement("br"),el("small",fmtD(x.date)+(x.ts?" "+new Date(x.ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"")));
   const tg=el("div",null,"att-tagrow");tg.innerHTML=attTag(x.exam,attInfo(x.exam,x.rows));m.appendChild(tg);
   sc.append(document.createTextNode(fs(x.exam,x.total)),el("small","/"+fs(x.exam,x.max),"mu"));
-  const bD=el("button","Details","hbtn"),bE=el("button","Edit","hbtn amber"),bX=el("button",null,"x");bX.innerHTML=ICON_X;bX.title="Delete";
+  const bD=el("button","Details","hbtn"),bE=el("button",null,"hbtn amber ib"),bX=el("button",null,"x ib");bX.innerHTML=IC("trash");bX.title=tr("Delete");bX.setAttribute("aria-label",tr("Delete"));bE.innerHTML=IC("edit");bE.title=tr("Edit");bE.setAttribute("aria-label",tr("Edit"));
   head.append(dot,m,sc,bD,bE,bX);w.appendChild(head);
   const det=el("div",null,"att-parts");det.hidden=true;
   x.rows.forEach(r=>{const l=el("div",null,"part-line"),pn=el("span");pn.innerHTML=subIc(r.subject)+escH(partName(x.exam,r.subject));l.append(pn,el("b",fs(x.exam,r.score)+" / "+fs(x.exam,maxOf(x.exam,r.subject||null))));if(r.rc!=null)l.append(el("small","\u00b7 "+r.rc+"/"+r.rt+" correct","mu"));det.appendChild(l)});
@@ -2327,9 +2341,14 @@ Object.assign(ICP,{
  s_other:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1-5.5-3-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/>'});
 const SUBIC={listening:"s_listening",reading:"s_reading",writing:"s_writing",speaking:"s_speaking",sat_reading:"s_reading",sat_math:"s_math",
  hist:"s_hist",whist:"s_hist",math_l:"s_calc",read_l:"s_reading",math:"s_math",phys:"s_phys",chem:"s_chem",bio:"s_bio",geo:"s_geo",
- eng:"s_lang",kzl:"s_lang",rul:"s_lang",kzlit:"s_reading",rulit:"s_reading",inf:"s_inf",law:"s_law",full:"s_other"};
+ eng:"s_lang",kzl:"s_lang",rul:"s_lang",kzlit:"s_reading",rulit:"s_reading",inf:"s_inf",law:"s_law",full:"mock"};
 const subIc=id=>'<span class="sub-ic">'+IC(SUBIC[id]||"s_other")+'</span>';
-const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.clip||"")+'</svg>',EXICON={IELTS:"globe",SAT:"clip",ENT:"flag"};
+Object.assign(ICP,{paper:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ mock:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+ examday:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m12 13 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>',
+ rest:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><path d="M17 4h3l-3 3h3"/>'});
+const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.s_other||"")+'</svg>',EXICON={IELTS:"globe",SAT:"paper",ENT:"flag"};
+setTimeout(()=>document.querySelectorAll("[data-ic]").forEach(e=>{if(!e.querySelector(".ico"))e.insertAdjacentHTML("afterbegin",IC(e.dataset.ic))}),0);
 Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'});
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
 Object.assign(ICP,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;stroke:none"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/>'});
@@ -2410,7 +2429,7 @@ function countdown(){
     const delta=d!==0?`<span class="delta ${d>0?"up":"down"}">${fd(k,d)}${arrow(d>0)}</span>`:"";
     const chev='<svg class="x-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
     const lg=attGroups(k).pop(),tag=lg?`<div class="x-att">${attTag(k,attInfo(k,lg.rows))}</div>`:"";
-    return `<div class="xcard has-parts" data-k="${k}" role="button" tabindex="0" style="--c:var(--${k.toLowerCase()})"><div class="x-head"><b>${EX[k].n}</b>${delta}${chev}</div><div class="x-score">${l?fs(k,l.score):"\u2013"}</div>${tag}<div class="x-sub">${l?`<span>Best ${fs(k,best)}</span><span>Average ${fs(k,avg)}</span>`:"<span>No results yet</span>"}${g?`<span>Goal ${fs(k,g)}</span>`:""}</div>${spark(a.slice(-8).map(x=>x.score),!p||l.score>=p.score)}</div>`}).join("");
+    return `<div class="xcard has-parts" data-k="${k}" role="button" tabindex="0" style="--c:var(--${k.toLowerCase()})"><div class="x-head"><b>${EX[k].n}</b>${delta}${chev}</div><div class="x-score">${l?fs(k,l.score):"\u2013"}</div>${tag}<div class="x-sub">${l?`<span title="${tr("Best")}">${IC("trophy")}${fs(k,best)}</span><span title="${tr("Average")}"><small>${tr("Avg")}</small>${fs(k,avg)}</span>`:"<span>No results yet</span>"}${g?`<span title="${tr("Goal")}">${IC("target")}${fs(k,g)}</span>`:""}</div>${spark(a.slice(-8).map(x=>x.score),!p||l.score>=p.score)}</div>`}).join("");
   box.querySelectorAll(".xcard").forEach(c=>{
     c.onclick=()=>openXModal(c.dataset.k);
     c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openXModal(c.dataset.k)}};
@@ -2453,8 +2472,9 @@ function renderNextExam(){
   const td=today(),up=tasks.filter(t=>!t.done&&t.date>=td).sort((a,c)=>a.date<c.date?-1:1)[0];
   if(!up||viewUid){b.hidden=true;return}
   const d=daysTo(up.date);b.hidden=false;b.className="next-exam own"+(d<=1?" hot":d<=3?" warm":"");
-  b.innerHTML=IC("week")+'<span class="ne-text"><b>Next practice:</b> <span></span></span><span class="ne-days"></span>';
-  b.querySelector(".ne-text span").textContent=(up.exam?EX[up.exam].n+(up.section?" "+partName(up.exam,up.section):"")+", ":up.title+", ")+fmtLong(up.date);
+  const smart=/^Smart:/.test(up.title||""),nic=up.exam?(up.section?SUBIC[up.section]||"s_other":smart?"mock":EXICON[up.exam]||"week"):"list";
+  b.innerHTML=IC(nic)+'<span class="ne-text"><b>Next practice:</b> <span></span></span><span class="ne-days"></span>';
+  b.querySelector(".ne-text span").textContent=(up.exam?EX[up.exam].n+" "+(up.section?partName(up.exam,up.section):(up.title||"").replace(/^Smart:\s*/,""))+" · ":up.title+" · ")+fmtLong(up.date);
   b.querySelector(".ne-days").textContent=daysText(d);
 }
 function showHeat(){
@@ -2491,7 +2511,7 @@ function forecastOf(k,goal,days){
   if(days!==null&&days>0)out.atDeadline=rd(last.score+slope*((t0-dayNum(last.date))+days));
   if(last.score<goal&&slope>0){const need=Math.ceil((goal-last.score)/slope),d=dayNum(last.date)+need-t0;out.reachDays=Math.max(d,1);out.reachIso=isoOf(t0+out.reachDays);out.far=d>365}
   return out}
-function infoRow(a,b){const r=el("div",null,"info-row");r.append(el("span",a),el("b",b));return r}
+function infoRow(a,b,ic){const r=el("div",null,"info-row"),l=el("span");if(ic){l.className="ir-l";l.innerHTML=ic.startsWith("<")?ic:IC(ic)}l.append(a);r.append(l,el("b",b));return r}
 function renderGoals(){
   const g=$("goals");if(!g||!uid||Object.values(goalEdit).some(Boolean))return;
   g.replaceChildren();const t0=dayNum(today());
@@ -2504,7 +2524,7 @@ function renderGoals(){
     if(goal&&l){const left=Math.max(0,+(goal-l.score).toFixed(2)),pill=el("span",null,"left-pill"+(left>0?"":" done"));pill.innerHTML=IC("target")+"<span>"+(left>0?fs(k,left)+" left":"Goal reached")+"</span>";pill.style.setProperty("--c","var(--"+k.toLowerCase()+")");head.appendChild(pill)}
     head.appendChild(btn);wrap.appendChild(head);
     if(has){
-      const info=el("div",null,"info");info.append(infoRow("Goal score",goal?fs(k,goal)+" / "+fs(k,EX[k].max):"Not set"),infoRow("Date to reach it",dl?fmtLong(dl):"Not set"));wrap.appendChild(info);
+      const info=el("div",null,"info");info.append(infoRow("Goal score",goal?fs(k,goal)+" / "+fs(k,EX[k].max):"Not set","target"),infoRow("Date to reach it",dl?fmtLong(dl):"Not set","cal"));wrap.appendChild(info);
       if(nPg){
         wrap.appendChild(el("div",k==="ENT"?"Goal for each subject":"Goal for each part","step"));
         const st=sectionStats(k),pb=el("div",null,"info");
@@ -2512,22 +2532,22 @@ function renderGoals(){
           const v=pg[p.id];if(!(v>0))return;
           const s=st.find(x=>x.id===p.id),now=s&&s.n?s.best:null;
           const left=now==null?null:+(v-now).toFixed(2);
-          const r=infoRow(p.name,fs(k,v)+" / "+fs(k,p.max));
-          if(left!=null){const s=document.createElement("small");s.textContent=left>0?fs(k,left)+" left":"reached";
+          const r=infoRow(p.name,fs(k,v)+" / "+fs(k,p.max),subIc(p.id));
+          if(left!=null){const s=document.createElement("small");if(left>0)s.textContent=fs(k,left)+" left";else{s.innerHTML=IC("check");s.className="ir-ok";s.title=tr("reached")}
             s.style.cssText="display:block;font-weight:700;color:"+(left>0?"var(--bad)":"var(--ok,#16a34a)");r.querySelector("b").appendChild(s)}
           pb.appendChild(r)});
         wrap.appendChild(pb);
       }
       const when=days===null?"":days>0?days+" days left.":days===0?"The date is today.":"The date has passed.";
-      if(goal&&l){const pct=Math.min(100,Math.round(l.score/goal*100)),bar=el("div",null,"gbar");bar.innerHTML='<i style="width:'+pct+'%"></i>';wrap.appendChild(bar);if(when)wrap.appendChild(el("p",when,"mu"));
+      if(goal&&l){const pct=Math.min(100,Math.round(l.score/goal*100)),bar=el("div",null,"gbar");bar.innerHTML='<i style="width:'+pct+'%"></i>';wrap.appendChild(bar);if(when){const w=el("p",null,"mu ir-when");w.innerHTML=IC("clock");w.append(when);wrap.appendChild(w)}
         const f=forecastOf(k,goal,days);
         if(f&&l.score<goal){
           const box=el("div",null,"info");
-          if(f.atDeadline!==undefined){const ok=f.atDeadline>=goal,r=infoRow("Forecast",fs(k,f.atDeadline)+" / "+fs(k,goal));
+          if(f.atDeadline!==undefined){const ok=f.atDeadline>=goal,r=infoRow("Forecast",fs(k,f.atDeadline)+" / "+fs(k,goal),"up");
             r.querySelector("b").style.color=ok?"var(--ok,#16a34a)":"var(--bad)";box.appendChild(r)}
-          else if(f.reachIso)box.appendChild(infoRow("Goal at this pace",f.far?"more than a year":"~"+fmtLong(f.reachIso)));
+          else if(f.reachIso)box.appendChild(infoRow("Goal at this pace",f.far?"more than a year":"~"+fmtLong(f.reachIso),"clock"));
           wrap.appendChild(box)}}
-      else if(when)wrap.appendChild(el("p",when,"mu"));
+      else if(when){const w=el("p",null,"mu ir-when");w.innerHTML=IC("clock");w.append(when);wrap.appendChild(w)}
     }else wrap.appendChild(el("p","No goal yet.","mu"));
     g.appendChild(wrap)});
 }
@@ -2645,7 +2665,7 @@ function taskRow(t){
   const r=el("div",null,"task"+(t.done?" done":"")),chk=el("button",null,"pcheck"+(t.done?" on":"")),m=el("div",null,"m"),ed=el("button",null,"t-ib"),del=el("button",null,"x");
   chk.innerHTML=IC("save");chk.setAttribute("aria-label","Mark as done");chk.onclick=async()=>{await sb.from("planner_tasks").update({done:!t.done}).eq("id",t.id);load()};
   const smart=/^Smart:\s*/.test(t.title||""),name=(t.title||"").replace(/^Smart:\s*/,""),ic=el("span",null,"t-ic");
-  ic.innerHTML=IC(smart&&!t.section&&t.exam?"clip":t.exam&&EX[t.exam]?(t.section?SUBIC[t.section]||"s_other":EXICON[t.exam]||"s_other"):"list");
+  ic.innerHTML=IC(smart&&!t.section&&t.exam?"mock":t.exam&&EX[t.exam]?(t.section?SUBIC[t.section]||"s_other":EXICON[t.exam]||"s_other"):"list");
   if(t.exam&&EX[t.exam])ic.style.setProperty("--c","var(--"+t.exam.toLowerCase()+")");
   const tt=el("b",null,"t-n");if(smart){const sp=el("span",null,"t-smart");sp.innerHTML=IC("spark");sp.title="Smart Coach";tt.appendChild(sp)}tt.append(name);
   const sub=el("small",null,"t-sub");
@@ -2690,7 +2710,7 @@ function buildNotifs(){
     if(over)out.push({id:"over:"+td,k:"bad",ic:"cal",title:over+(over===1?" task is overdue":" tasks are overdue"),text:"Open Plans to catch up.",go:"plannerPanel",push:past});
     if(tod)out.push({id:"today:"+td,k:"info",ic:"cal",title:tod+(tod===1?" task for today":" tasks for today"),text:"Finish them to keep your plan on track.",go:"plannerPanel",push:past})}
   if(S.plan)tasks.filter(t=>!t.done&&t.date>td).sort((a,b)=>a.date<b.date?-1:1).slice(0,3).forEach(t=>{const d=dayNum(t.date)-t0;if(d>7)return;const b=[1,2,3,7].find(x=>d<=x);
-    out.push({id:"task:"+t.id+":"+b,k:d<=1?"bad":d<=3?"warn":"info",ic:"cal",title:(t.exam?EX[t.exam].n+(t.section?" "+partName(t.exam,t.section):"")+" practice ":"Practice ")+(d===1?"is tomorrow":"is in "+d+" days"),text:t.title,go:"plannerPanel",push:d<=1})});
+    out.push({id:"task:"+t.id+":"+b,k:d<=1?"bad":d<=3?"warn":"info",ic:t.exam&&t.section?SUBIC[t.section]||"cal":/^Smart:/.test(t.title||"")&&t.exam?"mock":"cal",title:(t.exam?EX[t.exam].n+(t.section?" "+partName(t.exam,t.section):"")+" practice ":"Practice ")+(d===1?"is tomorrow":"is in "+d+" days"),text:(t.title||"").replace(/^Smart:\s*/,""),go:"plannerPanel",push:d<=1})});
   // free time: tell the student when they are free, and send pushes only then
   const nowMin=d.getHours()*60+d.getMinutes(),fr=freeSlots.filter(f=>f.date===td).sort((a,b)=>a.s-b.s),inF=fr.find(f=>nowMin>=f.s&&nowMin<f.e),nextF=fr.find(f=>f.s>nowMin);
   const todo=tasks.find(t=>!t.done&&t.date<=td),what=todo?(todo.exam?EX[todo.exam].n+(todo.section?" "+partName(todo.exam,todo.section):""):todo.title)+" practice":"Practice your weakest section";
@@ -3144,6 +3164,9 @@ function optRow(opts,val,onPick){
   return r;
 }
 const stepH=t=>el("div",t,"step");
+const TOPIC_IC={oly_math:"s_math",oly_phys:"s_phys",oly_chem:"s_chem",oly_bio:"s_bio",oly_inf:"s_inf",oly_astro:"sun",oly_geo:"s_geo",oly_hum:"s_law",oly_kaz:"s_lang",oly_rus:"s_lang",oly_ling:"langs",
+ res_project:"flask",res_fair:"mic",it_robot:"bot",it_prog:"codescreen",it_ai:"spark",it_hack:"bolt",lang_eng:"globe",lang_other:"langs",lang_debate:"chat",
+ soc_vol:"userplus",soc_lead:"flag",soc_event:"cal",art_music:"headphones",art_visual:"image",art_stage:"mic",art_write:"feather",sport_comp:"trophy",biz_start:"chart",biz_fin:"calcpad",ex_course:"book"};
 function renderPortfolio(force){
   const box=$("portBody");if(!box||viewUid||!uid)return;
   if(!force&&box.querySelector(".t-editor")?.contains(document.activeElement))return;
@@ -3156,7 +3179,7 @@ function renderPortfolio(force){
   pick.appendChild(cats);
   pick.appendChild(stepH("2. Pick a topic"));
   const tg=el("div",null,"topic-grid");
-  TOPICS.filter(t=>t.cat===pCat).forEach(t=>{const has=portfolio.some(p=>p.topic===t.id),b=el("button",null,"tchip"+(pSel===t.id?" on":""));b.type="button";b.style.setProperty("--c",PCAT[t.cat].c);b.innerHTML=(has?'<span class="ok">✓</span>':"")+"<span>"+escH(t.n)+"</span>";b.onclick=()=>{pSel=pSel===t.id?null:t.id;renderPortfolio(true)};tg.appendChild(b)});
+  TOPICS.filter(t=>t.cat===pCat).forEach(t=>{const has=portfolio.some(p=>p.topic===t.id),b=el("button",null,"tchip"+(pSel===t.id?" on":""));b.type="button";b.style.setProperty("--c",PCAT[t.cat].c);b.innerHTML=(has?'<span class="ok">✓</span>':"")+(TOPIC_IC[t.id]?'<span class="tc-ic">'+IC(TOPIC_IC[t.id])+'</span>':"")+"<span>"+escH(t.n)+"</span>";b.onclick=()=>{pSel=pSel===t.id?null:t.id;renderPortfolio(true)};tg.appendChild(b)});
   pick.appendChild(tg);
   if(pSel)pick.appendChild(topicEditor(pSel));
   box.appendChild(pick);
@@ -3791,7 +3814,7 @@ function chanceBlock(k){
       const pc=x.n?(x.p>=70?"var(--ok)":x.p>=40?"#f59e0b":"var(--bad)"):"var(--mu)";
       const sc=entries.filter(e=>e.exam===k&&e.subject===x.id).sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:(p.ts||0)-(q.ts||0)).map(e=>e.score);
       const card=el("div",null,"pcard"+(x.n?"":" empty"));card.style.setProperty("--pc",pc);
-      const hd=el("div",null,"pc-head"),ic=el("span",null,"pc-ic");ic.innerHTML=IC(SUBIC[x.id]||PIC[x.id]||"clip");
+      const hd=el("div",null,"pc-head"),ic=el("span",null,"pc-ic");ic.innerHTML=IC(SUBIC[x.id]||PIC[x.id]||"paper");
       const stT=x.n?(x.p>=70?"On track":x.p>=40?"Needs work":"Hard"):"no results yet",stI=x.n?(x.p>=70?"okc":x.p>=40?"warnt":"hardc"):"infoc";
       const nm=el("div",null,"pc-nm"),stE=el("span",null,"pc-st");stE.innerHTML=IC(stI);stE.title=tr(stT);stE.setAttribute("aria-label",tr(stT));nm.append(el("b",x.name),stE);
       hd.append(ic,nm);
@@ -3860,7 +3883,7 @@ function aiBox(k,a){
   if(rep){
     if(rep.summary){const sm=el("div",null,"ai-sum");sm.innerHTML=IC("bulb");sm.appendChild(el("p",rep.summary));box.appendChild(sm)}
     // a subject icon when the advice names a part of the exam
-    const parts=examPartsFor(k),icFor=t=>{const q=String(t||"").toLowerCase(),p=parts.find(p=>q.includes(String(tr(p.name)).toLowerCase())||q.includes(String(p.name).toLowerCase()));return p?SUBIC[p.id]||"s_other":/mock|full test|пробн|полн|толық|сынақ/i.test(q)?"clip":null};
+    const parts=examPartsFor(k),icFor=t=>{const q=String(t||"").toLowerCase(),p=parts.find(p=>q.includes(String(tr(p.name)).toLowerCase())||q.includes(String(p.name).toLowerCase()));return p?SUBIC[p.id]||"s_other":/mock|full test|пробн|полн|толық|сынақ/i.test(q)?"mock":null};
     const list=(ic,title,arr,row)=>{if(!Array.isArray(arr)||!arr.length)return;const g=el("div",null,"ai-sec"),h=el("div",null,"ai-sh");h.innerHTML=IC(ic);h.appendChild(el("span",title));g.appendChild(h);
       arr.forEach((x,i)=>{const [txt,area]=row(x),it=el("div",null,"ai-it"),pi=icFor(area||txt);it.innerHTML=pi?'<span class="ai-ic sub">'+IC(pi)+'</span>':'<span class="ai-ic">'+(i+1)+'</span>';
         if(area){const ar=el("b",area);it.appendChild(ar)}it.appendChild(el("span",txt));g.appendChild(it)});box.appendChild(g)};
@@ -3932,7 +3955,7 @@ function scheduleBlock(k){
   const left=el("span",null,"sch-left");left.title=tr("Weeks until the exam");left.innerHTML=IC("flag")+"<b>"+keys.length+"</b><small>wk</small>";
   const save=goBtn("Save to Plans",()=>schedToPlans(k,save,msg),"save"),msg=el("p",schedMsg[k]||"","mu");
   top.append(dw,left,save);b.append(top,msg);
-  const SI={mock:["clip","Full test"],exam:["grad","Exam"],rest:["moon","Rest"]};
+  const SI={mock:["mock","Full test"],exam:["examday","Exam day"],rest:["rest","Rest"]};
   (schedAll?keys:keys.slice(0,2)).forEach((wk,i)=>{
     const ss=weeks[wk],w=el("div",null,"wk"),from=ws0+wk*7;
     w.appendChild(el("b",(i===0?"This week":i===1?"Next week":"Week "+(i+1))+" · "+shortD(isoOf(from))+" – "+shortD(isoOf(from+6)),"wk-t"));
@@ -4035,7 +4058,7 @@ function renderEntSet(){
     sel.disabled=i===1&&!entSubs[0];
     sel.value=entSubs[i]||"";
     sel.onchange=()=>{const v=[entSubs[0]||"",entSubs[1]||""];v[i]=sel.value;entSubs=fixPair(v);renderEntSet();renderExamParts();laterPairWork()};
-    w.append(el("label","Subject "+(i+1)),sel);row.append(w)});
+    w.append((()=>{const L=el("label",null,"lab-ic");L.innerHTML=IC(SUBIC[entSubs[i]]||"s_other");L.append("Subject "+(i+1));return L})(),sel);row.append(w)});
   box.append(row);
 }
 function renderSiteSet(){
@@ -4325,6 +4348,7 @@ Best|Лучший|Ең жақсы
 Average|Средний|Орташа
 No results yet|Пока нет результатов|Әзірге нәтиже жоқ
 Goal|Цель|Мақсат
+Avg|Сред.|Орт.
 Last result|Последний результат|Соңғы нәтиже
 Topics|Темы|Тақырыптар
 Max|Макс.|Макс.
@@ -4336,6 +4360,10 @@ Add a new result|Новый результат|Жаңа нәтиже
 Exam|Экзамен|Емтихан
 Date|Дата|Күні
 Day|День|Күн
+Nickname|Никнейм|Лақап ат
+Morning|Утро|Таң
+Evening|Вечер|Кеш
+Night|Ночь|Түн
 Month|Месяц|Ай
 Year|Год|Жыл
 Overall score|Общий балл|Жалпы балл
@@ -4631,6 +4659,7 @@ Show all weeks|Показать все недели|Барлық апта
 Show less|Свернуть|Жасыру
 📝 Full test|📝 Полный тест|📝 Толық тест
 Full test|Полный тест|Толық тест
+Exam day|День экзамена|Емтихан күні
 Rest|Отдых|Демалыс
 / wk|/ нед.|/ апта
 wk|нед.|апта
@@ -5034,7 +5063,7 @@ const PMX={listening:9,reading:9,writing:9,speaking:9,sat_reading:800,sat_math:8
 const pmax=id=>PMX[id]||50,pfmt=(ex,v)=>ex==="IELTS"?band(v).toFixed(1):String(Math.round(v));
 function drawGroup(){
   const b=$("grpBody");if(!b)return;b.replaceChildren();b.style.setProperty("--tc",TCOL[G.tab]||"var(--ac)");b.append(topBar(),banner());
-  const seg=el("div",null,"seg");TABS.forEach(([id,n])=>{const s=el("button",n,"seg-btn"+(G.tab===id?" on":""));s.type="button";s.onclick=()=>{G.tab=id;G.ppart=null;drawGroup()};seg.append(s)});
+  const seg=el("div",null,"seg");TABS.forEach(([id,n])=>{const s=el("button",null,"seg-btn"+(G.tab===id?" on":""));s.innerHTML=IC({overall:"trophy",IELTS:"globe",SAT:"paper",ENT:"flag",streak:"flame",week:"week"}[id]||"chart");s.append(el("span",n));s.type="button";s.onclick=()=>{G.tab=id;G.ppart=null;drawGroup()};seg.append(s)});
   const sw=el("div",null,"grp-seg");sw.append(seg);b.append(sw);
   const t=G.tab;let sc=null,pids=[];
   if(MAX[t]&&G.pdata){sc={};G.pdata.forEach(x=>{if(x.exam!==t)return;(sc[x.user_id]??={})[x.subject]=Number(x.score)});pids=Object.keys(PN).filter(id=>Object.keys(sc).some(u=>sc[u][id]!=null))}
@@ -5068,7 +5097,7 @@ function drawGroup(){
   card.append(list);b.append(card);
 
   const st=el("div",null,"card"),w=el("div",null,"grp-tbl"),tb=document.createElement("table");
-  tb.innerHTML="<thead><tr><th>Member</th><th>IELTS</th><th>SAT</th><th>UNT</th><th>Best streak</th><th>Week</th><th>Total</th></tr></thead>";
+  tb.innerHTML="<thead><tr><th>"+IC("user")+"Member</th><th>"+IC("globe")+"IELTS</th><th>"+IC("paper")+"SAT</th><th>"+IC("flag")+"UNT</th><th>"+IC("flame")+"Best streak</th><th>"+IC("week")+"Week</th><th>"+IC("trophy")+"Total</th></tr></thead>";
   const body=document.createElement("tbody");
   rows.forEach(r=>{const tr=document.createElement("tr");if(r.user_id===uid)tr.className="me";
     const c=k=>{const l=num(r[KEY[k]]),bs=num(r[BEST[k]]);return l==null?"—":(k==="IELTS"?band(l).toFixed(1):l)+(bs!=null&&bs!==l?" / "+(k==="IELTS"?band(bs).toFixed(1):bs):"")};
