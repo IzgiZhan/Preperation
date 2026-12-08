@@ -2924,7 +2924,7 @@ function show(session){
   document.body.classList.toggle("auth-mode",!session);
   $("login").hidden=!!session;$("app").hidden=!session;
   if(!session){uid=null;return}
-  if(session.user.id!==uid){uid=session.user.id;loadProfile();load();openPanel(lsGet("start_page","overview"));setTab(setTab0)}
+  if(session.user.id!==uid){uid=session.user.id;loadProfile();load();const goTg=new URLSearchParams(location.search).get("open")==="tg";if(goTg){setTab0="tg";try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}openPanel(goTg?"profilePanel":lsGet("start_page","overview"));setTab(setTab0)}
 }
 let authMode="in",recovering=false,sentEmail="";
 const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,AI=p=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>',
