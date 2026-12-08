@@ -896,7 +896,15 @@ button.grp-item:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,
 .pc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .pc-t{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:13px;background:var(--bg);min-width:0}
 .pc-t>.ico{width:19px;height:19px;flex:none}
-.pc-t small{display:block;font-size:11px;color:var(--mu);font-weight:650;line-height:1.2}.pc-t b{font-size:15px;white-space:nowrap}
+.pc-t small{display:block;font-size:11px;color:var(--mu);font-weight:650;line-height:1.2}.pc-t b{font-size:16px;white-space:nowrap}
+.pc-t{justify-content:center;gap:7px;padding:10px 8px}.pc-t .ico{width:18px;height:18px;flex:none}
+.pc-nm{display:flex;align-items:center;gap:8px}.pc-nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-st{display:inline-flex;color:var(--pc);flex:none}.pc-st .ico{width:18px;height:18px}
+.pc-fc,.pc-few{display:inline-flex;align-items:center;gap:5px}.pc-fc .ico,.pc-few .ico{width:15px;height:15px}
+.pc-fc{color:var(--pc)}.pc-fc b{color:var(--tx);font-size:14px}
+html body .pc-few .ico{color:#b45309!important}
+.pc-few{color:#b45309;background:color-mix(in srgb,#f59e0b 14%,var(--card));border-radius:999px;padding:3px 9px;font-size:12px}.pc-few b{color:#b45309}
+.pd-legend .lg-i{display:inline-flex;align-items:center;gap:5px}.pd-legend .lg-i .ico{width:14px;height:14px}
 .pc-t .dl{font-size:11px;font-weight:800;margin-left:5px}.dl.up{color:var(--ok)}.dl.down{color:var(--bad)}
 .pc-t.t-last>.ico{color:var(--ac)}.pc-t.t-best>.ico{color:#f59e0b}.pc-t.t-avg>.ico{color:#8b5cf6}.pc-t.t-goal>.ico{color:var(--ok)}
 .pc-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mu)}
@@ -2240,7 +2248,30 @@ bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0
 flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
 target:'<circle cx="12" cy="12" r="1"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M13 3.055a9 9 0 1 0 7.941 7.945"/><path d="M15 6v3h3l3-3h-3v-3z"/><path d="M15 9l-3 3"/>',
 cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9 15 2 2 4-4"/>'};
-const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICP[n]+'</svg>',EXICON={IELTS:"globe",SAT:"clip",ENT:"flag"};
+Object.assign(ICP,{
+ sigma:'<path d="M18 7V5H6l6 7-6 7h12v-2"/>',
+ codescreen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M9.5 7.5 7 10l2.5 2.5M14.5 7.5 17 10l-2.5 2.5"/>',
+ landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>',
+ calcpad:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+ bookopen:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+ atom:'<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2-2 0-7.4-4.5-11.9S5.8 1.8 3.8 3.8s0 7.4 4.5 11.9 9.9 6.5 11.9 4.5Z"/><path d="M15.7 15.7c4.5-4.5 6.5-9.9 4.5-11.9s-7.4 0-11.9 4.5-6.5 9.9-4.5 11.9 7.4 0 11.9-4.5Z"/>',
+ flask:'<path d="M9 3h6M10 3v6.5L4.6 18.8A1.5 1.5 0 0 0 5.9 21h12.2a1.5 1.5 0 0 0 1.3-2.2L14 9.5V3"/><path d="M7 15h10"/>',
+ dna:'<path d="M2 15c6.7-6 13.3 0 20-6M9 22c1.8-2 2.5-4 2.8-6M15 2c-1.8 2-2.5 4-2.8 6M17 6l-2.5-2.5M14 8l-1-1M7 18l2.5 2.5M10 16l1.5 1.5M16.5 10.5l1 1M6.5 12.5l1 1"/>',
+ scroll:'<path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+ langs:'<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>',
+ letter:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+ feather:'<path d="M12.7 19a2 2 0 0 0 1.4-.6l6.2-6.2a6 6 0 0 0-8.5-8.5L5.6 9.9A2 2 0 0 0 5 11.3V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22M17.5 15H9"/>',
+ scales:'<path d="M16 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1ZM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+ grad:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+ okc:'<circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ warnt:'<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+ hardc:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5M12 16.5h.01"/>',
+ infoc:'<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8h.01"/>'});
+// one icon per subject / part
+const SUBIC={listening:"headphones",reading:"book",writing:"pen",speaking:"mic",sat_reading:"bookopen",sat_math:"sigma",
+ hist:"landmark",math_l:"calcpad",read_l:"bookopen",math:"sigma",inf:"codescreen",phys:"atom",chem:"flask",bio:"dna",geo:"globe",whist:"scroll",
+ eng:"langs",kzl:"letter",rul:"letter",kzlit:"feather",rulit:"feather",law:"scales",full:"grad"};
+const IC=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.clip||"")+'</svg>',EXICON={IELTS:"globe",SAT:"clip",ENT:"flag"};
 Object.assign(ICP,{wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'});
 Object.assign(ICP,{headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'});
 Object.assign(ICP,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;stroke:none"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M2 13v3M22 13v3"/><path d="M9.5 13v1.5M14.5 13v1.5"/>'});
@@ -3696,29 +3727,32 @@ function chanceBlock(k){
       const pc=x.n?(x.p>=70?"var(--ok)":x.p>=40?"#f59e0b":"var(--bad)"):"var(--mu)";
       const sc=entries.filter(e=>e.exam===k&&e.subject===x.id).sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:(p.ts||0)-(q.ts||0)).map(e=>e.score);
       const card=el("div",null,"pcard"+(x.n?"":" empty"));card.style.setProperty("--pc",pc);
-      const hd=el("div",null,"pc-head"),ic=el("span",null,"pc-ic");ic.innerHTML=IC(PIC[x.id]||"clip");
-      const nm=el("div",null,"pc-nm");nm.append(el("b",x.name),el("small",x.n?(x.p>=70?"On track":x.p>=40?"Needs work":"Hard"):"no results yet"));
+      const hd=el("div",null,"pc-head"),ic=el("span",null,"pc-ic");ic.innerHTML=IC(SUBIC[x.id]||PIC[x.id]||"clip");
+      const stT=x.n?(x.p>=70?"On track":x.p>=40?"Needs work":"Hard"):"no results yet",stI=x.n?(x.p>=70?"okc":x.p>=40?"warnt":"hardc"):"infoc";
+      const nm=el("div",null,"pc-nm"),stE=el("span",null,"pc-st");stE.innerHTML=IC(stI);stE.title=tr(stT);stE.setAttribute("aria-label",tr(stT));nm.append(el("b",x.name),stE);
       hd.append(ic,nm);
       if(x.n)hd.appendChild(el("span",x.p+"%","pc-pct"));
       else hd.appendChild(hb("Add result",()=>{setEx(k);openPanel("addPanel")},"plus","pc-add"));
       card.appendChild(hd);
       const tk=el("div",null,"pd-track"+(x.n?"":" empty")),f=el("i",null,"pd-fill");tk.appendChild(f);card.appendChild(tk);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.width=(x.n?Math.max(3,x.p):0)+"%"}));
-      const tile=(cls,icn,lab,val,extra)=>{const t=el("div",null,"pc-t "+cls);t.innerHTML=IC(icn);const d=el("div"),l=el("small",lab),v=el("b",val);
-        if(extra)v.appendChild(extra);d.append(l,v);t.appendChild(d);return t};
+      const tile=(cls,icn,lab,val,extra)=>{const t=el("div",null,"pc-t "+cls);t.innerHTML=IC(icn);t.title=tr(lab);t.setAttribute("aria-label",tr(lab)+" "+val);const v=el("b",val);
+        if(extra)v.appendChild(extra);t.appendChild(v);return t};
       const st=el("div",null,"pc-stats");
       if(sc.length){
         const last=sc[sc.length-1],best=Math.max(...sc),avg=sc.reduce((a,b)=>a+b,0)/sc.length;
                 st.append(tile("t-last","clock","Latest",fs(k,last)),tile("t-best","trophy","Best",fs(k,best)),tile("t-avg","chart","Average",fa(avg)),tile("t-goal","target","Goal",fs(k,x.tg)));
       }else st.append(tile("t-goal","target","Goal",fs(k,x.tg)));
       card.appendChild(st);
-      if(x.n){const ft=el("div",null,"pc-foot");const fi=document.createElement("span");fi.innerHTML=IC("up");fi.append(el("span","Forecast"),document.createTextNode(" "),el("b",fs(k,x.projR)));ft.appendChild(fi);
-        if(x.n<3)ft.appendChild(el("span","Few results so far. Add more tests for a better forecast.","pd-note"));card.appendChild(ft)}
+      if(x.n){const ft=el("div",null,"pc-foot");const fi=el("span",null,"pc-fc");fi.innerHTML=IC("up");fi.title=tr("Forecast");fi.append(el("b",fs(k,x.projR)));ft.appendChild(fi);
+        if(x.n<3){const fw=el("span",null,"pc-few");fw.innerHTML=IC("infoc");fw.append(el("b",x.n+"/3"));fw.title=tr("Few results so far. Add more tests for a better forecast.");ft.appendChild(fw)}
+        card.appendChild(ft)}
       pb.appendChild(card);
     });
     b.appendChild(pb);
     const lg=el("div",null,"pd-legend");
-    [["var(--ok)","On track"],["#f59e0b","Needs work"],["var(--bad)","Hard"]].forEach(([c,t])=>{const s=el("span");const d=document.createElement("i");d.style.background=c;s.append(d,document.createTextNode(t));lg.appendChild(s)});
+    [["var(--ok)","okc","On track"],["#f59e0b","warnt","Needs work"],["var(--bad)","hardc","Hard"],[null,"clock","Latest"],[null,"trophy","Best"],[null,"chart","Average"],[null,"target","Goal"],[null,"up","Forecast"],["#b45309","infoc","Tests so far (3+ for a good forecast)"]].forEach(([c,icn,t])=>{
+      const s=el("span",null,"lg-i");s.innerHTML=IC(icn);if(c)s.firstChild.style.color=c;s.append(document.createTextNode(tr(t)));lg.appendChild(s)});
     b.appendChild(lg);
     
 const ex=el("div",null,"why-box");
@@ -4485,6 +4519,7 @@ Give an example|Приведи пример|Мысал келтір
 Why this number?|Почему такое число?|Неге бұл сан?
 Now|Сейчас|Қазір
 Forecast|Прогноз|Болжам
+Tests so far (3+ for a good forecast)|Тестов пока (для точного прогноза нужно 3+)|Әзірге тест саны (дәл болжамға 3+ керек)
 Few results so far. Add more tests for a better forecast.|Пока мало результатов. Добавь больше тестов для точного прогноза.|Әзірге нәтиже аз. Болжам дәлірек болу үшін көбірек тест қос.
 We forecast your level on exam day and compare the gap to your goal with the time you have left. It is an estimate, not a guarantee.|Мы прогнозируем твой уровень на день экзамена и сравниваем разрыв до цели с оставшимся временем. Это оценка, а не гарантия.|Емтихан күніндегі деңгейіңді болжап, мақсатқа дейінгі айырманы қалған уақытпен салыстырамыз. Бұл кепілдік емес, шамамен баға.
 Thinking...|Думаю...|Ойланып жатырмын...
